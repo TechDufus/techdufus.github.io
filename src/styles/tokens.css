@@ -1,0 +1,56 @@
+/* Horizon: one night, one light. The drawing kit reads these names too. */
+:root {
+  color-scheme: dark;
+
+  --bg: #050705;
+  --bg-deep: #020302;
+  --surface: #0b100a;
+  --surface-2: #11180f;
+  --surface-lit: #1a2416;
+
+  --ink: #edf3e4;
+  --ink-2: #c5cfbb;
+  --ink-hi: #fbfff4;
+  --muted: #98a48f;
+  --faint: #7d8975;
+  --line-ink: #41533a;
+  --line: #1c251a;
+  --line-2: #2b3827;
+  --line-3: #41533a;
+
+  /* The lit side of the range. The drawings call it gold; it is their ink. */
+  --accent: #d2fa5a;
+  --accent-hi: #eaffa0;
+  --accent-line: #6f8a2c;
+  --gold: var(--accent);
+  --gold-light: #e2ff8c;
+  --gold-pale: #f3ffd0;
+  --gold-line: var(--accent-line);
+
+  --ok: #7ee08a;
+  --danger-ink: #ff9a88;
+
+  /* Each product's light: its colour, then the one it is lit against. */
+  --omp-cloud: #ff6ec4;
+  --omp-cloud-2: #1fb5bd;
+  --dash: #48dcff;
+  --dash-2: #3a62ff;
+  --ompcraft: #ffd23f;
+  --ompcraft-2: #a24cf0;
+  --yahwai: #ffbe6b;
+  --yahwai-2: #f6e8c4;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --fs-sm: 0.875rem;
+
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --nav-h: 76px;
+  --r-lg: 10px;
+  --r-pill: 99px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-io: cubic-bezier(0.6, 0, 0.3, 1);
+  --t-1: 0.16s;
+  --t-2: 0.32s;
+}

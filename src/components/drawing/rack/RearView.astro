@@ -1,9 +1,9 @@
 ---
 /*
   Sheet 01 · REAR tab: REAR ELEVATION at 1:5 as seen from behind, broken like the isometric
-  (U1–16, then the bottom shelf), with the documented links and packets running along them. The gateway's
-  ports, the Pi's and the injector's are on their front faces, so they're drawn hidden; the routes
-  are schematic, up and down a cable way beside the rails (the photo's cables run down that side).
+  (U1–16, then the bottom shelf), with the documented links and packets running along them: what
+  connects to what, never which port. Every run leaves the gateway's end as one bundle and lands on
+  the middle of a server's NICs; the routes are schematic, up and down a cable way beside the rails.
   Two links leave the sheet: the fiber to the ISP, and the injector's PoE run to the U7 Pro.
 */
 import View from '../View.astro';
@@ -62,19 +62,19 @@ const rearAt = (sl: Slot, id: string): Pt => {
   const [u, v] = zoneCentre(sl, 'rear', id);
   return of(sl).pt(u, sl.faceTop - v);
 };
-const p2 = hidden(udm, 'lan-bottom', { i: 0, of: 4 });
-const p3 = hidden(udm, 'lan-top', { i: 1, of: 4 });
-const p6 = hidden(udm, 'lan-bottom', { i: 2, of: 4 });
-const p8 = hidden(udm, 'lan-bottom', { i: 3, of: 4 });
-const p9 = hidden(udm, 'wan-9');
-const p11 = hidden(udm, 'sfp-11');
-// the injector's feed: which gateway port isn't recorded, so it leaves the gateway's end, unlabelled
-const udmEnd: Pt = hi.pt(mirror(udm.body.x + udm.body.w), udm.body.y + udm.body.h * 0.3);
+// the bundle at the gateway's end, top to bottom in an order that keeps the runs from crossing
+const BUNDLE = ['nas', 'mini', 'inj', 'pi', 'ont', 'server', 'r730b'] as const;
+const gw = Object.fromEntries(
+  BUNDLE.map((id, i) => [id, hi.pt(mirror(udm.body.x + udm.body.w), udm.body.y + udm.body.h * (0.92 - i * 0.14))]),
+) as Record<(typeof BUNDLE)[number], Pt>;
 const piEth = hidden(pi, 'eth');
 const injLan = hidden(inj, 'lan');
 const injPoe = hidden(inj, 'poe');
-const nic1 = rearAt(r7, 'nic-1');
-const nic2 = rearAt(r72, 'nic-1');
+const nicRow = (sl: Slot): Pt => {
+  const [a, b] = [rearAt(sl, 'nic-1'), rearAt(sl, 'nic-4')];
+  return [(a[0] + b[0]) / 2, a[1]];
+};
+const nic1 = nicRow(r7), nic2 = nicRow(r72);
 // the Mac mini's port isn't drawn: its run comes along under the shelf's tray and up into the middle of its back
 const miniIn: Pt = hi.pt(mirror(mini.body.x + mini.body.w / 2), mini.body.y + 8);
 const [, trayY] = hi.pt(0, mini.body.y - 6);
@@ -89,18 +89,17 @@ const [wayX] = hi.pt(-10, 0);
 const lane = (i: number): number => wayX - i * 9;
 const route = (from: Pt, to: Pt, i: number): string => `M${from[0]} ${from[1]}H${lane(i)}V${to[1]}H${to[0]}`;
 const ISP_Y = 140, POE_Y = 168;
-// The two runs down to the servers take the inner lanes (the R730-2's from the jack nearer the
-// cable way, innermost: the R730's run crosses it once, at the R730's NIC). Ports 6 and 8 share a
-// row: the R730-2's run leaves from the jack's lower edge. The runs up take the next lanes in the
-// order of how high they end, lowest innermost.
+// The two runs down to the servers take the inner lanes (the R730-2's innermost: the R730's run
+// crosses it once, at the R730). The runs up take the next lanes in the order of how high they
+// end, lowest innermost.
 const r = {
-  r730b: route([p8.c[0], p8.c[1] + 1.3], nic2, 0),
-  server: route(p3.c, nic1, 1),
-  nas: route(p11.c, sfp, 2),
-  mini: `M${p6.c[0]} ${p6.c[1]}H${lane(3)}V${trayY}H${miniIn[0]}V${miniIn[1]}`,
-  inj: route(udmEnd, injLan.c, 4),
-  pi: route(p2.c, piEth.c, 5),
-  ont: route(p9.c, ontEth, 6),
+  r730b: route(gw.r730b, nic2, 0),
+  server: route(gw.server, nic1, 1),
+  nas: route(gw.nas, sfp, 2),
+  mini: `M${gw.mini[0]} ${gw.mini[1]}H${lane(3)}V${trayY}H${miniIn[0]}V${miniIn[1]}`,
+  inj: route(gw.inj, injLan.c, 4),
+  pi: route(gw.pi, piEth.c, 5),
+  ont: route(gw.ont, ontEth, 6),
   poe: `M${injPoe.c[0]} ${injPoe.c[1]}H${lane(7)}V${POE_Y}H${OFF.x + 100}V${OFF.y + OFF.h + 9}`,
   isp: `M${ontEth[0]} ${ontEth[1] - 5}H${lane(8)}V${ISP_Y}`,
 };
@@ -112,12 +111,12 @@ const label = (i: number, y0: number, y1: number, y: number, text: string[], cls
 // outermost lane, topmost label: the leaders fan out without crossing (the R730-2's leaves its
 // lane below the R730's run, so it clears that lane too)
 const labels = [
-  label(6, p9.c[1], ontEth[1], 296, ['PORT 9 · WAN', `→ ONT · ${sp('gw-ont')}`]),
-  label(5, p2.c[1], piEth.c[1], 344, ['PORT 2 → PI', sp('gw-pi')]),
-  label(3, p6.c[1], trayY, 392, ['PORT 6 → MAC MINI', sp('gw-mini')]),
-  label(2, p11.c[1], sfp[1], 440, ['SFP+ PORT 11', `→ NAS · ${sp('gw-nas')}`], 'net-10g'),
-  label(1, p3.c[1], nic1[1], 508, ['PORT 3 → R730', sp('gw-server')]),
-  label(0, nic1[1], nic2[1], 560, ['PORT 8 → R730-2', sp('gw-r730-2')]),
+  label(6, gw.ont[1], ontEth[1], 296, ['TO THE ONT', sp('gw-ont')]),
+  label(5, gw.pi[1], piEth.c[1], 344, ['TO THE PI', sp('gw-pi')]),
+  label(3, gw.mini[1], trayY, 392, ['TO THE MAC MINI', sp('gw-mini')]),
+  label(2, gw.nas[1], sfp[1], 440, ['TO THE NAS', sp('gw-nas')], 'net-10g'),
+  label(1, gw.server[1], nic1[1], 508, ['TO THE R730', sp('gw-server')]),
+  label(0, nic1[1], nic2[1], 560, ['TO THE R730-2', sp('gw-r730-2')]),
 ];
 // from behind, a thing tucked at the back of a shelf is in front of its neighbours: it goes on last
 const rearOrder = [...slots].sort((a, b) => a.y0 - b.y0 || a.body.z - b.body.z);
@@ -167,7 +166,7 @@ const balloons = slots
         );
       })}
     </g>
-    <path class="ln-hid" d={join(p2.rect, p3.rect, p6.rect, p8.rect, p9.rect, p11.rect, piEth.rect, injLan.rect, injPoe.rect)} style="--p:4" />
+    <path class="ln-hid" d={join(piEth.rect, injLan.rect, injPoe.rect)} style="--p:4" />
 
     <g class="net-1g">
       {[r.pi, r.server, r.r730b, r.mini, r.ont, r.inj].map((d) => <path class="ln-net" d={d} pathLength="1" style="--p:3" />)}

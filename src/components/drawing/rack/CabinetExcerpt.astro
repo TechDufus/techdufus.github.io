@@ -3,19 +3,15 @@
   CabinetExcerpt: Sheet 01 in small, for /lab (or a post). The front elevation of the part of the
   cabinet that's used: U1 to U16 with the rails counting down from the top, a break, then the
   bottom shelf in the last two units. The gear is numbered with the full sheet's balloon numbers and opens
-  the same cards; the U7 Pro is an off-sheet callout fed by the injector. The device list
-  (Compute / Network / Storage / Edge) sits beside the drawing when there's room, under it when
-  there isn't; its rows select their parts. A link to the full sheet closes it.
+  the same cards; the U7 Pro is an off-sheet callout fed by the injector. The gear's names stand
+  beside the drawing when there's room, under it when there isn't; each one selects its part.
   Everything comes from src/data/lab/rack.ts through ./model.ts. It's a frameless kit Sheet, so it
   works on its own on any page.
 
   <CabinetExcerpt />
-  <CabinetExcerpt id="lab-cab" caption="…" href="/lab/rack/" />
 
     id       unique on the page (default "lab-cab"); prefixes the part and card ids and the
              panel symbols, so it never clashes with the full sheet or another drawing
-    caption  one line under it, in voice (pass "" for none)
-    href     the full sheet (default "/lab/rack/")
 */
 import Sheet from '../Sheet.astro';
 import Part from '../Part.astro';
@@ -25,20 +21,13 @@ import URuler from '../URuler.astro';
 import Dim from '../Dim.astro';
 import Particles from '../Particles.astro';
 import PanelDefs from './PanelDefs.astro';
-import DeviceList from './DeviceList.astro';
 import { join, ortho, type Ortho, type Pt } from '../../../lib/drawing/projection';
 import { CAB, HOLES, RAIL_W, balloonOf, devicesByRole, elsewhere, faceRect, free, placeFront, showsAt, slotOf$, slots, yBot, yTop, zoneCentre, type Slot } from './model';
 
 interface Props {
   id?: string;
-  caption?: string;
-  href?: string;
 }
-const {
-  id = 'lab-cab',
-  caption = 'Everything lives in the top 16U, except a shelf of spares at the bottom.',
-  href = '/lab/rack/',
-} = Astro.props;
+const { id = 'lab-cab' } = Astro.props;
 const pid = (dev: string): string => `${id}-${dev}`;
 const f = (v: number): string => String(Math.round(v * 10) / 10);
 
@@ -172,24 +161,27 @@ const desc =
       ))}
     </Fragment>
 
-    <Fragment slot="legend"><DeviceList compact prefix={`${id}-`} /></Fragment>
+    <ul class="rkx-list" slot="legend">
+      {devicesByRole().flatMap((g) => g.devices).map((d) => (
+        <li><button type="button" data-balloon-for={pid(d.id)}>{d.name}</button><span>{d.card.kind}</span></li>
+      ))}
+    </ul>
   </Sheet>
-  <p class="rkx__foot">
-    {caption && <span>{caption}</span>}
-    <a class="link" href={href}>Sheet 01 · The cabinet <span class="arrow" aria-hidden="true">→</span></a>
-  </p>
 </div>
 
 <style is:global>
   .rkx{container:rkx/inline-size}
-  .rkx .dwg__legend{display:block;padding:18px 18px 22px}
-  .rkx .rk-list{width:100%;max-width:520px}
+  .rkx .dwg__bar{justify-content:center}
+  .rkx .dwg__bar .dwg-cue{margin:0}
+  .rkx .dwg__legend{display:block;padding:32px 0 0}
   .rkx .rkx-free .hatch{opacity:.45}
-  .rkx__foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin:12px 0 0;font:.9375rem/1.55 var(--font-sans);color:var(--muted)}
-  .rkx__foot .link{font-size:var(--fs-sm)}
-  @container rkx (min-width:720px){
-    .rkx .dwg{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr)}
+  .rkx-list{display:grid;gap:16px}
+  .rkx-list button{display:block;min-height:44px;margin-top:-10px;outline-offset:0;color:var(--ink);font:700 1.5rem/1.1 var(--font-display);letter-spacing:-.03em;text-align:left;transition:color var(--t-1)}
+  .rkx-list :is(button:hover,.is-hot){color:var(--accent)}
+  .rkx-list span{display:block;color:var(--muted);font-size:1rem;line-height:1.3}
+  @container rkx (min-width:760px){
+    .rkx .dwg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(32px,6cqw,88px);align-items:center}
     .rkx .dwg__bar{grid-column:1/-1}
-    .rkx .dwg__legend{border-top:0;border-left:1px solid var(--line-2);padding:26px clamp(20px,3cqw,40px)}
+    .rkx .dwg__legend{padding:0}
   }
 </style>

@@ -8,7 +8,6 @@
   frozen archive at /lab/r720xd/. Sheet 02 · The servers (/lab/servers/) shows it beside the other
   three machines and links here.
 */
-import '../../styles/server-page.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siteMetadata } from '../../data/site';
 import Sheet from '../../components/drawing/Sheet.astro';
@@ -46,18 +45,12 @@ const spares = server.drives.filter((d) => !d.pool);
   ogImageAlt={siteMetadata.media.labSocialImageAlt}
 >
   <div class="pg-server">
-    <section class="wrap srv-hero" aria-labelledby="srv-title">
-      <h1 class="h1" id="srv-title">The <em>R730</em>.</h1>
-      <p class="lede srv-hero__lede">A Dell R730, in the R720xd’s old slot. Its RAID card does HBA mode on its own, so ZFS sees every disk and there was no surgery this time.</p>
-      <p class="srv-hero__links">
-        <a class="link" href="/lab/r720xd/">The R720xd it replaced <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="link link--quiet" href="/lab/servers/"><span aria-hidden="true">←</span> Sheet 02 · The servers</a>
-        <a class="link link--quiet" href="/lab/r730-2/">Sheet 02B · The R730-2</a>
-        <a class="link link--quiet" href="/lab/stack/">Sheet 03 · The stack <span class="arrow" aria-hidden="true">→</span></a>
-      </p>
-    </section>
+    <header class="wrap sheet-top">
+      <h1 class="big" id="srv-title">The R730</h1>
+      <p class="line">A Dell R730, in the R720xd’s old slot. Its RAID card does HBA mode on its own, so ZFS sees every disk and there was no surgery this time.</p>
+    </header>
 
-    <div class="srv-wide" data-srv-views="/lab/r730/views/">
+    <div class="sheet-wide" data-srv-views="/lab/r730/views/">
       <Sheet
         id={DWG}
         dwgNo="TD-LAB-02A"
@@ -107,44 +100,42 @@ const spares = server.drives.filter((d) => !d.pool);
       </Sheet>
     </div>
 
-    <section class="wrap srv-sec" aria-labelledby="srv-glance">
-      <h2 class="srv-h" id="srv-glance">At a glance</h2>
-      <dl class="srv-glance">
-        {glance.map((g) => <div><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
-      </dl>
-      <p class="srv-quip">{quip}</p>
+    <div class="sheet-more">
+      <section class="wrap" aria-labelledby="srv-glance">
+        <h2 class="sheet-h" id="srv-glance">{quip}</h2>
+        <dl class="sheet-facts">
+          {glance.map((g) => <div><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
+        </dl>
+      </section>
 
-      <h2 class="srv-h srv-h--pools" id="srv-pools">The pools</h2>
-      <ul class="srv-pools" aria-labelledby="srv-pools">
-        {server.pools.map((p) => (
-          <li data-pool={p.id}>
-            <p class="srv-pool__n">{p.id}</p>
-            <p class="srv-pool__m">{layout(p)} · about {p.usableGiB} GiB</p>
-            <p class="srv-pool__h">{p.holds}</p>
-            <ul class="srv-pool__d">
-              {p.bays.map((b) => <li><span>Bay {b}</span> {driveAt(b)?.card.title}</li>)}
-              {p.spares.map((b) => <li><span>Bay {b}</span> {driveAt(b)?.card.title} · hot spare</li>)}
-            </ul>
-          </li>
-        ))}
-        {spares.length > 0 && (
-          <li data-pool="none">
-            <p class="srv-pool__n">No pool</p>
-            <p class="srv-pool__m">Spares in the server</p>
-            <p class="srv-pool__h">Wiped and waiting</p>
-            <ul class="srv-pool__d">
-              {spares.map((d) => <li><span>Bay {d.bay}</span> {d.card.title}</li>)}
-            </ul>
-          </li>
-        )}
-      </ul>
+      <section class="wrap" aria-labelledby="srv-pools">
+        <h2 class="sheet-h" id="srv-pools">The pools</h2>
+        <ul class="sheet-pools">
+          {server.pools.map((p) => (
+            <li data-pool={p.id}>
+              <h3>{p.id}</h3>
+              <p>{p.holds}. {layout(p)}, about {p.usableGiB} GiB.</p>
+              <ul>
+                {p.bays.map((b) => <li>Bay {b}: {driveAt(b)?.card.title}</li>)}
+                {p.spares.map((b) => <li>Bay {b}: {driveAt(b)?.card.title}, hot spare</li>)}
+              </ul>
+            </li>
+          ))}
+          {spares.length > 0 && (
+            <li data-pool="none">
+              <h3>No pool</h3>
+              <p>Spares in the server, wiped and waiting.</p>
+              <ul>{spares.map((d) => <li>Bay {d.bay}: {d.card.title}</li>)}</ul>
+            </li>
+          )}
+        </ul>
+      </section>
 
-      <nav class="srv-next" aria-label="More drawings">
-        <a class="link link--quiet" href="/lab/servers/"><span aria-hidden="true">←</span> Sheet 02 · The servers</a>
-        <a class="link link--quiet" href="/lab/r720xd/">The R720xd sheet, archived</a>
-        <a class="link link--quiet" href="/lab/stack/">Sheet 03 · The stack <span class="arrow" aria-hidden="true">→</span></a>
+      <nav class="wrap sheet-next" aria-label="More drawings">
+        <a class="big" href="/lab/r730-2/">Next, the R730-2</a>
+        <p><a class="go" href="/lab/servers/">All four servers</a><a class="go" href="/lab/r720xd/">The R720xd it replaced</a></p>
       </nav>
-    </section>
+    </div>
   </div>
 </BaseLayout>
 

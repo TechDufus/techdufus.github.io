@@ -2,8 +2,8 @@
 /*
   Sheet 01 · FRONT tab: FRONT ELEVATION of the whole cabinet at 1:8 (door removed) with the
   U ruler counting down from the top, every box as a Part, the free units hatched and the floor
-  line; DETAIL B, the faces from U1 to U16 at 1:5, with the gateway ports that carry the
-  documented links called out.
+  line; DETAIL B, the faces from U1 to U16 at 1:5, with the gateway, the NAS and the injector called
+  out (what connects to what, never which port).
 */
 import View from '../View.astro';
 import Part from '../Part.astro';
@@ -46,24 +46,17 @@ const Bv = ortho({ x: 398, y: TOP_Y + CAB.railTop * atScale(1, 5), scale: atScal
 const lo = yBot(16);
 const upper = slots.filter((sl) => sl.y0 >= lo);
 const bFree = free.filter((r) => r.y0 >= lo);
-const udm = slotOf$('udm-pro'), pi = slotOf$('rpi-4b'), inj = slotOf$('poe-injector');
+const udm = slotOf$('udm-pro'), unas = slotOf$('unas-pro-8'), inj = slotOf$('poe-injector');
 const at = (sl: Slot, zone: string): Pt => {
   const [u, v] = zoneCentre(sl, 'front', zone);
   return Bv.pt(u, sl.faceTop - v);
 };
-/** The i-th of four jacks in a UDM Pro LAN row zone. */
-const lanPort = (zone: string, i: number): Pt => {
-  const z = udm.dev.panels!.front!.zones.find((q) => q.id === zone)!;
-  return Bv.pt(udm.faceX + (z.x0 + ((z.x1 - z.x0) * (i + 0.5)) / 4) * udm.faceW, udm.faceTop - ((z.y0 + z.y1) / 2) * udm.faceH);
-};
-const KX = 704;
+/** The right-hand edge of a box's face, halfway up. */
+const edge = (sl: Slot): Pt => Bv.pt(sl.faceX + sl.faceW * 0.98, sl.faceTop - sl.faceH / 2);
+const KX = 694;
 const call = [
-  { from: lanPort('lan-top', 1), y: 438, text: ['PORT 3', 'TO THE R730'] },
-  { from: lanPort('lan-bottom', 3), y: 474, text: ['PORT 8', 'TO THE R730-2'] },
-  { from: at(udm, 'wan-9'), y: 510, text: ['PORT 9 · WAN', 'TO THE ONT'] },
-  { from: at(udm, 'sfp-11'), y: 546, text: ['SFP+ PORT 11', `${links.find((l) => l.id === 'gw-nas')?.speed} · NAS`], cls: 'net-10g' },
-  { from: lanPort('lan-bottom', 2), y: 582, text: ['PORT 6', 'TO THE MAC MINI'] },
-  { from: lanPort('lan-bottom', 0), y: 618, text: ['PORT 2', 'TO THE PI'] },
+  { from: edge(unas), y: 402, text: ['THE NAS', `${links.find((l) => l.id === 'gw-nas')?.speed} TO GATEWAY`], cls: 'net-10g' },
+  { from: edge(udm), y: 456, text: ['THE GATEWAY', 'CABLES START HERE'] },
 ];
 ---
 
@@ -135,7 +128,6 @@ const call = [
     <g class="net-1g">
       {call.map((c) => <Leader from={c.from} to={[KX, c.y]} end="dot" text={c.text} class={c.cls} />)}
     </g>
-    <Leader from={at(pi, 'eth')} to={[536, 222]} end="dot" text={['PI · ETHERNET']} />
-    <Leader from={at(inj, 'poe')} to={[KX, 226]} end="dot" text={['POE OUT', 'TO THE U7 PRO']} class="sem-power" />
+    <Leader from={at(inj, 'poe')} to={[KX, 226]} end="dot" text={['POE', 'TO THE U7 PRO']} class="sem-power" />
   </View>
 </View>

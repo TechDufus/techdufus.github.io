@@ -1,30 +1,30 @@
 /* ==========================================================================
-   drawing.css · gold-ink blueprint kit. Loaded via components/drawing/Sheet.astro; the contract
+   drawing.css · the drawing kit: pale lime lines on black. Loaded via components/drawing/Sheet.astro; the contract
    (classes, tokens, data attributes) is in components/drawing/README.md. ≤ 24 KB, so compact.
    Paper units = viewBox (3 = 1 printed mm); strokes are non-scaling px; --dwg-k keeps
    lettering at paper size inside scaled (iso) groups. pathLength="1" lines get pen-plotted.
    ========================================================================== */
 
+:root{--dwg-steel-ink:#8fc3d1}
 .dwg{
   --dwg-paper:var(--bg);--dwg-paper-2:var(--bg-deep);--dwg-obj:var(--gold-light);
   --dwg-hid:color-mix(in srgb,var(--gold) 70%,transparent);--dwg-ctr:color-mix(in srgb,var(--ink) 40%,transparent);
   --dwg-dim:color-mix(in srgb,var(--ink) 62%,transparent);--dwg-cons:color-mix(in srgb,var(--ink) 13%,transparent);
-  --dwg-rule:color-mix(in srgb,var(--gold) 34%,transparent);--dwg-frame:color-mix(in srgb,var(--gold) 82%,transparent);
+  --dwg-rule:color-mix(in srgb,var(--gold) 34%,transparent);--dwg-frame:color-mix(in srgb,var(--gold) 42%,transparent);
   --dwg-hatch-ink:color-mix(in srgb,var(--gold) 60%,transparent);--dwg-text:var(--ink-2);--dwg-text-hi:var(--ink);
   --dwg-grid-minor:color-mix(in srgb,var(--line-ink) 3.5%,transparent);--dwg-grid-major:color-mix(in srgb,var(--line-ink) 7%,transparent);
   --dwg-face-top:color-mix(in srgb,var(--gold) 9%,var(--bg));--dwg-face-front:color-mix(in srgb,var(--gold) 4.5%,var(--bg));
   --dwg-face-side:color-mix(in srgb,var(--gold) 2%,var(--bg-deep));
-  --dwg-steel:#8fa3c7;--dwg-amber:#e9a55b;--dwg-new:var(--ok);--dwg-removed:var(--danger-ink);--dwg-stamp:var(--danger-ink);
+  --dwg-steel:var(--dwg-steel-ink);--dwg-amber:#ffb46b;--dwg-new:var(--ok);--dwg-removed:var(--danger-ink);--dwg-stamp:var(--danger-ink);
   --dwg-w-obj:1.6px;--dwg-w-frame:1.5px;--dwg-w-med:1.1px;--dwg-w-thin:.7px;
   --dwg-plot-dur:950ms;--dwg-plot-step:170ms;--dwg-plot-ms:2500;--dwg-replot-ms:1150;
   --dwg-pan-min:calc(var(--dwg-vw,1260)*.84px);--flow:var(--dwg-dim);
-  container:dwg/inline-size;margin:0;border:1px solid var(--line-2);background:var(--dwg-paper-2);color:var(--dwg-text);
+  container:dwg/inline-size;margin:0;background:var(--dwg-paper);color:var(--dwg-text);
 }
 .dwg__stage,.dwg__view{position:relative}
 .dwg__stage{--pu:calc(100cqw/var(--dwg-vw,1260))}
 .dwg__pan{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line-3) transparent}
-.dwg__svg{display:block;width:100%;min-width:var(--dwg-pan-min);font-family:var(--font-mono);user-select:none;
-  background:radial-gradient(70% 55% at 22% 8%,color-mix(in srgb,var(--gold) 5%,transparent),transparent 70%),radial-gradient(130% 100% at 50% 42%,var(--dwg-paper) 58%,var(--dwg-paper-2))}
+.dwg__svg{display:block;width:100%;min-width:var(--dwg-pan-min);font-family:var(--font-mono);user-select:none}
 .dwg-gridbg{fill:var(--dwg-grid)}
 .dwg-grid-minor{stroke:var(--dwg-grid-minor);stroke-width:.6}
 .dwg-grid-major{stroke:var(--dwg-grid-major)}
@@ -68,7 +68,7 @@
 .txt-dim--sub{fill:var(--muted)}
 .txt-zone,.view__n{font-size:10px;letter-spacing:.1em;fill:var(--faint)}
 .txt-zone,.view__label text{text-anchor:middle}
-.txt-title{font:italic 28px var(--font-display);fill:var(--gold-light)}
+.txt-title{font:700 26px var(--font-display);letter-spacing:-.02em;fill:var(--gold-light)}
 .view__t{font-size:13px;letter-spacing:.14em;font-weight:500;fill:var(--gold-light)}
 .view__rule{stroke:var(--gold-light);--sw:.9px}
 .balloon__ring{stroke:var(--dwg-dim)}
@@ -135,14 +135,14 @@
 @keyframes dwg-nudge{50%{transform:translateX(5px)}}
 
 /* ---------- 7. Toolbar: view tabs ---------- */
-.dwg__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:0 14px;border-bottom:1px solid var(--line-2);background:var(--surface);font:.6875rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.dwg__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:0 14px 10px;font:600 1.0625rem/1.2 var(--font-display);letter-spacing:-.01em}
 .dwg-tabs{display:flex;flex-wrap:wrap}
-.dwg-tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--muted);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:color var(--t-1) ease}
+.dwg-tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--muted);font:inherit;letter-spacing:inherit;cursor:pointer;transition:color var(--t-1) ease}
 .dwg-tab:hover{color:var(--ink)}
 .dwg-tab:focus-visible{outline-offset:-4px}
 .dwg-tab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.2}
 .dwg-tab[aria-selected="true"]{color:var(--gold-light)}
-.dwg-tab::after{content:"";position:absolute;inset:auto 12px -1px;height:2px;background:var(--gold-line);transform:scaleX(0);transition:transform var(--t-2) var(--ease-out)}
+.dwg-tab::after{content:"";position:absolute;inset:auto 12px 4px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform var(--t-2) var(--ease-out)}
 .dwg-tab[aria-selected="true"]::after{transform:none}
 html:not(.js) .dwg-tabs{display:none}
 
@@ -152,7 +152,7 @@ html:not(.js) .dwg-tabs{display:none}
 @container dwg (max-width:640px){
   .dwg-tabs{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:5px}
   .dwg-tab{flex:none;padding:0 9px;gap:6px}
-  .dwg-tab::after{inset:auto 9px 0}
+  .dwg-tab::after{inset:auto 9px 4px}
 }
 
 /* ---------- 8. Sheet furniture (overlay on wide sheets, lettered in --pu) ---------- */
@@ -164,12 +164,12 @@ html:not(.js) .dwg-tabs{display:none}
 .dwg-tb .tb-mono{align-items:center;justify-content:center}
 .dwg-tb dt,.dwg-rev :is(th,caption){font:500 max(8px,calc(var(--pu)*8.5))/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .dwg-tb dd{margin:0;font:calc(var(--pu)*11.5)/1.1 var(--font-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-title dd{font:italic calc(var(--pu)*27)/1 var(--font-display);letter-spacing:0;text-transform:none;color:var(--gold-light)}
+.tb-title dd{font:700 calc(var(--pu)*25)/1 var(--font-display);letter-spacing:-.02em;text-transform:none;color:var(--gold-light)}
 .tb-no dd{font-size:calc(var(--pu)*20);letter-spacing:.08em;color:var(--ink-hi)}
 .tb-units dd{text-transform:none}
 .dwg-mono{display:block;width:calc(var(--pu)*28)}
 .dwg-mono__box{fill:none;stroke:var(--dwg-rule)}
-.dwg-mono__t{font:30px var(--font-display);fill:var(--ink-hi)}
+.dwg-mono__t{font:800 28px var(--font-display);fill:var(--ink-hi)}
 .dwg-mono__dot{fill:var(--gold)}
 .dwg-rev{border-collapse:collapse;background:var(--dwg-paper);font:calc(var(--pu)*10.5)/1.2 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
 .dwg-rev caption{padding:calc(var(--pu)*6) calc(var(--pu)*7);text-align:left;color:var(--gold-light);background:var(--dwg-paper);border-bottom:0}
@@ -178,7 +178,7 @@ html:not(.js) .dwg-tabs{display:none}
 .dwg-rev td:nth-child(3){white-space:nowrap}
 
 /* frameless figure: title strip is a line of HTML under the drawing */
-.dwg--figure .dwg__furn{position:static;display:flex;flex-wrap:wrap;gap:12px 24px;padding:12px 14px;border-top:1px solid var(--line-2);--pu:1.1px}
+.dwg--figure .dwg__furn{position:static;display:flex;flex-wrap:wrap;gap:12px 24px;padding:12px 0;--pu:1.1px}
 .dwg--figure .dwg__furn>*{position:static;width:auto}
 .dwg--figure .dwg-tb{display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;border:0;background:none}
 .dwg--figure .dwg-tb dd{white-space:normal;overflow:visible;overflow-wrap:anywhere}
@@ -189,13 +189,13 @@ html:not(.js) .dwg-tabs{display:none}
 .dwg--figure .tb-no dd{font-size:calc(var(--pu)*11.5);color:var(--gold-light)}
 
 /* ---------- 9. Narrow: the drawing pans, furniture drops under it ---------- */
-.dwg__hint{position:absolute;left:12px;bottom:12px;margin:0;display:none;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--accent-line);border-radius:var(--r-pill);background:var(--bg-deep);font:500 .6875rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);pointer-events:none;transition:opacity var(--t-2) ease}
+.dwg__hint{position:absolute;left:12px;bottom:12px;margin:0;display:none;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--r-pill);background:var(--surface-lit);font:600 .9375rem/1 var(--font-display);color:var(--gold-light);pointer-events:none;transition:opacity var(--t-2) ease}
 .dwg__hint svg{width:22px;height:9px;fill:none;stroke:currentColor;stroke-width:1.3}
 .dwg__view.is-pannable .dwg__hint{display:inline-flex}
 .dwg__view.is-panned .dwg__hint{opacity:0}
 @media screen{@container dwg (max-width:1079.98px){
   .dwg--sheet .dwg__stage{--pu:1.1px}
-  .dwg--sheet .dwg__furn{position:static;display:grid;gap:20px;padding:20px 16px;border-top:1px solid var(--line-2);pointer-events:auto}
+  .dwg--sheet .dwg__furn{position:static;display:grid;gap:28px;padding:28px 16px;pointer-events:auto}
   .dwg--sheet .dwg__furn>*{position:static;width:auto;height:auto}
   .dwg--sheet .dwg-tb{order:-2;grid-template:"proj proj proj mono" "title title title title" "scale units sheet rev" "date date drawn chk" "no no no no"/1.3fr 1fr 1fr 1fr}
   .dwg--sheet .dwg-tb>div{gap:6px;padding:9px 10px}
@@ -205,19 +205,19 @@ html:not(.js) .dwg-tabs{display:none}
 }}
 
 /* ---------- 10. Legend (HTML) ---------- */
-.dwg__legend{display:flex;flex-wrap:wrap;gap:20px 48px;padding:16px 16px 18px;border-top:1px solid var(--line-2)}
-.dwg-key__h{margin:0 0 10px;font:500 .6875rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.dwg-key__list{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font-size:var(--fs-sm);color:var(--ink-2)}
+.dwg__legend{display:flex;flex-wrap:wrap;gap:20px 48px;padding:18px 16px}
+.dwg-key__h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.dwg-key__list{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none;font-size:.9375rem;color:var(--muted)}
 .dwg-key__list li{display:inline-flex;align-items:center;gap:8px}
 .dwg-key__list strong{font-weight:500;color:var(--ink)}
 
 /* ---------- 11. Name tag, part card, cue ---------- */
-.dwg-tag{position:absolute;z-index:3;left:0;top:0;padding:5px 9px;border:1px solid var(--gold);background:var(--bg-deep);font:500 .6875rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-pale);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:opacity var(--t-1) ease}
+.dwg-tag{position:absolute;z-index:3;left:0;top:0;padding:7px 12px 8px;border-radius:var(--r-pill);background:var(--gold);font:700 .9375rem/1 var(--font-display);letter-spacing:-.01em;color:var(--bg);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:opacity var(--t-1) ease}
 .dwg-tag.is-below{transform:translate(-50%,0)}
 .dwg-tag.is-on{opacity:1}
 .dwg-tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:9px;background:var(--gold)}
 .dwg-tag.is-below::after{top:auto;bottom:100%}
-.dwg-card{position:absolute;z-index:80;top:0;left:0;width:min(304px,calc(100vw - 24px));padding:15px 44px 17px 17px;border:1px solid var(--accent-line);border-top:2px solid var(--gold);background:var(--surface);box-shadow:0 18px 48px -12px rgba(0,0,0,.6);color:var(--ink-2);font-size:var(--fs-sm);line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .24s var(--ease-out)}
+.dwg-card{position:absolute;z-index:80;top:0;left:0;width:min(340px,calc(100vw - 24px));padding:20px 52px 22px 22px;border-radius:16px;background:var(--surface-lit);box-shadow:0 18px 60px 8px #000;color:var(--ink);font-size:1rem;line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity .16s ease,transform .24s var(--ease-out)}
 .dwg-card.is-open{opacity:1;transform:none}
 .dwg-card:focus{outline:none}
 .dwg-card::before{content:"";position:absolute;background:var(--gold)}
@@ -227,20 +227,19 @@ html:not(.js) .dwg-tabs{display:none}
 .dwg-card:is([data-side="b"],[data-side="t"])::before{left:var(--a);width:1px;height:16px}
 .dwg-card[data-side="b"]::before{bottom:100%}
 .dwg-card[data-side="t"]::before{top:100%}
-.dwg-card__x{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
+.dwg-card__x{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
 .dwg-card__x:hover{color:var(--ink)}
 .dwg-card__x svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4}
 .dwg-card__n{float:left;display:grid;place-items:center;width:22px;height:22px;margin:-3px 9px 0 0;border:1px solid var(--gold);border-radius:50%;font:500 .75rem/1 var(--font-mono);color:var(--gold-light)}
-.dwg-card__k{margin:0;font:500 .6875rem/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.dwg-card__t{clear:both;margin:10px 0 0;font:italic 1.5rem/1.1 var(--font-display);color:var(--gold-light);text-wrap:balance}
-.dwg-card__l{display:grid;gap:5px;margin:11px 0 0;padding:0;list-style:none}
-.dwg-card__l li{position:relative;padding-left:16px}
-.dwg-card__l li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--gold)}
-.dwg-card.is-sheet{position:fixed;inset:auto 0 0;width:auto;max-height:70vh;overflow-y:auto;padding:22px 60px calc(22px + env(safe-area-inset-bottom)) 20px;border-width:2px 0 0;transform:translateY(100%);transition-duration:.16s,.3s}
+.dwg-card__k{margin:0;font-size:.9375rem;line-height:1.2;color:var(--ink-2)}
+.dwg-card__t{clear:both;margin:12px 0 0;font:700 1.625rem/1.05 var(--font-display);letter-spacing:-.03em;color:var(--gold-light);text-wrap:balance}
+.dwg-card__l{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.dwg-card .link{display:inline-block;margin-top:6px;padding-block:9px}
+.dwg-card.is-sheet{position:fixed;inset:auto 0 0;width:auto;max-height:70vh;overflow-y:auto;padding:26px 60px calc(26px + env(safe-area-inset-bottom)) 22px;border-radius:20px 20px 0 0;transform:translateY(100%);transition-duration:.16s,.3s}
 .dwg-card.is-sheet.is-open{transform:none}
 .dwg-card.is-sheet::before{left:50%;top:7px;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:var(--line-3)}
 .dwg-card.is-sheet .dwg-card__x{top:8px;right:8px;width:44px;height:44px}
-.dwg-cue{display:inline-flex;align-items:center;gap:8px;margin:0;font:.6875rem/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.dwg-cue{display:inline-flex;align-items:center;gap:8px;margin:0;font:400 .9375rem/1.3 var(--font-sans);letter-spacing:0;color:var(--muted)}
 .dwg-cue svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:1}
 .dwg-cue text{font:500 9px var(--font-mono);fill:var(--gold-light);stroke:none;text-anchor:middle}
 .dwg__bar .dwg-cue{margin-left:auto;padding:13px 0}

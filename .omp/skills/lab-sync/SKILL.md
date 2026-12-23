@@ -1,6 +1,6 @@
 ---
 name: lab-sync
-description: "Sync the site's lab section (the three Drawn to spec sheets, /lab, the home lab summary, the site guide's lab answer and the lab changelog) with the private homelab repo in ../homelab. Use when the owner says the homelab changed, asks to sync, refresh or update the lab page or the stack, when a milestone landed (a new VM, platform component, app, drive, pool or cabinet device), or before publishing a lab post."
+description: "Sync the site's lab section (/lab, its drawing sheets, the home page's lab screen and the lab changelog) with the private homelab repo in ../homelab. Use when the owner says the homelab changed, asks to sync, refresh or update the lab page or the stack, when a milestone landed (a new VM, platform component, app, drive, pool or cabinet device), or before publishing a lab post."
 ---
 
 # lab-sync
@@ -24,7 +24,7 @@ homelab; never write to it.
 - Never invent. If the repo doesn't say it, it isn't on the site. No estimates as facts (a planned
   VM's estimated size stays off until it's built).
 - No provenance or citation clutter, no layer toggles, no CAD readouts, no link to the homelab
-  repo (it's private; the site says "one git repo, private for now").
+  repo (`src/content/docs/setup.md` says "Its repo is private for now").
 - Owner decisions on what stays off the site, whatever the homelab says: external-dns, tenants and
   the apps they bring, whose code the runner builds, and anything about who or what else runs on the cluster.
   The owner doesn't want internals shared: keep cards short and generic, and a commit that is only
@@ -35,37 +35,35 @@ homelab; never write to it.
 
 | Data | What it holds | Follows it automatically |
 |---|---|---|
-| `src/data/lab/stack.ts` | Sheet 03: three layers → groups → items, each `running` or `planned`, with a `card`. Line 1 is the sync marker. | Sheet 03 (`src/components/drawing/stack/*` via `model.ts`) on `/lab/stack/`; the stack excerpt on `/lab/`; the `/lab/` hero (Talos count and version); the `/lab/stack/` "Layer by layer" list and counts; the home lab stack line and hardware notes (`src/pages/index.astro`); the guide's `homelab` answer (`src/pages/guide.json.ts`); the stack thumb on `/lab/` (`rack/SheetThumb.astro`) |
-| `src/data/lab/rack.ts` | Sheet 01: the cabinet, devices (top-down U), shelves, links, the `/lab/` role list | Sheet 01 on `/lab/rack/` and its lazy views `/lab/rack/views/`; the cabinet excerpt and `derived.uUsed` on `/lab/`; the home "Hardware readout" (`devicesByRole`, branded devices only); the cabinet thumb; the fronts, names and positions on Sheet 02 |
-| `src/data/lab/servers.ts` | Sheet 02: the four machines that run things (`r730`, `r730-2`, `mini`, `rpi-4b`): job, CPU, cores, threads, memory, storage, OS, what runs on it. The R730's numbers come from `server.ts`, the R730-2's from `r730-2.ts`, the Proxmox version and the VMs on each host from `stack.ts` (a VM is on the R730 unless it has `on: 'r730-2'`), names and positions from `rack.ts`; the Mac mini's and the Pi's numbers are written here | Sheet 02 on `/lab/servers/` (drawing, schedule, cards, the table under it); the servers thumb reads `rack.ts` |
-| `src/data/lab/server.ts` | Sheet 02A: the R730 as built (16 front bays, drives, pools, the PERC H730P Mini in HBA mode, risers, NICs, internal parts) | Sheet 02A on `/lab/r730/` and its lazy views `/lab/r730/views/`; the R730's row on Sheet 02; the kit excerpt `r730/R730Excerpt.astro` (not placed on any page; `/lab/` is at its HTML budget); pools, threads, memory, controller and drive count on Sheet 03; the `/lab/` hero; the home readout; the guide |
-| `src/data/lab/r730-2.ts` | Sheet 02B: the second R730 as built, "R730-2" on the site (8 front bays numbered 0–7 left to right in the `bays-0-7` zone, four drives, two pools, the PERC H730 Mini in HBA mode, CPUs, the DIMMs and their sockets, the GPU, NICs and the uplink from `rack.ts` `links`, PSUs, internal parts) | Sheet 02B on `/lab/r730-2/` (drawing, cards, at a glance, the pools); the R730-2's CPU, threads, memory and storage on Sheet 02 |
-| `src/data/lab/snapshots/` | The R720xd as built on 2026-09-28, **frozen** (its own `server-…` and `types-…`) | Nothing live: only the post `src/content/blog/from-hardware-raid-to-zfs.mdx` (its figures in `src/components/drawing/post/{fig.ts,BayMap,Pools,TwoCables,SheetLink}.astro`, the MDX's own `import { server }`, the post's `path` thumb) and the archive `/lab/r720xd/` (+ `/lab/r720xd/views/`, `src/components/drawing/r720xd/`). Never edit it |
+| `src/data/lab/stack.ts` | Sheet 03: three layers → groups → items, each `running` or `planned`, with a `card`. Line 1 is the sync marker. | Sheet 03 (`src/components/drawing/stack/*` via `model.ts`) on `/lab/stack/` and the "Layer by layer" list under it; "What runs on it" on `/lab/` (`stack/StackExcerpt.astro`: a box and a name per item, each layer's `title` and `purpose`); the stack thumb on `/lab/` (`rack/SheetThumb.astro`) and on the Sheet 03 card at the end of the AI operator post (`post/SheetLink.astro`); the VMs and the Proxmox version on Sheet 02 |
+| `src/data/lab/rack.ts` | Sheet 01: the cabinet, devices (top-down U), shelves, links, the `/lab/` role list | Sheet 01 on `/lab/rack/` and its lazy views `/lab/rack/views/`; the cabinet excerpt on `/lab/` and the names beside it (`devicesByRole`); "11U used, 13U waiting for a bad idea" (`derived.uUsed`, `derived.uFree`) on `/lab/`, `/lab/rack/` and the home page's lab screen; the lit units of the tallest rack in the `racks` land (`uMap`, through `src/lib/land/data.ts`) on `/lab/` and the home page; the link speeds in the words under Sheet 01; the cabinet thumb; the fronts, names and positions on Sheet 02 |
+| `src/data/lab/servers.ts` | Sheet 02: the four machines that run things (`r730`, `r730-2`, `mini`, `rpi-4b`): job, CPU, cores, threads, memory, storage, OS, what runs on it. The R730's numbers come from `server.ts`, the R730-2's from `r730-2.ts`, the Proxmox version and the VMs on each host from `stack.ts` (a VM is on the R730 unless it has `on: 'r730-2'`), names and positions from `rack.ts`; the Mac mini's and the Pi's numbers are written here | Sheet 02 on `/lab/servers/` (drawing, schedule, cards, the four in words under it); the machine, core and memory line on `/lab/` (`totals`); the machine and core line on the home page's lab screen (`machines`); the links to 02A and 02B on `/lab/` (`sheet`). The servers thumb reads `rack.ts` |
+| `src/data/lab/server.ts` | Sheet 02A: the R730 as built (16 front bays, drives, pools, the PERC H730P Mini in HBA mode, risers, NICs, internal parts) | Sheet 02A on `/lab/r730/` and its lazy views `/lab/r730/views/`; the R730's row on Sheet 02; the kit excerpt `r730/R730Excerpt.astro` (not placed on any page); pools, threads, memory, controller and drive count on Sheet 03; the core and memory totals on `/lab/` and the home page, through `servers.ts` |
+| `src/data/lab/r730-2.ts` | Sheet 02B: the second R730 as built, "R730-2" on the site (8 front bays numbered 0–7 left to right in the `bays-0-7` zone, four drives, two pools, the PERC H730 Mini in HBA mode, CPUs, the DIMMs and their sockets, the GPU, NICs and the uplink from `rack.ts` `links`, PSUs, internal parts) | Sheet 02B on `/lab/r730-2/` (drawing, cards, the facts, the pools); the R730-2's CPU, threads, memory and storage on Sheet 02; the same totals, through `servers.ts` |
+| `src/data/lab/snapshots/` | The R720xd as built on 2026-09-28, **frozen** (its own `server-…` and `types-…`) | Nothing live: only the post `src/content/blog/from-hardware-raid-to-zfs.mdx` (its figures in `src/components/drawing/post/{fig.ts,BayMap,Pools,TwoCables,SheetLink}.astro`, the MDX's own `import { server }`) and the archive `/lab/r720xd/` (+ `/lab/r720xd/views/`, `src/components/drawing/r720xd/`). Never edit it |
 | `src/data/lab/types.ts` | Unions and shapes (`DeviceId`, `DriveId`, `PoolId`, `CardLines`, `Status`) | type-checks all of the above |
-| `labSpec` in `src/data/site.ts` | `lastRevised`/`lastRevisedIso`, `status`, `lede`, `drawings` (sheet cards, notes, `state`), `changelog` | `/lab/` (hero badge, Drawn to spec, changelog); home lab section (`labSpec.changelog[0]`, status); guide (`lastRevised`, status); `/docs/` and `/docs/setup/` ("Revised …") |
+| `labSpec` in `src/data/site.ts` | `lastRevised`/`lastRevisedIso`, `status`, `drawings.sheets` (title, link, `note`, `thumb`, `state`), `changelog`, the desk (`workstation`) | `/lab/`: "Drawn to spec" (`drawings.sheets`), "How it got here" (`changelog`), the page `description` (`lastRevised`). The Sheet 03 card in the AI operator post (its title and `note`). Every `range` land: a peak per changelog day (`src/lib/land/data.ts`). Nothing renders `status`, `lastRevisedIso`, `state` or a changelog `cta`; keep the first three true anyway |
 
 Hand-written copy that does **not** follow the data. Re-read it after every sync and fix what's
 no longer true:
 
-- `src/pages/index.astro`: the lab `SectionHead` lede ("Two servers, three Talos nodes, all of it
-  in git.") and the compute note of the hardware readout (`roleNote.compute`: "Two Proxmox hosts,
-  and a Mac for macOS CI" while the cabinet lists more than one compute device).
-- `src/pages/guide.json.ts`: the `homelab` answer's sentences (Cilium, Flux, Ansible, the Pi,
-  UDM Pro, UNAS).
-- `src/pages/lab.astro`: the stack section lede ("The top floor is finished, for now."), the page
-  `description`, and the hero's stat labels ("cores, … threads, in four machines", "of RAM between
-  them", "of raw disk, the NAS included"). The numbers are `totals` in `servers.ts`: the four
-  machines' cores, threads and memory, and every data disk as labelled (the machines' drives plus
-  `nas` in `rack.ts`; the NAS's cache drives and the spare on the bottom shelf aren't counted).
-- `src/pages/lab/stack.astro`: hero lede ("Nothing dashed.") and page `description`.
-- `src/pages/lab/r730.astro`: the page `description`.
-- `src/pages/lab/r730-2.astro`: the hero lede, the quip and the page `description`.
-- `src/pages/lab/servers.astro`: the hero lede ("Four machines do the work. Two Dells run
-  Proxmox, …"), the colophon and the page `description`.
-- `src/pages/guide.json.ts`: the `rack` answer (what is on the top shelf, what each sheet shows).
-- `labSpec.status`, `labSpec.lede`, `labSpec.drawings.lede`, `labSpec.drawings.sheets[].note` and
-  `.state`. If something goes `planned` again, the "done" wording goes: status, ledes, the Sheet 03
-  note, the stack hero lede and `src/content/docs/setup.md`'s homelab line.
+- `src/pages/index.astro`: "One cabinet" on the lab screen. The numbers around it are computed.
+- `src/pages/lab.astro`: the opening's `lead` ("A small data center in my house. …"), "Two of these
+  you can try yourself." (omp-cloud and Dash, coloured and linked by id in `PRODUCTS`,
+  `src/components/drawing/stack/StackExcerpt.astro`) and the page `description`.
+- `src/pages/lab/rack.astro`: "What’s plugged into what" (what hangs off the gateway; one speed,
+  the R730's link's, stands for both servers, the Mac mini and the Pi) and the page `description`.
+- `src/pages/lab/servers.astro`: the line under the title ("Four machines do the work. Two Dells run
+  Proxmox, …") and the page `description`.
+- `src/pages/lab/r730.astro`: the line under the title, the end of `quip` ("The bad ideas have to
+  fit in fewer slots now.") and the page `description`.
+- `src/pages/lab/r730-2.astro`: the line under the title, the end of `quip` ("The GPU is on trial,
+  …") and the page `description`.
+- `src/pages/lab/stack.astro`: the line under the title ("Nothing dashed.") and the page
+  `description`.
+- `labSpec.drawings.sheets[].note` in `src/data/site.ts`. If something goes `planned` again,
+  "Nothing dashed" goes from the Sheet 03 note and from `stack.astro`.
+- `src/content/docs/setup.md`: the "Homelab" section, which links the sheets by name.
 - The sheet `desc` props (the SVG's text description): Sheet 01 in
   `src/components/drawing/rack/CabinetSheet.astro` and the `/lab/` excerpt's in
   `rack/CabinetExcerpt.astro` (both list every device and U), Sheet 02A in
@@ -75,7 +73,8 @@ no longer true:
 - `server.ts` cards that mention the stack: `memory.card` ("three Talos nodes at 24 GiB each"),
   the `fast` drives' cards ("the Talos nodes included").
 - Cards that name the second host: `stack.ts` `zfs`, `proxmox`, `rpi`, `r730-2`, `robomp` and
-  `desktop`; `rack.ts` `r730-2` and `udm-pro` (which gateway port goes where).
+  `desktop`; `rack.ts` `r730-2` and `udm-pro` (what is wired to the gateway; NEVER a port number or
+  position).
 - The numbers written out in `servers.ts` for the Mac mini and the Pi, and in `r730-2.ts` for the
   R730-2 (they repeat what `rack.ts` and `stack.ts` cards say: change them together).
 - The `stack.ts` header comment ("`status` is as of YYYY-MM-DD").
@@ -168,8 +167,9 @@ add the answer here.
 5. **Edit the data** with the recipes below. Hardware change to drives, pools or bays: edit the
    live `server.ts`; never the frozen snapshots ("The frozen R720xd archive").
 6. **Re-read the hand-written copy** listed above and fix what's no longer true.
-7. **Revisions and changelog**: bump a sheet's REV if its drawing changed materially; add a
-   changelog entry per milestone; bump `lastRevised` if the month changed.
+7. **Revisions, changelog, pictures**: bump a sheet's REV if its drawing changed materially; add a
+   changelog entry per milestone; bump `lastRevised` if the month changed; after a changelog entry
+   or a change to the rack units in use, redraw the pictures ("The still pictures and share cards").
 8. **Privacy scan** the diff, then **verify** (both below).
 9. **Update the marker** to the homelab commit the data now reflects, dated with that commit's
    date (`git -C ../homelab log -1 --date=short --format='%h %ad' <hash>`). Usually `HEAD`; if you
@@ -206,10 +206,9 @@ telemetry, dates of measurement, firmware or serials. For planned things the dra
   each group, an empty group's card in that group's place), so every number after it shifts:
   expected. Never hard-code a number.
 - `name` is the fixture lettering: it must fit two lines of 14 characters, or the drawing falls
-  back to `card.title` (the observability item's long name draws as "Observability"). In the
-  `/lab/` excerpt a `name` over 22 characters is replaced by the title too.
-- `what` is one short phrase; it's the line on `/lab/stack/` and, for `udm-pro`, `unas` and
-  `rpi`, the home readout's notes.
+  back to `card.title` (the observability item's long name draws as "Observability"). `/lab/` prints
+  the `name` in full.
+- `what` is one short phrase: the line on `/lab/stack/`.
 - Gone: delete the item. Don't delete `cilium` or `proxmox-csi`: the drawings draw them by id
   (see gotchas).
 
@@ -233,7 +232,7 @@ telemetry, dates of measurement, firmware or serials. For planned things the dra
 - The group's `card` ("Nothing decided yet…") only exists while the group is empty. The check at
   the bottom of `stack.ts` throws if an empty group has no card, so put it back if the last app
   ever goes.
-- Keep Sheet 03's `desc` ("an apps storey of running apps") and the `/lab/` excerpt in step.
+- Keep Sheet 03's `desc` ("an apps storey of running apps") in step.
 
 ### Add or flip a standalone VM (group `standalone`, e.g. `robomp`)
 
@@ -260,9 +259,9 @@ names the R730's pools only; its size goes in the card): it draws on the R730-2'
 
 Set `count` and `vm` from `infra/tofu/talos.tf` (`nodes` map size; `cores`;
 `memory.dedicated / 1024`; `disk.size`; the datastore's pool), and `version` from
-`talos_version`. Then update the card title (`Talos nodes ×3`) and its first two lines, the
-home lede in `src/pages/index.astro`, Sheet 03's `desc`, and `server.ts` `memory.card`. The
-section, plan, dimensions, hero, guide and excerpt follow. Check the limits below first.
+`talos_version`. Then update the card title (`Talos nodes ×3`) and its first two lines, Sheet 03's
+`desc`, and `server.ts` `memory.card`. The section, plan, dimensions and the `/lab/` excerpt (a box
+per node) follow. Check the limits below first.
 
 ### Hardware (`server.ts`, `rack.ts`, `types.ts`)
 
@@ -294,13 +293,13 @@ coordinates.
   top-to-bottom order. Rails count from the top: `at(8, 9)` is U8–9, `at(10)` is U10, and
   `top ≤ bottom`. Load-time checks in `rack.ts` throw on: a duplicate id; a racked device whose
   `card.kind` doesn't end with its U label (`'NAS · U8–9'`, en dash); overlapping U ranges; a
-  non-shelf device missing from `listed` (the `/lab/` role groups). Shelf items use
+  non-shelf device missing from `listed` (the `/lab/` names and Sheet 01's schedule). Shelf items use
   `{ kind: 'shelf', shelf, x }` (mm from the shelf's left edge; nothing checks overlaps), plus
   `atop: '<id>'` when the thing stands on another shelf item instead of on the tray (the Pi and
   the ONT on the thin client) and `back: <mm>` when it is tucked behind its neighbours (the PoE
-  injector). Give `maker` only to branded gear: the home readout lists devices with a `maker`.
-  `links` are documented links only. A machine that runs things also gets a row in
-  `servers.ts` and `sheetHref: '/lab/servers/'`.
+  injector). `links` are documented links only; NEVER render a link's `port`. A machine that runs
+  things also gets a row in `servers.ts` and `sheetHref: '/lab/servers/'`. A device on the rails
+  changes the lit units in the land: redraw the pictures ("The still pictures and share cards").
 
 ## The frozen R720xd archive
 
@@ -358,8 +357,9 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   would drop 50 and the `bulk` footing would run under the title block. Nothing throws: look at
   the sheet, and redraw `SectionView.astro` (more columns, or shorter storeys) before adding it.
 - Particles: ≤ 8 per instance, ≤ 12 per drawing (README). The section uses 8 and the plan 5.
-- The `/lab/` excerpt (`StackExcerpt.astro`) letters each thing's number inside its chip instead
-  of drawing a balloon: with balloons `/lab/` goes over its HTML budget.
+- The `/lab/` excerpt (`StackExcerpt.astro`) is a plain picture: three plates, a box per thing, no
+  numbers, nothing clickable but the omp-cloud and Dash names. A layer with more than 8 boxes sets
+  them 7 across; past 21 they start a fourth row and shrink, so look at the plate.
 
 **Sheet 01** (`src/components/drawing/rack/`):
 
@@ -381,11 +381,12 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   (`covered` in `model.ts`) gets its isometric balloon in the left column, pointing at its front;
   a tucked-back thing's leader lands on the end that shows (`showsAt`).
 - The rear view has 12 particles, the limit: a new link takes one from another. Its two runs
-  down to the servers use the inner cable lanes (lane 0 the R730-2 from gateway port 8, lane 1
-  the R730 from port 3; the R730's run crosses the R730-2's lane once, unavoidably); the runs up
+  down to the servers use the inner cable lanes (lane 0 the R730-2, lane 1 the R730; the R730's
+  run crosses the R730-2's lane once, unavoidably); the runs up
   take the next lanes in the order of how high they end (NAS, Mac mini, injector, Pi, ONT), then
   PoE and the ISP. The link labels go outermost lane first, top to bottom, so their leaders
-  don't cross. The front view's Detail B (U1–16) calls out gateway ports 3, 8, 9, 11, 6 and 2.
+  don't cross. Runs leave the gateway's end as one bundle, and the front view's Detail B (U1–16)
+  calls out the gateway, the NAS and the injector: NEVER draw or letter which port a link uses.
 - The cabinet is **24U** (`cabinet.heightU` in `rack.ts`): the bottom shelf is U23–24 and U17–22
   are free. Its outer height is not measured (`outerHeightMeasured: false`; `outer.h` is the rails
   plus the plinth and roof as drawn), so the front and side views leave that dimension off: set
@@ -402,7 +403,7 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   like `poe-injector`, `patch-cables`, `spare-drive`, `r730`, `r730-2`, `mini`. A new device
   usually needs a look at each.
 - The `/lab/` excerpt draws `lite` panels: no carrier detail, perforations, buttons, lights or
-  labels, and fewer vent lines. That is what keeps `/lab/` inside its budget.
+  labels, and fewer vent lines.
 - The OFF SHEET box holds one device (the U7 Pro) and its note is hard-coded ("CEILING OR WALL ·
   POE"); a second `elsewhere` device draws on top of it.
 - Front, side and rear views are lazy: built into `/lab/rack/views/` and fetched after load, so
@@ -452,7 +453,7 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   shared bit lettering. Read the page before adding a drive or a pool: nothing checks that the
   drawn bays and pools tree still fit.
 - `R730Excerpt.astro` is a kit excerpt (`id?` `'r730-bays'`, `caption?`, `fig?`, `breakout?`),
-  not placed on any page: `/lab/` has no room left in its HTML budget.
+  not placed on any page.
 - The page links to the archived R720xd sheet and back to Sheet 02; keep both links.
 
 **Sheet 02 (archived R720xd, frozen)** (`src/components/drawing/r720xd/`, reads only `src/data/lab/snapshots/`):
@@ -467,13 +468,10 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
 
 **Budgets** (`npm run check:perf`, after a build; CI runs it and a miss blocks the deploy):
 drawing pages (`/lab/`, `/lab/rack/`, `/lab/servers/`, `/lab/r730/`, `/lab/r730-2/`, `/lab/r720xd/`,
-`/lab/stack/`, the R720xd post) HTML ≤ 80 KB raw / 20 KB gzip; lazy partials (`/lab/rack/views/`,
-`/lab/r730/views/`, `/lab/r720xd/views/`) ≤ 96 / 18; every page CSS ≤ 90 / 24, JS ≤ 64 / 24. More
-fixtures, apps, cabinet devices and changelog entries grow `/lab/`, which sits at 79.99 KB raw,
-right at the limit: a stack item costs it about 0.7 KB (a chip and a card), a changelog entry
-about 0.5 KB and a listed cabinet device about 0.9 KB. Anything new there needs a saving first. A
-spread (`<g {...at(…)}>`) makes Astro add a scope class to every element it renders, so the
-excerpts set attributes one by one.
+`/lab/stack/`, the three posts with drawings) HTML ≤ 80 KB raw / 20 KB gzip; lazy partials
+(`/lab/rack/views/`, `/lab/r730/views/`, `/lab/r720xd/views/`) ≤ 96 / 18; the home page HTML ≤ 48 /
+14; every page CSS ≤ 90 / 24, JS ≤ 64 / 24. Sheets 01 and 03 are the heaviest, at about 65 KB raw;
+`/lab/` is near 50.
 
 ## Revisions and stamps
 
@@ -495,24 +493,39 @@ excerpts set attributes one by one.
   origin/main:<sheet file>` doesn't carry that REV. Otherwise add a letter.
 - Sheet 03 is `AS BUILT` (and `labSpec.drawings.sheets[2].state` is `'As built'`) while nothing
   in `stack.ts` is planned. A planned item turns it back to `IN PROGRESS`, tone `wip`, and
-  `'In progress'`, with its own REV; the line key's "Planned" entry and the `/lab/stack/` glance
-  row come back by themselves.
+  `'In progress'`, with its own REV; the line key's "Planned" entry, "(planned)" after the name on
+  `/lab/stack/` and `/lab/`, and the dashed boxes come back by themselves.
 - Post figures carry their own FIG strips: leave them.
 
 ## Changelog and copy
 
-- One `labSpec.changelog` entry per milestone, **newest first** (index 0 is "latest" on `/lab/`
-  and the home page shows it):
-  `{ date: 'YYYY-MM-DD', title, href?, note?, cta? }`. The date is the milestone's: the date of
+- One `labSpec.changelog` entry per milestone, **newest first** (`/lab/` prints them in order):
+  `{ date: 'YYYY-MM-DD', title, href?, note? }`. The date is the milestone's: the date of
   the homelab commit that built it (for older history, PLAN's "Built" date). `href` is a post, or
-  the sheet that shows it (`/lab/stack/`); `cta` is the link text and defaults to "Read the post",
-  so set it for sheets ("See the stack"). Titles: "A → B" for a swap, or "X, Y" (the part after
-  the last ", " is highlighted on `/lab/`).
+  the sheet that shows it (`/lab/stack/`), and the title links to it. Titles: "A → B" for a swap, or
+  "X, Y".
+- An entry adds to the range on its date, everywhere the range is drawn. One whose `href` is a post
+  adds nothing: the post is already there.
 - Not every sync is a milestone. Version bumps and fixes get no entry.
 - `lastRevised` / `lastRevisedIso` are month-grained (`'Oct 2026'`, `'2026-10'`) and are literal
   types in `labSpec`'s type annotation: change the annotation and the value together.
 - Notes and card lines are the owner's voice: short, plain, first person, a little funny, never
   salesy. Quote every new line in the report.
+
+### The still pictures and share cards
+
+The land is drawn live from the data, but its stills (no JS, no WebGL, reduced motion) and the share
+cards are files. After a changelog entry or a change to the rack units in use, start a **fresh**
+`npm run dev` and run both against its address (default `http://127.0.0.1:4321`; `CHROME=<path>`
+picks a browser, which needs WebGL2):
+
+```sh
+node scripts/land-stills.mjs    # public/img/land/*.webp
+node scripts/share-images.mjs   # public/img/social-*.png, three post cards, and the icons
+```
+
+Look at `racks.webp`, `range.webp` and `public/img/social-lab.png`, and commit what changed with the
+sync. A dev server that has seen an edit to `src/lib/land/` can leave the streams out of the home card.
 
 ## Privacy
 
@@ -520,7 +533,8 @@ Never publish: IP addresses, subnets, VLAN IDs, VIPs, VMIDs, MACs, hostnames and
 (including anything under the home domain), serial numbers and WWNs, device paths, bucket names,
 1Password vault, item or account names and `op://` refs, tokens and other credentials, SSH keys,
 firmware versions, security design (how secrets flow and who holds them, agent autonomy levels,
-state encryption), the homelab repo's URL, and anything about location. Fine: product models,
+state encryption), which port a cable uses (NEVER a port number or position), the homelab repo's
+URL, and anything about location. Fine: product models,
 counts, sizes, pool names, tool names and major.minor versions.
 
 Off the site by owner decision, even though they aren't private values: external-dns, tenants and
@@ -592,20 +606,27 @@ npm run check:perf   # budgets, after the build
 npm run check:images
 ```
 
-Then serve the build (`npx astro preview --host 127.0.0.1 --port <free port>`) and open `/`,
-`/lab/`, `/lab/stack/`, `/lab/rack/`, `/lab/servers/`, `/lab/r730/` and `/lab/r730-2/` at 1440 and 390 wide:
+Then serve the build (`npx astro preview --host 127.0.0.1 --port <free port>`) and open these at 1440
+and 390 wide:
 
-- Every changed part is there, solid or dashed as intended, with the right balloon.
-- Click (and Enter on) a numbered part on each sheet and on the `/lab/` excerpts: the card
-  opens with the new lines; Esc closes it.
+- `/`: the lab screen's units, machines and cores match the data.
+- `/lab/`: the title's units, and the tallest rack lit on the same ones; the cabinet and the names
+  beside it; a box and a name for every stack item, omp-cloud and Dash in their colours and linked;
+  the new changelog entry first, and pointing at it lights its peak on the range above.
+- `/lab/rack/`, `/lab/servers/`, `/lab/r730/`, `/lab/r730-2/`, `/lab/stack/`: every changed part is
+  there, solid or dashed as intended, with the right balloon, and the words under the drawing agree.
+- `/blog/i-rebuilt-my-homelab-for-an-ai-operator/`: the Sheet 03 card at the end, after a stack change.
+- Click (and Enter on) a numbered part on each sheet, and a part and a name on the `/lab/` cabinet:
+  the card opens with the new lines; Esc closes it.
 - On `/lab/rack/` and `/lab/r730/`, open the lazy tabs (Front, Side, Rear; Exploded,
   R720xd → R730).
 - Zero console errors; at 390 the page doesn't scroll sideways
   (`document.documentElement.scrollWidth <= innerWidth`; the sheets pan inside their frame, that's
-  fine). The home stack line wraps without overflow as it grows (a hyphenated name such as
-  cert-manager may break at its hyphen at 390; that's the browser, not a bug).
-- Take screenshots with `prefers-reduced-motion: reduce` emulated: otherwise the sheets and
-  excerpts plot in as they scroll into view, and an early shot shows an empty frame.
+  fine).
+- Take screenshots of the drawings with `prefers-reduced-motion: reduce` emulated: otherwise they
+  plot in as they scroll into view, and an early shot shows an empty frame. The land then shows its
+  still, which is how to check the redrawn pictures; the live land needs WebGL and motion allowed.
+- Search the built HTML of the lab pages and the two live `/views/` partials for port numbers.
 - The post and the archive (`/lab/r720xd/`, its views): unchanged (the freeze check), whenever
   shared drawing code, `rack.ts` or the styles changed.
 
@@ -615,7 +636,7 @@ Stop the preview server when done.
 
 1. Commit locally, one conventional commit:
    `feat(lab): sync with homelab <short hash>` (body: the items changed). Stage only the lab files
-   you edited.
+   you edited and the pictures you redrew.
 2. Don't push or deploy. Ask the owner.
 3. Report: each site change with the homelab commit or file behind it; every new line of copy,
    quoted; what you left off and why (private, not built, ambiguous); the new marker; the checks
@@ -627,7 +648,7 @@ Stop the preview server when done.
 - No layer toggles, cursor readouts or status bars.
 - Don't edit post prose or anything the frozen R720xd archive reads, and don't let a shared change
   silently rewrite the post.
-- Don't put external-dns, tenants or tenant apps on the lab pages, in lab data, drawings or the guide.
+- Don't put external-dns, tenants or tenant apps on the lab pages, in lab data or on drawings.
 - Don't link or quote the homelab repo on any rendered page: no URL, path or hash. The only
   traces are the source-comment marker in `stack.ts` and the commit subject, both a short hash.
 - Don't write to `../homelab`.

@@ -40,17 +40,3 @@ export const visibleTags = (tags: readonly string[] | undefined, n?: number): st
   (tags ?? []).filter((t) => t !== 'blog').slice(0, n ?? 99);
 
 export const fmtNum = (n: number): string => n.toLocaleString('en-US');
-
-/** `--d:N` reveal stagger step, or undefined. */
-export const delay = (d: number | undefined | null): string | undefined => (d == null ? undefined : `--d:${d}`);
-
-export const pad2 = (n: number | string): string => String(n).padStart(2, '0');
-
-/** Hostname without `www.`, for source labels. */
-export const hostOf = (href: string): string => {
-  try {
-    return new URL(href).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-};

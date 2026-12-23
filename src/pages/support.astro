@@ -1,34 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SupportCards from '../components/ui/SupportCards.astro';
+import Opening from '../components/Opening.astro';
+import { linkProps } from '../components/ui/format';
+import { supportLinks } from '../data/site';
 ---
 
-<BaseLayout
-  title="Support"
-  description="Everything here is free and stays free. Support is optional."
->
-  <!-- ============ Header ============ -->
-  <header class="head wrap" aria-labelledby="page-title">
-    <h1 class="display" id="page-title" data-reveal style="--d:1">Support the <em>notes</em>.</h1>
-    <p class="lede" data-reveal style="--d:2">
-      Everything here is free and stays free. If something saved you an afternoon, these help cover lab costs and
-      writing time.
-    </p>
-    <SupportCards d={3} />
-    <div class="thanks" data-reveal style="--d:4">
-      <p class="quote">Thank you.</p>
-      <p class="meta">Matthew · TechDufus</p>
-    </div>
-  </header>
+<BaseLayout title="Support" description="Everything here is free and stays free. Support is optional." footer={false}>
+  <Opening
+    scene="dawn"
+    height="full"
+    title="Support the notes."
+    lead="Everything here is free and stays free. If something saved you an afternoon, these help cover lab costs and writing time."
+  >
+    <ul>
+      {
+        supportLinks.map((link) => (
+          <li>
+            <a class="do" {...linkProps(link.href)}>{link.label}</a>
+            <p>{link.details}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="line">Thank you.</p>
+  </Opening>
 </BaseLayout>
 
 <style>
-  /* Page head (mockup blog.html .head) */
-  .head { padding-block: clamp(40px, 7vw, 104px) clamp(48px, 6vw, 88px); }
-  .head .display { max-width: 14ch; }
-  .head .lede { margin-top: 28px; }
-
-  .thanks { margin-top: 56px; }
-  .thanks::before { content: ""; display: block; width: 32px; height: 1px; background: var(--gold-line); margin-bottom: 28px; }
-  .thanks .meta { margin-top: 14px; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 28px;
+    margin-top: 12px;
+  }
+  li p {
+    margin-top: 10px;
+    color: var(--ink-2);
+    font-size: 1rem;
+  }
+  .line {
+    margin-top: 12px;
+  }
 </style>

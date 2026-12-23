@@ -1,6 +1,7 @@
 # Drawing kit
 
-Gold-ink engineering drawings for the lab pages and posts. Everything is built at compile time in
+Engineering drawings for the lab pages and posts, in pale lime lines on black (the `gold` in the
+token and class names is that ink). Everything is built at compile time in
 Astro; the browser only gets SVG, a little CSS and one small script.
 
 | Piece | Path |
@@ -21,7 +22,7 @@ Astro; the browser only gets SVG, a little CSS and one small script.
   Pass plain data to a primitive and it lays itself out twice, once for the ~680px prose column
   and once for a phone, 272 units wide and reflowed vertically (so 10.5-unit notes read at 12px
   or more and 12-unit labels at 14px or more on a 320px-wide figure). Figures sit in the text column
-  (or break out of it), carry a one-line caption, and can have a FIG title strip.
+  (or stand wider, centred on it), carry a one-line caption, and can have a FIG title strip.
 
 If a post needs a picture that isn't a flow, stack, comparison, lanes or bars, draw it inside
 `<Figure>` by hand (see [Hand-drawn figures](#hand-drawn-figures)) rather than building a new
@@ -49,7 +50,7 @@ the post that's imported the same way. Types (`FlowNode`, `StackLayer`, …) com
 | `title` | `string` | required | Figure title: the SVG's accessible name, and the strip title when `fig` is set. |
 | `caption` | `string` | none | One short line under the figure, in voice. |
 | `fig` | `number \| string` | none | FIG title strip: `3` → "FIG 3", or a full number such as `"TD-LAB-02 · FIG 3"`. Omit it for no strip. |
-| `breakout` | `boolean` | `false` | Lays out 920 wide and breaks into the right margin of the post layout. |
+| `breakout` | `boolean` | `false` | Lays out 920 wide, centred on the post's text column. |
 | `hint` | `boolean \| string` | on when any node has a `card` | The "Hover or tap anything numbered." cue beside the caption. |
 | `desc` | `string` | generated from the data | The SVG `<desc>`. Write one when the generated sentence isn't good enough. |
 | `scale`, `rev`, `date` | `string` | `"NTS"`, `"A"`, none | Strip fields. |
@@ -316,29 +317,31 @@ drawing), `Stamp`, `LineKey`, `ScaleBar`, `URuler`, `DrawingDefs`, `Monogram`, `
 
 | Sheet | Page | Data | Excerpt (for `/lab` or a post) |
 | --- | --- | --- | --- |
-| TD-LAB-01 · The cabinet | `/lab/rack/` | `src/data/lab/rack.ts` | `rack/CabinetExcerpt.astro`: `id?` (`'lab-cab'`), `caption?`, `href?` |
+| TD-LAB-01 · The cabinet | `/lab/rack/` | `src/data/lab/rack.ts` | `rack/CabinetExcerpt.astro`: `id?` (`'lab-cab'`) |
 | TD-LAB-02 · The servers | `/lab/servers/` | `src/data/lab/servers.ts` (the four machines, gathered from `rack.ts`, `server.ts`, `r730-2.ts` and `stack.ts`) | none: `servers/ServersSheet.astro` is the whole sheet |
 | TD-LAB-02A · The R730 | `/lab/r730/` | `src/data/lab/server.ts` | `r730/R730Excerpt.astro`: `id?` (`'r730-bays'`), `caption?`, `fig?`, `breakout?` (not placed on any page now) |
 | TD-LAB-02B · The R730-2 | `/lab/r730-2/` | `src/data/lab/r730-2.ts` | none: `r730-2/R7302Sheet.astro` is the whole sheet |
 | TD-LAB-02 · The server (archived R720xd, frozen) | `/lab/r720xd/` | `src/data/lab/snapshots/server-2026-09-28.ts` | `r720xd/ServerExcerpt.astro`: `id?` (`'r720-bays'`), `caption?`, `fig?`, `breakout?` (not placed on any page now) |
-| TD-LAB-03 · The stack | `/lab/stack/` | `src/data/lab/stack.ts` | `stack/StackExcerpt.astro`: `id?` (`'sx'`), `caption?`, `href?` |
+| TD-LAB-03 · The stack | `/lab/stack/` | `src/data/lab/stack.ts` | `stack/StackExcerpt.astro`: the three layers as one plain picture, no kit and no props |
 
 - Types are in `src/data/lab/types.ts`. Every clickable thing carries its own
   `card: { title, kind?, lines }`, so a sheet and its excerpt say the same thing.
 - An excerpt's `id` prefixes its part and card ids, so an excerpt and the full sheet (or two
   excerpts) can share a page.
-- `rack/SheetThumb.astro` (`kind: 'cabinet' | 'servers' | 'stack' | 'path' | 'lanes'`) is the
-  small decorative line drawing on the `/lab` "Drawn to spec" cards (`path` and `lanes` are the
-  two posts' cards).
+- `rack/SheetThumb.astro` (`kind: 'cabinet' | 'servers' | 'stack'`) is the glimpse of a sheet beside
+  its link on `/lab`.
+- The drawings show what connects to what, never which port: no port numbers, and no line that lands
+  on a particular jack of the gateway or a server.
 - A sheet's schedule (the numbered table in its right column) is styled by
   `src/styles/schedule.css` (`.rk-list`), imported by `rack/DeviceList.astro` and
   `servers/ServersSheet.astro`.
 - Sheet 02 draws each machine's front with the cabinet's panel line work (`frontPanel()` in
   `rack/model.ts`), so a panel traced in `rack.ts` shows on both sheets.
 - The two server sheets share `src/styles/server-sheet.css` (lettering, drives in their pool's
-  colour, DIMM sticks) and their pages share `src/styles/server-page.css` (hero, at a glance,
-  pools). Sheet 02B reuses the path helpers, the R730 board geometry and `Key.astro` from `r730/`;
-  its faces come from `rack/model.ts` and its plan from `r730-2/geom.ts`.
+  colour, DIMM sticks). Every sheet page shares `src/styles/server-page.css`, which `Sheet` loads
+  (title, facts, pools, next sheet, and the archive page's look). Sheet 02B reuses the path helpers,
+  the R730 board geometry and `Key.astro` from `r730/`; its faces come from `rack/model.ts` and its
+  plan from `r730-2/geom.ts`.
 - The R720xd sheet is a frozen archive (stamped SUPERSEDED, off the `/lab` sheet index): the
   snapshots, `r720xd/`, `post/` and `src/pages/lab/r720xd*` never change. The live R730 sheet
   (Sheet 02A) is `src/pages/lab/r730.astro` with its components in `r730/`.

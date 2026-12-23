@@ -1,0 +1,49 @@
+---
+/**
+ * A place on the horizon. Fills its positioned parent, behind the content, and stands on the bottom
+ * edge. Text beside it in that parent (h1, h2, p, [data-calm]) gets a darker patch of sky by itself.
+ * To light single days on the whole range:
+ *   document.dispatchEvent(new CustomEvent('land:light', { detail: ['2026-10-11'] })), null to reset.
+ */
+import { landData } from '../../lib/land/data';
+import { day } from '../../lib/land/shape';
+
+interface Props {
+  scene: 'range' | 'clouds' | 'aurora' | 'spires' | 'dunes' | 'racks' | 'dawn' | 'flat';
+  /** ISO date of a post: the range close up, that post's peak lit in the middle. Two dates, older first, stand at a quarter and three quarters. */
+  focus?: string | [string, string];
+  /** First light behind the land. */
+  dawn?: boolean;
+}
+
+const { scene, focus, dawn = false } = Astro.props;
+const data = await landData();
+const near = focus ? [focus].flat().map(day) : undefined;
+const quiet = scene === 'dawn' || scene === 'flat';
+const place = {
+  scene: quiet ? 'range' : scene,
+  view: scene === 'dawn' ? 'low' : scene === 'flat' ? 'flat' : near,
+  dawn: scene === 'dawn' ? 0.75 : dawn ? 0.8 : undefined,
+  data: { days: scene === 'range' ? data.days : [], units: scene === 'racks' ? data.units : '' }
+};
+const still = `/img/land/${near ? (near.length > 1 ? 'pair' : 'focus') : dawn && scene === 'range' ? 'range-dawn' : scene}`;
+---
+
+<div class="land" aria-hidden="true" data-place={JSON.stringify(place)} style={`--still:url(${still}.webp);--still-tall:url(${still}-tall.webp)`}>
+  <div class="land__still"></div>
+</div>
+
+<script>
+  import '../../lib/land/place';
+</script>
+
+<style>
+  .land { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; container-type: size; }
+  .land :global(canvas) { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; opacity: 0; transition: opacity 0.7s ease; }
+  .land--live :global(canvas) { opacity: 1; }
+  .land--still :global(canvas) { display: none; }
+  /* The still stands in where there is no script or no WebGL. Its picture loads only then. */
+  .land__still { display: none; position: absolute; inset: 0; background: var(--still) 50% 100% / cover no-repeat; image-rendering: pixelated; }
+  :global(html:not(.js)) .land__still, .land--still .land__still { display: block; }
+  @container (max-width: 700px) { .land__still { background-image: var(--still-tall); } }
+</style>

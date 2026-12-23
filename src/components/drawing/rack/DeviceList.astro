@@ -8,26 +8,22 @@
   Styles: src/styles/schedule.css (shared with Sheet 02's schedule).
 
     shelves  add a Shelves group (the shelves and what's on them), so every balloon has a row
-    compact  the /lab excerpt: sized in px instead of the sheet's paper units
-    prefix   part-id prefix, when the drawing's parts are prefixed (the excerpt: "{id}-")
 */
 import '../../../styles/schedule.css';
 import { balloonOf, devicesByRole, devices, uText } from './model';
 
 interface Props {
   shelves?: boolean;
-  compact?: boolean;
-  prefix?: string;
 }
-const { shelves = false, compact = false, prefix = '' } = Astro.props;
+const { shelves = false } = Astro.props;
 const groups = [
   ...devicesByRole(),
   ...(shelves ? [{ role: 'shelf', label: 'Shelves', devices: devices.filter((d) => d.role === 'shelf') }] : []),
 ];
 ---
 
-<table class:list={['rk-list', compact ? 'rk-list--x' : 'rk-list--tight']}>
-  <caption>{compact ? 'The gear' : 'Schedule'}</caption>
+<table class="rk-list rk-list--tight">
+  <caption>Schedule</caption>
   <thead><tr><th scope="col">No</th><th scope="col">Device</th><th scope="col">U</th></tr></thead>
   {groups.map((g) => (
     <tbody>
@@ -35,7 +31,7 @@ const groups = [
       {g.devices.map((d) => (
         <tr>
           <td class="rk-list__n"><span>{balloonOf(d.id)}</span></td>
-          <th scope="row"><button type="button" data-balloon-for={prefix + d.id}>{d.name}</button></th>
+          <th scope="row"><button type="button" data-balloon-for={d.id}>{d.name}</button></th>
           <td class="rk-list__u">{uText(d)}</td>
         </tr>
       ))}

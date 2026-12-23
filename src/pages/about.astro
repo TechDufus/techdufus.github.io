@@ -1,148 +1,144 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHead from '../components/ui/SectionHead.astro';
-import Portrait from '../components/ui/Portrait.astro';
-import ProofPoints from '../components/ui/ProofPoints.astro';
-import Timeline, { type TimelineItem } from '../components/ui/Timeline.astro';
-import Principles from '../components/ui/Principles.astro';
-import { aboutCopy, aboutNow, homeOperatingStyle, profileSpotlight, siteMetadata, yahwai } from '../data/site';
+import Opening from '../components/Opening.astro';
+import { aboutCopy, aboutHowIOperate, homeOperatingStyle, yahwai } from '../data/site';
 
-// The body copy carries the old Tailwind link classes; render its links with the Studio `.link` style.
-const bodyParagraphs = aboutCopy.body.map((paragraph) => paragraph.replace(/class="[^"]*"/g, 'class="link"'));
-
-// The path by focus area, not employer or year. `when` carries the transition: why I switched.
-const toolkit = (name: string) => `<a href="https://github.com/TechDufus/${name}" target="_blank" rel="noopener noreferrer" class="link">${name}</a>`;
-const path: TimelineItem[] = [
-  { when: 'Where it started', what: 'PowerShell automation', bodyHtml: `Got bit by the automation bug in a heavily regulated shop. Built ${toolkit('AdminToolkit')} and ${toolkit('HelpDesk')}, stopped clicking through runbooks, and picked up Security+.` },
-  { when: 'Wanted the whole pipeline', what: 'DevOps', body: 'Scripts only covered my corner. I wanted to see how software actually ships, so I moved into DevOps: Terraform on Azure, CI/CD, PKI automation that went from hours to seconds. CISSP along the way.' },
-  { when: 'Wanted the app side too', what: 'Full-stack', body: 'I wanted to understand the apps I was deploying, so I joined a team that owned everything from app code to firewalls. Go services, Helm on GKE. Learned to care about the people using what I build.' },
-  { when: 'Wanted the platform underneath', what: 'Platform engineering', body: 'Big Kubernetes clusters, RBAC at scale, GitOps with ArgoCD, air-gapped environments, Ansible across whole fleets. Fast only counts if you can roll it back.' },
-  { when: 'Now', what: 'AI everything engineer', whatNote: 'Team lead, solutions architect', now: true, bodyHtml: `AI means one person can finally work across the whole stack, so I do: infra, code, and the agents that write it. I lead a team now, and most of that job is mentoring and training people to use AI well. On the side I built and run <a href="${yahwai.href}" target="_blank" rel="noopener noreferrer" class="link">${yahwai.name}</a>, an AI Bible-study tool.` }
-];
+const ext = { target: '_blank', rel: 'noopener' };
 ---
 
 <BaseLayout title="About" description={aboutCopy.intro}>
-  <div class="pg-about">
-  <!-- ============ Hero ============ -->
-  <section class="hero" aria-labelledby="page-title">
-    <div class="wrap hero__grid">
-      <div>
-        <div class="hero__id">
-          <Portrait size="avatar" loading="eager" />
-          <div>
-            <p class="serif">{profileSpotlight.nickname}</p>
-            <p class="meta">{siteMetadata.role}</p>
-          </div>
-        </div>
-        <h1 class="display" id="page-title" data-reveal style="--d:1">Hello, I'm <em>TechDufus</em>.</h1>
-        <p class="lede hero__lede" data-reveal style="--d:2">{aboutCopy.intro}</p>
-        <div class="hero__ctas" data-reveal style="--d:3">
-          <a class="btn btn--primary btn--lg" href="/contact/">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost btn--lg" href="https://github.com/TechDufus" target="_blank" rel="noopener">GitHub <span class="arrow--ne" aria-hidden="true">↗</span></a>
-        </div>
-        <p class="meta hero__status" data-reveal style="--d:3"><span class="dot" aria-hidden="true"></span>{profileSpotlight.status}</p>
-      </div>
-      <Portrait size="hero" />
-    </div>
+  <Opening
+    scene="range"
+    dawn
+    height="full"
+    title="Hello, I’m TechDufus."
+    lead="I’m Matthew, but most people online know me as TechDufus. You can call me Dufus."
+  />
+
+  <section id="story" class="read">
+    <h2 class="big">Nobody handed me a career path.</h2>
+    <p>
+      Every time I ran out of new things to learn, I found the area I had the least exposure to and switched into it.
+    </p>
+    <p>
+      It started with PowerShell. I got bit by the automation bug in a heavily regulated shop. I built
+      <a href="https://github.com/TechDufus/AdminToolkit" {...ext}>AdminToolkit</a> and
+      <a href="https://github.com/TechDufus/HelpDesk" {...ext}>HelpDesk</a>, stopped clicking through runbooks, and
+      picked up Security+.
+    </p>
+    <p>
+      But scripts only covered my corner. I wanted to see how software actually ships, so I moved into DevOps: Terraform
+      on Azure, CI/CD, PKI automation that went from hours to seconds. CISSP along the way.
+    </p>
+    <p>
+      Then I wanted to understand the apps I was deploying, so I joined a team that owned everything from app code to
+      firewalls. Go services, Helm on GKE. I learned to care about the people using what I build.
+    </p>
+    <p>
+      After that I wanted the platform underneath. Big Kubernetes clusters, RBAC at scale, GitOps with ArgoCD,
+      air-gapped environments, Ansible across whole fleets. Fast only counts if you can roll it back.
+    </p>
+    <p id="now">
+      Now it’s agents. AI means one person can finally work across the whole stack, so I do: infra, code, and the agents
+      that write it. I lead a team, and most of that job is mentoring and training people to use AI well. On the side I
+      built and run <a href={yahwai.href} {...ext}>{yahwai.name}</a>, an AI Bible-study tool.
+    </p>
   </section>
 
-  <!-- ============ Backstory ============ -->
-  <section id="story" class="section" aria-labelledby="story-title">
-    <div class="wrap">
-      <div class="about__bio">
-        <h2 class="h2 sec-head__title" id="story-title" data-reveal>How I got <em>here</em>.</h2>
-        {bodyParagraphs.map((paragraph, i) => <p class:list={{ first: i === 0 }} data-reveal set:html={paragraph} />)}
-        <Timeline items={path} class="about__path" reveal d={1} />
-        <div class="about__quote" data-reveal>
-          <p class="quote">{homeOperatingStyle[0]}</p>
-        </div>
-      </div>
-    </div>
+  <section id="operate" class="wrap work">
+    <h2>{homeOperatingStyle[0]}</h2>
+    <ul>
+      {
+        aboutHowIOperate.items.map((item) => (
+          <li>
+            <h3 class="line">{item.title}</h3>
+            <p>{item.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <!-- ============ Now ============ -->
-  <section id="now" class="section" aria-labelledby="now-title">
-    <div class="wrap">
-      <SectionHead aside={aboutNow.timeframe} titleId="now-title" title="Right <em>now</em>." lede={aboutNow.primaryFocus} />
-    </div>
+  <section id="proof" class="read">
+    <h2 class="big">Proof.</h2>
+    <p>
+      A 200-node AKS and 100TB+ data platform, in production. The architecture is
+      <a href="https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/" {...ext}>written up publicly</a>.
+    </p>
+    <p>
+      High-security and air-gapped platform operations: GitOps and compliance in high-stakes environments. There’s
+      <a href="https://www.foxnews.com/politics/fighter-pilots-take-directions-from-ai-pentagons-groundbreaking-test" {...ext}>related Fox coverage</a>
+      of the Starsage AI test.
+    </p>
+    <p>Multi-agent workflows with human ownership: fast iteration, with explicit review and rollback.</p>
   </section>
 
-  <!-- ============ Proof ============ -->
-  <section id="proof" class="section" aria-labelledby="proof-title">
-    <div class="wrap">
-      <SectionHead titleId="proof-title" title="Proof." />
-      <ProofPoints />
-    </div>
-  </section>
-
-  <!-- ============ Principles ============ -->
-  <section id="operate" class="section" aria-labelledby="operate-title">
-    <div class="wrap">
-      <SectionHead titleId="operate-title" title="How I <em>work</em>." />
-      <div class="principles">
-        <Principles heading="" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Say hey ============ -->
-  <section class="section section--tight" aria-labelledby="hey-title">
-    <div class="wrap hey" data-reveal>
-      <div>
-        <h2 class="h2" id="hey-title">Say <em>hey</em>!</h2>
-        <p class="lede">Seriously, please talk to me.</p>
-      </div>
-      <a class="btn btn--primary btn--lg" href="/contact/">Open the contact page <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-  </div>
+  <nav class="wrap on" aria-label="More">
+    <a href="/projects/">Things I’ve built</a>
+    <a href="/lab/">The lab</a>
+    <a href="/blog/">The writing</a>
+  </nav>
 </BaseLayout>
 
-<style is:global>
-  /* Global under the .pg-about root (no data-astro-cid attributes).
-     Hero (mockup index.html .hero; the figure + ring styles live in Portrait.astro) */
-  .pg-about .hero { padding-block: clamp(40px, 7vw, 104px) clamp(56px, 7vw, 96px); }
-  .pg-about .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-  .pg-about .hero__id { display: none; }
-  .pg-about .hero .display { max-width: 13ch; }
-  .pg-about .hero__lede { margin-top: 28px; color: var(--ink-2); }
-  .pg-about .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-  .pg-about .hero__status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; }
-  .pg-about .hero__status .dot { background: var(--ok); }
-  @media (max-width: 960px) {
-    .pg-about .hero__grid { grid-template-columns: minmax(0, 1fr); }
-    .pg-about .hero__id { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-    .pg-about .hero__id .portrait { width: 72px; height: 72px; flex: none; }
-    .pg-about .hero__id p { line-height: 1.35; }
-    .pg-about .hero__id .serif { font-size: 1.375rem; font-style: italic; }
-    .pg-about .hero__id .meta { color: var(--muted); }
+<style>
+  section {
+    margin-top: clamp(96px, 18vh, 220px);
   }
-  @media (max-width: 640px) {
-    .pg-about .hero__ctas .btn { width: 100%; }
-    .pg-about .hero .display { font-size: clamp(2.5rem, 11.4vw, 3.25rem); }
+  .read p {
+    margin-top: 1.2em;
+    font-size: 1.25rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .read p a {
+    color: var(--accent);
+  }
+  .read p a:hover {
+    color: var(--ink);
+  }
+  #story h2 + p {
+    margin-top: 1.6em;
+    color: var(--ink);
   }
 
-  /* Backstory (mockup #about) */
-  .pg-about .about__bio > .sec-head__title { margin-bottom: 32px; }
-  .pg-about .about__bio > p + p { margin-top: 1.1em; }
-  .pg-about .about__bio > p { color: var(--ink-2); font-size: 1.0625rem; max-width: 60ch; }
-  .pg-about .about__bio .first { font-size: var(--fs-md); color: var(--ink); }
-  .pg-about .about__quote { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .work {
+    text-align: center;
+  }
+  .work h2,
+  .on a {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.04em;
+  }
+  .work h2 {
+    font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+    line-height: 0.92;
+    text-wrap: balance;
+    color: var(--accent);
+  }
+  .work ul {
+    display: grid;
+    gap: clamp(32px, 5vh, 52px);
+    margin-top: clamp(56px, 10vh, 110px);
+  }
+  .work li p {
+    margin-top: 6px;
+    color: var(--ink-2);
+  }
 
-  /* The path (eras by focus area) */
-  .pg-about .about__path { margin-top: 36px; max-width: 64ch; }
-  .pg-about .about__path .timeline__what { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
-  .pg-about .about__path .timeline__what span { font-family: var(--font-sans); font-size: 0.95rem; }
-  .pg-about .about__path .timeline__item { padding-bottom: 32px; }
-  .pg-about .about__path .timeline__item:last-child { padding-bottom: 0; }
-  .pg-about .about__path .timeline__item::before { top: 6px; }
-  .pg-about .about__path .timeline__item p { color: var(--ink-2); font-size: 1rem; }
-
-  /* Proof and principles sit right under the section title */
-  .pg-about #proof .proof { margin-top: 0; }
-
-  .pg-about .principles .operate__h { margin-top: 0; }
-
-  .pg-about .hey { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; }
-  .pg-about .hey .lede { margin-top: 12px; }
+  .on {
+    display: grid;
+    justify-items: center;
+    gap: 0.12em;
+    margin-top: clamp(96px, 18vh, 220px);
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+  }
+  .on a {
+    color: var(--accent);
+  }
+  .on a:hover {
+    color: var(--ink);
+  }
 </style>

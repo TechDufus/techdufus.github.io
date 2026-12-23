@@ -56,7 +56,7 @@ const psusCard: Card = {
 const nicsCard: Card = {
   title: '4 × 10 GbE',
   kind: 'Network · Intel X540',
-  lines: ['NIC 1 goes to the gateway’s port 3, at 1 GbE.', 'The other three have nothing plugged in.']
+  lines: ['One goes to the gateway, at 1 GbE.', 'The other three have nothing plugged in.']
 };
 
 const memoryCard: Card = {

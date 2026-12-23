@@ -62,7 +62,7 @@ const B = { x: 500, y: 206, to: lastBay, u1: bayX(lastBay) + bayP(lastBay) + 1.5
 // rear view: NDC ports
 const nics = ['nic-1', 'nic-2', 'nic-3', 'nic-4'];
 const n1 = rz('nic-1'), n4 = rz('nic-4');
-const nicOut = rr(n1.x + n1.w / 2, n1.y + n1.h);
+const nicOut = rr((n1.x + n4.x + n4.w) / 2, n1.y + n1.h);
 const nicBox = R(...rr(n1.x - 5, n1.y - 3), s * (n4.x + n4.w - n1.x + 10), s * (n1.h + 6));
 const psu1 = rz('psu-1'), psu2r = rz('psu-2');
 const riserPaths = RISERS.map((r) => {
@@ -215,7 +215,7 @@ const wrap = (text: string, w: number): string[] => {
     </Part>
     <g class="net-1g">
       <path class="ln-net" d={P([nicOut, [nicOut[0], 776]])} pathLength="1" />
-      <text class="txt-note" x={nicOut[0] - 6} y={772} text-anchor="end">NIC 1 → GATEWAY · 1 GbE</text>
+      <text class="txt-note" x={nicOut[0] - 6} y={772} text-anchor="end">TO THE GATEWAY · 1 GbE</text>
     </g>
     {riserPaths.map((r) => {
       const x = rr((r.x0 + r.x1) / 2, 0)[0];

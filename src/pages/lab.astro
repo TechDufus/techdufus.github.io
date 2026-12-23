@@ -1,57 +1,26 @@
 ---
 /*
-  /lab/: the lab is the drawings. The hero's numbers are the whole lab's, added up from
-  src/data/lab/ (the same data the sheets draw: `totals` in servers.ts, the Talos nodes, the
-  cabinet); the words around them, the changelog and the desk from labSpec (src/data/site.ts).
-    01 the cabinet   Sheet 01's excerpt (CabinetExcerpt: drawing + devices by role)
-    02 the stack     Sheet 03's excerpt (StackExcerpt)
-    03 drawn to spec the three sheets and the posts that use them
-    04 changelog     05 the desk
-  Both excerpts are kit figures: numbered parts open cards (src/scripts/drawing.ts).
+  /lab/: his cabinet over the city of racks, then the cabinet itself (Sheet 01's excerpt), what runs
+  on it (StackExcerpt), the way into the sheets, the changelog under the range it built, the desk.
+  Every number is added up from src/data/lab/; the words around them, the changelog and the desk
+  come from labSpec (src/data/site.ts).
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Opening from '../components/Opening.astro';
+import Land from '../components/land/Land.astro';
 import '../styles/lab.css';
 import CabinetExcerpt from '../components/drawing/rack/CabinetExcerpt.astro';
 import StackExcerpt from '../components/drawing/stack/StackExcerpt.astro';
 import SheetThumb from '../components/drawing/rack/SheetThumb.astro';
-import Stat from '../components/ui/Stat.astro';
-import SectionHead from '../components/ui/SectionHead.astro';
 import { fmtDate, linkProps } from '../components/ui/format';
-import { labSpec, siteMetadata } from '../data/site';
-import { cabinet, derived as rack } from '../data/lab/rack';
-import { totals } from '../data/lab/servers';
-import { stackItems } from '../data/lab/stack';
-import { getPostMetas } from '../lib/content';
-import { getFeaturedRepos } from '../lib/github';
+import { dash, labSpec, ompCloud, siteMetadata } from '../data/site';
+import { derived as rack } from '../data/lab/rack';
+import { machines, totals } from '../data/lab/servers';
 
-const [metas, repos] = await Promise.all([getPostMetas(), getFeaturedRepos()]);
-const postByHref = (href?: string) => (href ? metas.find((meta) => meta.href === href) : undefined);
-const dotfilesHref = repos.find((repo) => repo.name === 'dotfiles')?.url ?? 'https://github.com/TechDufus/dotfiles';
-const ws = labSpec.workstation;
-const { drawings } = labSpec;
-
-/* ---------- Hero: the whole lab, added up from the drawings' data ---------- */
-const talos = stackItems().find((item) => item.id === 'talos-nodes');
-const machineCount = ['no', 'one', 'two', 'three', 'four', 'five', 'six'][totals.machines] ?? String(totals.machines);
-const sheetOf = (thumb: string) => drawings.sheets.find((s) => s.thumb === thumb);
-const cabSheet = sheetOf('cabinet');
-const stackSheet = sheetOf('stack');
-
-/* ---------- Changelog ---------- */
-const splitTitle = (title: string): [string, string, boolean] => {
-  const arrow = title.split(/\s*->\s*|\s*→\s*/);
-  if (arrow.length === 2) return [arrow[0], arrow[1], true];
-  const comma = title.lastIndexOf(', ');
-  return comma > 0 ? [title.slice(0, comma + 1), title.slice(comma + 2), false] : [title, '', false];
-};
-const changelog = labSpec.changelog.map((item, index) => {
-  const [from, to, isArrow] = splitTitle(item.title);
-  return { ...item, post: postByHref(item.href), from, to, isArrow, index, when: fmtDate(item.date, 'short') };
-});
-
-/* ---------- Drawn to spec: the posts that use the drawings ---------- */
-const posts = drawings.posts.map((p) => ({ ...p, meta: postByHref(p.href) }));
-const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+const { drawings, workstation: ws } = labSpec;
+const machineCount = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][totals.machines] ?? String(totals.machines);
+const demo = 'href' in dash.start ? dash.start.href : dash.href;
+const ownSheets = machines.flatMap((m) => (m.sheet ? [{ href: m.sheet.href, name: `The ${m.short}` }] : []));
 ---
 
 <BaseLayout
@@ -60,152 +29,83 @@ const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
   ogImage={siteMetadata.media.labSocialImage}
   ogImageAlt={siteMetadata.media.labSocialImageAlt}
 >
-  <div class="pg-lab">
-  <!-- ============ HERO ============ -->
-  <section id="top" class="lhero" aria-labelledby="lab-title">
-    <div class="wrap">
-      <h1 class="display" id="lab-title" data-reveal style="--d:1" set:html={labSpec.headline} />
-      <p class="lede lhero__lede" data-reveal style="--d:2">{labSpec.lede}</p>
-      <p class="lhero__note" data-reveal style="--d:3">
-        <span class="badge badge--live"><i class="dot" aria-hidden="true"></i>{labSpec.status} · revised <time datetime={labSpec.lastRevisedIso}>{labSpec.lastRevised}</time></span>
-      </p>
+  <div class="pg-lab" id="top">
+    <Opening
+      scene="racks"
+      titleId="lab-title"
+      title={`${rack.uUsed}U used, ${rack.uFree}U waiting for a bad idea.`}
+      lead="A small data center in my house. I own it. An AI agent operates it."
+    />
 
-      <dl class="stats lhero__stats" data-reveal style="--d:3">
-        <Stat value={totals.cores} term="Cores" label={`cores, ${totals.threads} threads, in ${machineCount} machines`} />
-        <Stat value={totals.memoryGB} accent="GB" term="Memory" label="of RAM between them" />
-        <Stat value={Math.round(totals.storageGB / 1000)} accent="TB" term="Storage" label="of raw disk, the NAS included" />
-        {talos?.count && <Stat value={talos.count} term="Cluster" label={`Talos ${talos.version} nodes on Proxmox`} />}
-        <Stat value={rack.uUsed} accent="U" term="Cabinet" label={`of ${cabinet.heightU}U in the cabinet`} />
-      </dl>
-    </div>
-  </section>
-
-  <!-- ============ THE CABINET ============ -->
-  <section id="cabinet" class="section" aria-labelledby="cab-title">
-    <div class="wrap">
-      <SectionHead
-        titleId="cab-title"
-        title="The <em>cabinet</em>."
-        lede={`${rack.uUsed}U of ${cabinet.heightU}U in use. The rest is air, for now.`}
-        aside={cabSheet ? `${cabSheet.no} · ${cabSheet.state}` : undefined}
-      />
+    <section id="cabinet" class="wrap" aria-labelledby="cab-title">
+      <header>
+        <h2 class="big" id="cab-title">The cabinet</h2>
+        <p class="line">{machineCount} machines, {totals.cores} cores, {totals.memoryGB} GB of memory.</p>
+      </header>
       <CabinetExcerpt id="cab" />
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ THE STACK ============ -->
-  <section id="stack" class="section" aria-labelledby="stack-title">
-    <div class="wrap">
-      <SectionHead
-        titleId="stack-title"
-        title="The <em>stack</em>."
-        lede="Metal at the bottom, Kubernetes on top. The top floor is finished, for now."
-        aside={stackSheet ? `${stackSheet.no} · ${stackSheet.state}` : undefined}
-      />
-      <div class="lstack"><StackExcerpt /></div>
-    </div>
-  </section>
+    <section id="stack" class="wrap" aria-labelledby="stack-title">
+      <header>
+        <h2 class="big" id="stack-title">What runs on it</h2>
+        <p class="line">Two of these you can try yourself.</p>
+        <p class="lab-try">
+          <a class="do" style="--c:var(--omp-cloud)" href={ompCloud.href}>Try omp-cloud</a>
+          <a class="do" style="--c:var(--dash)" href={demo}>Open the dash demo</a>
+        </p>
+      </header>
+      <StackExcerpt />
+    </section>
 
-  <!-- ============ DRAWN TO SPEC ============ -->
-  <section id="drawings" class="section" aria-labelledby="dts-title">
-    <div class="wrap">
-      <SectionHead
-        titleId="dts-title"
-        title="Drawn to <em>spec</em>."
-        lede={drawings.lede}
-        aside={`${count(drawings.sheets.length, 'sheet')} · ${count(posts.length, 'post')}`}
-      />
-      <ul class="dts" role="list" data-reveal style="--d:1">
+    <section id="drawings" class="wrap" aria-labelledby="dts-title">
+      <header><h2 class="big" id="dts-title">Drawn to spec</h2></header>
+      <ul class="lab-sheets">
         {drawings.sheets.map((d) => (
           <li>
-            <a class="dts__card" href={d.href}>
-              <span class="dts__art"><SheetThumb kind={d.thumb} /></span>
-              <span class="dts__tb">
-                <span class="dts__no">{d.no}<span class:list={['dts__state', { 'is-wip': d.state !== 'As built' }]}>{d.state}</span></span>
-                <span class="dts__t">{d.title}</span>
-                <span class="dts__note">{d.note}</span>
-              </span>
+            <a href={d.href}>
+              <SheetThumb kind={d.thumb} />
+              <span><strong>{d.title}</strong>{d.note}</span>
             </a>
+            {d.thumb === 'servers' && <p>{ownSheets.map((s) => <a class="go" href={s.href}>{s.name}</a>)}</p>}
           </li>
         ))}
       </ul>
-      <div class="dts-posts" data-reveal style="--d:2">
-        <h3 class="dts-posts__h">Posts that use them</h3>
-        <ul class="dts-posts__list" role="list">
-          {posts.map((p) => (
-            <li>
-              <a class="dts__card dts__card--post" href={p.href}>
-                <span class="dts__art"><SheetThumb kind={p.thumb} /></span>
-                <span class="dts__tb">
-                  <span class="dts__no">The post{p.meta && <> · {fmtDate(p.meta.date)} · {p.meta.minutes} min</>}</span>
-                  <span class="dts__t">{p.title} <span class="arrow" aria-hidden="true">→</span></span>
-                  <span class="dts__note">{p.note}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ CHANGELOG ============ -->
-  <section id="changelog" class="section" aria-labelledby="log-title">
-    <div class="wrap">
-      <div class="log">
-        <div class="log__intro" data-reveal>
-          <h2 class="h2" id="log-title">Changelog.</h2>
-          <span class="badge badge--live"><i class="dot" aria-hidden="true"></i>{labSpec.status}</span>
-        </div>
-        <ol class="timeline" data-reveal style="--d:1">
-          {changelog.map((item) => (
-            <li class:list={['timeline__item', 'log__item', { 'is-now': item.index === 0 }]}>
-              <span class="timeline__when"><time datetime={item.date}>{item.when}</time>{item.index === 0 && ' · latest'}</span>
-              <h3 class="log__what">
-                {item.href ? (
-                  <a href={item.href}>{item.from}{item.to && ' '}{item.to && (item.isArrow ? <><span class="to">→</span> {item.to}</> : <span class="to">{item.to}</span>)}</a>
-                ) : (
-                  <>{item.from}{item.to && <> <span class="to">{item.isArrow ? `→ ${item.to}` : item.to}</span></>}</>
-                )}
-              </h3>
-              {item.note && <p>{item.note}</p>}
-              {item.href && (
-                <p class="log__links">
-                  <a class="link" href={item.href}>{item.cta ?? 'Read the post'} <span class="arrow" aria-hidden="true">→</span></a>
-                  {item.post && <span class="meta">{fmtDate(item.post.date)} · {item.post.minutes} min</span>}
-                </p>
-              )}
-            </li>
-          ))}
-        </ol>
+    <section id="changelog" aria-labelledby="log-title">
+      <div class="lab-range">
+        <Land scene="range" />
+        <h2 class="big" id="log-title">How it got here</h2>
       </div>
-    </div>
-  </section>
+      <ol class="wrap lab-log">
+        {labSpec.changelog.map((item) => (
+          <li data-day={item.date}>
+            <time datetime={item.date}>{fmtDate(item.date)}</time>
+            <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+            {item.note && <p>{item.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
 
-  <!-- ============ DESK ============ -->
-  <section id="workstation" class="section" aria-labelledby="ws-title">
-    <div class="wrap">
-      <SectionHead titleId="ws-title" title="The <em>desk</em>.">
-        <a slot="aside" class="meta link link--quiet" {...linkProps(dotfilesHref)}>TechDufus/dotfiles ↗</a>
-      </SectionHead>
-
-      <div class="ws">
-        <div data-reveal>
-          <dl class="spec" aria-label={`${ws.host} specs`}>
-            <div><dt>Machine</dt><dd>{ws.host}<small>{ws.role}</small></dd></div>
-            {ws.specs.map((row) => (
-              <div><dt>{row.k}</dt><dd>{row.href ? <a {...linkProps(row.href)}>{row.v}</a> : row.v}</dd></div>
-            ))}
-            <div><dt>Keyboard</dt><dd>{ws.keyboard.name}, custom {ws.keyboard.layout}<small><a {...linkProps(ws.keyboard.configHref)}>ORYX ↗</a></small></dd></div>
-            <div><dt>Terminal</dt><dd>{ws.terminalStack.join(' → ')}</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="ws__foot" data-reveal>
-        <a class="link" href={labSpec.setupHref}>Everything else is in the setup notes <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
+    <section id="workstation" class="read lab-desk" aria-labelledby="ws-title">
+      <h2 class="big" id="ws-title">The desk</h2>
+      <p>
+        {ws.specs.map((row, i) => <Fragment>{i > 0 && (i === ws.specs.length - 1 ? ' and ' : ', ')}{row.href ? <a class="link" {...linkProps(row.href)}>{row.v}</a> : row.v}{row.k === 'RAM' && ' of RAM'}</Fragment>)},
+        a <a class="link" {...linkProps(ws.keyboard.configHref)}>{ws.keyboard.name}</a> running {ws.keyboard.layout}, and {ws.terminalStack.join(', ')}.
+      </p>
+      <a class="go" href={labSpec.setupHref}>Everything else is in the setup notes</a>
+    </section>
   </div>
 </BaseLayout>
+
+<script>
+  /* Pointing at an entry, or tabbing to it, lights its peak on the range above. */
+  const log = document.querySelector('.lab-log');
+  const light = (e: Event | null): void => {
+    const day = (e?.target as Element | undefined)?.closest<HTMLElement>('[data-day]')?.dataset.day;
+    document.dispatchEvent(new CustomEvent('land:light', { detail: day ? [day] : null }));
+  };
+  for (const on of ['pointerover', 'focusin']) log?.addEventListener(on, light);
+  for (const off of ['pointerleave', 'focusout']) log?.addEventListener(off, () => light(null));
+</script>

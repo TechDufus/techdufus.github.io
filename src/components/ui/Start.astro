@@ -1,0 +1,58 @@
+---
+/** One product's real way in, in its own colour: a page to open or a command to copy, then what it needs. */
+import type { FeaturedProject } from '../../data/site';
+import { linkProps } from './format';
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { start, needs } = Astro.props.project;
+// A long command may break after a slash, but its file name stays with the pipe.
+const parts = 'command' in start ? start.command.split(/(?<=[\w.-]\/(?!\/))/) : [];
+---
+
+<div class="start">
+  {
+    'command' in start ? (
+      <Fragment>
+        <button class="do" type="button" data-copy={start.command}>
+          <span data-copy-label>{start.label}</span>
+        </button>
+        <code data-calm>{parts.map((part, i) => <Fragment>{i > 0 && <wbr />}<span>{part}</span></Fragment>)}</code>
+      </Fragment>
+    ) : (
+      <a class="do" {...linkProps(start.href)}>
+        {start.label}
+      </a>
+    )
+  }
+  <p>{needs}</p>
+</div>
+
+<style>
+  .start code {
+    display: block;
+    margin-top: 18px;
+    font: 400 0.875rem/1.6 var(--font-mono);
+    color: var(--ink-2);
+    user-select: all;
+  }
+  .start code span:not(:first-child) {
+    white-space: nowrap;
+  }
+  .start p {
+    margin-top: 14px;
+    font: 400 0.8125rem/1.6 var(--font-mono);
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  :global(html:not(.js)) button {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .start code {
+      font-size: 0.75rem;
+    }
+  }
+</style>

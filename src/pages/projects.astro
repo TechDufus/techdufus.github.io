@@ -1,167 +1,396 @@
 ---
-/*
-  /projects/: featuredProjects (YahwAI, omp-cloud, ompcraft, dash), the featured repos with live GitHub metadata, and earlierWork.
-  Every line of copy comes from src/data/site.ts, the projects' own sites, or the repos themselves.
-*/
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BrowserFrame from '../components/ui/BrowserFrame.astro';
-import RepoCard from '../components/ui/RepoCard.astro';
-import SectionHead from '../components/ui/SectionHead.astro';
-import Stat from '../components/ui/Stat.astro';
-import { hostOf, linkProps } from '../components/ui/format';
-import { dash, earlierWork, featuredProjects, ompCloud, ompcraft, siteMetadata, yahwai } from '../data/site';
-import { featuredReposNote, getFeaturedRepos } from '../lib/github';
+import Land from '../components/land/Land.astro';
+import Start from '../components/ui/Start.astro';
+import { fmtNum, linkProps } from '../components/ui/format';
+import { dash, earlierWork, featuredProjects, ompCloud, ompcraft, yahwai } from '../data/site';
+import { getFeaturedRepos } from '../lib/github';
 
 const repos = await getFeaturedRepos();
-const firstYear = Math.min(...earlierWork.map((item) => item.year));
-const featuredNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(featuredProjects.map((p) => p.name));
+const alive = repos.filter((repo) => repo.status !== 'Archived');
+const retired = repos.filter((repo) => repo.status === 'Archived');
+const land = { 'omp-cloud': 'clouds', dash: 'aurora', ompcraft: 'spires', yahwai: 'dunes' } as const;
+const color = (id: string) => `--c:var(--${id})`;
+
+const prompt =
+  'Read https://omp-cloud.techdufus.com/docs/agent-setup/ and set up omp-cloud for me. First check that this machine has Linux x86_64, /dev/kvm, systemd and sudo. Tell me what is missing and ask before you change anything.';
 ---
 
 <BaseLayout
   title="Projects"
   description={`${yahwai.name}, an AI Bible-study tool, ${ompCloud.name}, self-hosted cloud agents for omp, ${ompcraft.name}, omp agents in World of Warcraft's quest log, and ${dash.name}, homelab mission control, plus the open-source tools I maintain (${repos.map((repo) => repo.name).join(', ')}) and the PowerShell modules where it started.`}
 >
-  <div class="pg-projects">
-  <!-- ============ HERO ============ -->
-  <section id="top" class="phero" aria-labelledby="page-title">
-    <div class="wrap">
-      <h1 class="display" id="page-title" data-reveal style="--d:1">Things I've <em>built</em>.</h1>
-      <p class="lede phero__lede" data-reveal style="--d:2">What I'm shipping now, the open-source tools I lean on, and some old PowerShell.</p>
+  <header id="top" class="four">
+    <h1>Things I’ve built.</h1>
+    <ul id="featured">
+      {
+        featuredProjects.map((project) => (
+          <li style={color(project.id)}>
+            <Land scene={land[project.id]} />
+            <a href={`#${project.id}`}>{project.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </header>
 
-      <dl class="stats phero__stats" data-reveal style="--d:3">
-        <Stat value={featuredProjects.length} term="Featured" label={`shipping now: ${featuredNames}`} href="#featured" />
-        <Stat value={repos.length} term="Open source" label="open-source repos I maintain" href="#open-source" />
-        <Stat value={String(firstYear)} num term="Earlier work" label="my first PowerShell module" href="#earlier" />
-      </dl>
+  <article id="omp-cloud" style={color('omp-cloud')}>
+    <div class="sky">
+      <Land scene="clouds" />
+      <h2>{ompCloud.name}</h2>
+      <p class="line">{ompCloud.tagline}</p>
+      <Start project={ompCloud} />
     </div>
-  </section>
-
-  <!-- ============ FEATURED ============ -->
-  <section id="featured" class="section" aria-label="Featured">
-    <div class="wrap">
-      {featuredProjects.map((project, i) => (
-        <article class="feat" aria-labelledby={`feat-${i}`}>
-          <div class="feat__body">
-            <span class="chip chip--accent" data-reveal>{project.status}</span>
-            <h2 class="h1 feat__name" id={`feat-${i}`} data-reveal style="--d:1">{project.name}</h2>
-            <p class="feat__tagline" data-reveal style="--d:1">{project.tagline}</p>
-            <p class="feat__desc" data-reveal style="--d:2">{project.description}</p>
-            <dl class="spec feat__facts" data-reveal style="--d:2">
-              {project.facts.map((fact) => (
-                <div><dt>{fact.k}</dt><dd>{fact.v}</dd></div>
-              ))}
-            </dl>
-            <div class="feat__cta" data-reveal style="--d:3">
-              <a class="btn btn--primary btn--lg" href={project.href} target="_blank" rel="noopener">Visit {hostOf(project.href)} <span class="arrow--ne" aria-hidden="true">↗</span></a>
-              <a class="btn btn--ghost btn--lg" href={project.more.href} target="_blank" rel="noopener">{project.more.label} <span class="arrow--ne" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <figure class="feat__shot" data-reveal style="--d:2">
-            <BrowserFrame host={hostOf(project.href)}>
-              <img src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-            </BrowserFrame>
-          </figure>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- ============ OPEN SOURCE ============ -->
-  <section id="open-source" class="section" aria-labelledby="oss-title">
-    <div class="wrap">
-      <SectionHead aside={featuredReposNote(repos)} titleId="oss-title" title="Open <em>source</em>." lede="Built for my own work, left out in the open." />
-      <div class="grid grid--2">
-        {repos.map((repo) => <RepoCard repo={repo} />)}
+    <div class="ground">
+      <ol class="steps">
+        <li>Hand it a task from omp.</li>
+        <li>It brings your repo and the conversation to an agent in its own KVM microVM.</li>
+        <li>It asks you questions.</li>
+        <li>It sleeps when idle, with its processes intact.</li>
+        <li>It returns a branch.</li>
+      </ol>
+      <p>
+        All on your own Linux box, and no Kubernetes. Mine runs in a VM of its own <a href="/lab/stack/">in my lab</a>.
+        It’s open source, MIT.
+      </p>
+      <div class="ask">
+        <p>Or have your agent set it up:</p>
+        <blockquote>{prompt}</blockquote>
+        <button class="go" type="button" data-copy={prompt}><span data-copy-label>Copy the prompt</span></button>
       </div>
-      <div class="oss__foot">
-        <a class="link link--quiet" href="https://github.com/TechDufus" target="_blank" rel="noopener">More on github.com/TechDufus <span class="arrow--ne" aria-hidden="true">↗</span></a>
-      </div>
+      <p class="ways">
+        <a class="go" {...linkProps('https://omp-cloud.techdufus.com/docs/')}>Read the docs</a>
+        <a class="go" {...linkProps(ompCloud.more.href)}>{ompCloud.more.label}</a>
+      </p>
     </div>
+  </article>
+
+  <article id="dash" style={color('dash')}>
+    <div class="sky">
+      <Land scene="aurora" />
+      <h2>{dash.name}</h2>
+      <p class="line">{dash.tagline}</p>
+      <Start project={dash} />
+    </div>
+    <div class="ground">
+      <p class="reads">
+        <b>Proxmox</b> <b>Kubernetes</b> <b>Flux</b> <b>hardware</b> <b>storage</b> <b>alerts</b> <b>service status</b>
+      </p>
+      <p class="line">The whole lab on one screen, worst problems first.</p>
+      <p>
+        It’s one Go binary with a live web UI. Run it with Docker, on a Linux host, or in Kubernetes with the Helm
+        chart. It writes in three places only, each off until you turn it on. Mine runs in the cluster
+        <a href="/lab/stack/">in my lab</a>. It’s open source, MIT.
+      </p>
+      <p class="ways">
+        <a class="go" {...linkProps(dash.href)}>Take the tour</a>
+        <a class="go" {...linkProps(dash.more.href)}>{dash.more.label}</a>
+      </p>
+    </div>
+  </article>
+
+  <article id="ompcraft" style={color('ompcraft')}>
+    <div class="sky">
+      <Land scene="spires" />
+      <h2>{ompcraft.name}</h2>
+      <p class="line">{ompcraft.tagline}</p>
+      <Start project={ompcraft} />
+    </div>
+    <div class="ground">
+      <img
+        src="/img/projects/ompcraft.webp"
+        alt="ompcraft in World of Warcraft: a tracker lists each agent and what it’s doing, and a pop-up says one has finished."
+        width="1200"
+        height="630"
+        loading="lazy"
+        decoding="async"
+      />
+      <p>{ompcraft.description}</p>
+      <p class="line">It never touches game memory, captures your screen or sends input.</p>
+      <p>It’s an unofficial fan project, open source, MIT.</p>
+      <p class="ways">
+        <a class="go" {...linkProps(ompcraft.href)}>See how it works</a>
+        <a class="go" {...linkProps(ompcraft.more.href)}>{ompcraft.more.label}</a>
+      </p>
+    </div>
+  </article>
+
+  <article id="yahwai" style={color('yahwai')}>
+    <div class="sky">
+      <Land scene="dunes" />
+      <h2>{yahwai.name}</h2>
+      <p class="line">{yahwai.tagline}</p>
+      <Start project={yahwai} />
+    </div>
+    <div class="ground">
+      <p>{yahwai.description}</p>
+      <p>The passages come from the Berean Standard Bible.</p>
+      <p class="line">It doesn’t speak for God, and its replies aren’t Scripture.</p>
+      <p>The study tools and a prayer list are free. Paid plans add AI replies.</p>
+      <p class="ways">
+        <a class="go" {...linkProps(yahwai.more.href)}>{yahwai.more.label}</a>
+      </p>
+    </div>
+  </article>
+
+  <section id="open-source" class="wrap">
+    <h2 class="big">Open source.</h2>
+    <ul class="repos">
+      {
+        alive.map((repo) => (
+          <li>
+            <a {...linkProps(repo.url)}>
+              <strong>{repo.name}</strong> <span>{fmtNum(repo.stars)} stars</span>
+            </a>
+            <p>{repo.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <!-- ============ EARLIER WORK ============ -->
-  <section id="earlier" class="section" aria-labelledby="earlier-title">
-    <div class="wrap">
-      <SectionHead titleId="earlier-title" title="Where it <em>started</em>." lede="PowerShell, mostly." />
-      <div class="post-list">
-        {earlierWork.map((item, i) => (
-          <article class="post-row" data-reveal style={`--d:${i}`}>
-            <time class="post-row__date" datetime={String(item.year)}>{item.year}</time>
-            <div class="post-row__main">
-              <h3 class="post-row__title"><a {...linkProps(item.href)}>{item.name}</a></h3>
-              <p class="post-row__desc">{item.description}</p>
-              {item.post && <a class="link link--quiet earlier__post" href={item.post.href}>{item.post.label} <span class="arrow" aria-hidden="true">→</span></a>}
-            </div>
-            <div class="post-row__meta">
-              <span class="chip">{item.kind}</span>
-              <span class="post-row__mins" aria-hidden="true">{hostOf(item.href)} <span class="arrow--ne">↗</span></span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
+  <section id="earlier" class="read">
+    <h2 class="big">Where it started.</h2>
+    {
+      earlierWork.map((item) => (
+        <p>
+          <a {...linkProps(item.href)}>{item.name}</a>, {item.year}. {item.description}
+          {item.post && (
+            <Fragment>
+              {' '}
+              <a href={item.post.href}>{item.post.label}</a>.
+            </Fragment>
+          )}
+        </p>
+      ))
+    }
+    {
+      retired.map((repo) => (
+        <p>
+          <a {...linkProps(repo.url)}>{repo.name}</a>. {repo.summary}
+        </p>
+      ))
+    }
   </section>
-
-  <!-- ============ Closing ============ -->
-  <section class="section section--tight" aria-labelledby="stuck-title">
-    <div class="wrap stuck" data-reveal>
-      <h2 class="h2" id="stuck-title">Building something like this and <em>stuck</em>?</h2>
-      <a class="btn btn--primary btn--lg" href={`mailto:${siteMetadata.email}`}>Email me <span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-  </div>
 </BaseLayout>
 
-<style is:global>
-  /* Global under the .pg-projects root (no data-astro-cid attributes). Hero matches /lab/'s .lhero. */
-  .pg-projects .phero { padding-block: clamp(40px, 7vw, 104px) clamp(56px, 7vw, 96px); }
-  .pg-projects .phero .display { max-width: 12ch; }
-  .pg-projects .phero__lede { margin-top: 28px; }
-  .pg-projects .phero__stats { margin-top: clamp(48px, 6vw, 80px); }
-  .pg-projects .phero__stats .stat__label a { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; transition: color var(--t-1) ease, text-decoration-color var(--t-1) ease; }
-  .pg-projects .phero__stats .stat__label a:hover { color: var(--ink); text-decoration-color: var(--accent); }
-
-  /* Featured: lit cards, copy left, the product shot right */
-  .pg-projects .feat {
-    --feat-pad: clamp(24px, 4vw, 56px);
-    position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 72px); align-items: center;
-    padding: var(--feat-pad); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden;
-    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+<style>
+  h1,
+  .sky h2,
+  .four a,
+  .steps,
+  .reads,
+  .repos strong {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.04em;
   }
-  .pg-projects .feat + .feat { margin-top: var(--s-5); }
-  /* a lamplit top edge */
-  .pg-projects .feat::before { content: ""; position: absolute; inset: 0 var(--feat-pad) auto; height: 1px; background: var(--gold-line); opacity: 0.7; }
-  /* the shot runs off the card's right edge, like a window left open behind it */
-  .pg-projects .feat__shot { margin-right: calc(-1 * var(--feat-pad)); }
-  .pg-projects .feat__shot .frame { border-right: 0; border-radius: var(--r-lg) 0 0 var(--r-lg); }
-  .pg-projects .feat__name { margin-top: 20px; }
-  .pg-projects .feat__tagline { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); line-height: 1.25; color: var(--ink-2); text-wrap: balance; }
-  .pg-projects .feat__desc { margin-top: 20px; color: var(--muted); max-width: 52ch; }
-  .pg-projects .feat__facts { margin-top: 28px; }
-  .pg-projects .feat__facts > div { grid-template-columns: 76px minmax(0, 1fr); }
-  .pg-projects .feat__facts dd { font-size: 0.9375rem; color: var(--ink-2); }
-  .pg-projects .feat__cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .pg-projects .feat__shot img { display: block; width: 100%; height: auto; }
-  /* the shot settles as it arrives, like a camera finding focus (no-op under reduced motion, §11) */
-  .js .pg-projects .feat__shot img { transform: scale(1.035); transition: transform 1600ms var(--ease-out) 240ms; }
-  .js .pg-projects .feat__shot.is-in img { transform: none; }
 
-  .pg-projects .oss__foot { margin-top: 28px; display: flex; justify-content: flex-end; }
-
-  /* Earlier work: .post-row with a year, a kind chip and an optional post link above the stretched title link */
-  .pg-projects .earlier__post { position: relative; z-index: 1; display: inline-flex; gap: 6px; margin-top: 10px; font-size: var(--fs-sm); }
-
-  .pg-projects .stuck { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
-
-  @media (max-width: 960px) {
-    .pg-projects .feat { grid-template-columns: minmax(0, 1fr); }
-    /* stacked: the shot becomes the card's header, edge to edge */
-    .pg-projects .feat__shot { order: -1; margin: calc(-1 * var(--feat-pad)) calc(-1 * var(--feat-pad)) 0; }
-    .pg-projects .feat__shot .frame { border-width: 0 0 1px; border-radius: 0; box-shadow: none; }
-    .pg-projects .feat::before { z-index: 1; }
+  /* Four places, one horizon. */
+  .four {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    margin-top: calc(-1 * var(--nav-h));
+    padding-top: calc(var(--nav-h) + 6vh);
+    text-align: center;
   }
-  @media (max-width: 640px) {
-    .pg-projects .phero .display { font-size: clamp(3rem, 14vw, 4.25rem); }
-    .pg-projects .feat__cta .btn, .pg-projects .stuck .btn { width: 100%; }
+  h1 {
+    position: relative;
+    z-index: 1;
+    font-size: min(9vw, 17vh);
+    line-height: 0.9;
+  }
+  .four ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 0;
+  }
+  .four li {
+    position: relative;
+    isolation: isolate;
+  }
+  .four li :global(.land) {
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  }
+  .four a {
+    display: block;
+    height: 100%;
+    padding-top: 9vh;
+    color: var(--c);
+    font-size: clamp(1.75rem, 3.3vw, 4.25rem);
+    line-height: 1;
+  }
+  .four a:hover {
+    color: var(--ink);
+  }
+
+  article {
+    padding-bottom: clamp(96px, 16vh, 200px);
+  }
+  .sky {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 13vh var(--gutter) 0;
+    text-align: center;
+  }
+  .sky h2 {
+    color: var(--c);
+    font-size: min(14vw, 26vh);
+    line-height: 0.86;
+  }
+  .sky .line {
+    margin: 24px 0 28px;
+  }
+
+  .ground {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr);
+    gap: 28px 0;
+    margin-top: clamp(64px, 11vh, 130px);
+    padding-inline: var(--gutter);
+  }
+  .ground > * {
+    grid-column: 2;
+  }
+  .ground > p:not(.line, .reads) {
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .ground .line {
+    margin: 0;
+    text-align: left;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .ground p > a:not(.go) {
+    color: var(--c);
+  }
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+
+  .ground > .steps,
+  .ground > .reads,
+  .ground > img {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: min(100%, 1000px);
+  }
+  .steps {
+    display: grid;
+    gap: 0.5em;
+    margin-bottom: 28px;
+    font-size: clamp(1.75rem, 4.2vw, 3.75rem);
+    line-height: 1;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .steps li:last-child {
+    color: var(--c);
+  }
+  .ask p {
+    color: var(--ink-2);
+  }
+  .ask blockquote {
+    margin: 14px 0;
+    font: 400 0.875rem/1.7 var(--font-mono);
+    color: var(--ink-2);
+  }
+  .ask button {
+    text-align: left;
+  }
+  :global(html:not(.js)) .ask button {
+    display: none;
+  }
+
+  .reads {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.4em;
+    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 7vw, 6.25rem);
+    line-height: 0.98;
+    color: var(--c);
+  }
+  .reads b {
+    font-weight: inherit;
+  }
+
+  .ground img {
+    height: auto;
+    border-radius: var(--r-lg);
+  }
+
+  #open-source {
+    text-align: center;
+  }
+  .repos {
+    display: grid;
+    gap: clamp(48px, 8vh, 88px);
+    margin-top: clamp(48px, 8vh, 88px);
+  }
+  .repos a {
+    display: block;
+    color: var(--accent);
+  }
+  .repos a:hover {
+    color: var(--ink);
+  }
+  .repos strong {
+    display: block;
+    font-size: clamp(2.75rem, 8vw, 7rem);
+    line-height: 0.95;
+  }
+  .repos span {
+    display: block;
+    margin-top: 14px;
+    font: 600 1.375rem/1.2 var(--font-display);
+    color: var(--ink-2);
+  }
+  .repos p {
+    max-width: 36em;
+    margin: 8px auto 0;
+    text-wrap: balance;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  #earlier {
+    margin-block: clamp(120px, 20vh, 240px);
+  }
+  #earlier p {
+    margin-top: 24px;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  #earlier a {
+    color: var(--accent);
+  }
+
+  @media (max-width: 700px) {
+    h1 {
+      font-size: min(17vw, 12vh);
+    }
+    .four ul {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: 1fr 1fr;
+    }
+    .sky h2 {
+      font-size: min(19vw, 14vh);
+    }
   }
 </style>

@@ -1,47 +1,35 @@
 ---
-/*
-  Mockup Pro.render.postRow() → <article class="post-row">. Must sit inside a .post-list.
-  variant 'list' (home/related): long date, tag chips + minutes in __meta.
-  variant 'archive' (blog year groups): day date, filter tag buttons (.post-row__tags > button.post-row__tag[data-tag])
-  under the description, minutes only in __meta. The blog page styles and wires the buttons.
-*/
+/* One post in a list: its title, then its date and length, quietly. `lead` gives it room and its description. */
 import type { PostMeta } from '../../lib/content';
-import Chips from './Chips.astro';
-import { delay, fmtDate, isoDate, visibleTags } from './format';
+import { fmtDate, isoDate, visibleTags } from './format';
 
 interface Props {
   post: PostMeta;
-  /** Tag chips to show: false hides them, true = 3, or a count. */
-  showTags?: boolean | number;
-  variant?: 'list' | 'archive';
-  reveal?: boolean;
-  /** Reveal stagger step (--d). */
-  d?: number;
-  headingLevel?: 'h2' | 'h3';
+  lead?: boolean;
 }
 
-const { post, showTags = true, variant = 'list', reveal = variant === 'list', d, headingLevel: Title = 'h3' } = Astro.props;
-const archive = variant === 'archive';
-const tagCount = showTags === false ? 0 : showTags === true ? (archive ? 4 : 3) : showTags;
-const tags = visibleTags(post.tags, tagCount);
+const { post, lead = false } = Astro.props;
 ---
-<article class="post-row" data-reveal={reveal ? '' : undefined} style={delay(d)}>
-  <time class="post-row__date" datetime={isoDate(post.date)}>{fmtDate(post.date, archive ? 'day' : 'long')}</time>
-  <div class="post-row__main">
-    <Title class="post-row__title"><a href={post.href}>{post.title}</a></Title>
-    <p class="post-row__desc">{post.description}</p>
-    {
-      archive && tags.length > 0 && (
-        <div class="post-row__tags">
-          {tags.map((tag) => (
-            <button class="post-row__tag" type="button" data-tag={tag} aria-pressed="false" aria-label={`Show posts tagged ${tag}`}>{tag}</button>
-          ))}
-        </div>
-      )
-    }
-  </div>
-  <div class="post-row__meta">
-    {!archive && tags.length > 0 && <Chips tags={tags} />}
-    <span class="post-row__mins">{post.minutes} min read</span>
-  </div>
-</article>
+
+<li class:list={['post-row', { 'post-row--lead': lead }]} data-post={isoDate(post.date)} data-tags={visibleTags(post.tags).join(' ')} data-about={post.description}>
+  <a href={post.href}>
+    <h3>{post.title}</h3>
+    {lead && <p>{post.description}</p>}
+    <span><time datetime={isoDate(post.date)}>{fmtDate(post.date, 'day')}</time> · {post.minutes} min</span>
+  </a>
+</li>
+
+<style>
+  a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 40px; align-items: baseline; padding-block: clamp(10px, 1.1vw, 15px); }
+  h3 { font: 700 clamp(1.375rem, 1.1rem + 1.1vw, 2rem)/1.1 var(--font-display); letter-spacing: -.03em; text-wrap: balance; }
+  a:hover h3 { color: var(--accent); }
+  span { min-width: 8.6em; color: var(--muted); font: 400 .875rem/1.4 var(--font-mono); text-align: right; }
+  p { grid-row: 2; color: var(--ink-2); max-width: 34em; }
+  .post-row--lead h3 { font-size: clamp(1.875rem, 1.2rem + 2.8vw, 3.5rem); font-weight: 780; font-variation-settings: "opsz" 96; line-height: .98; letter-spacing: -.04em; }
+  .post-row--lead a { gap: 14px 40px; padding-bottom: clamp(20px, 3vw, 40px); }
+  @media (max-width: 700px) {
+    a { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    span { text-align: left; }
+    p { grid-row: auto; }
+  }
+</style>

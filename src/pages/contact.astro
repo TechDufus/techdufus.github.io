@@ -1,94 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHead from '../components/ui/SectionHead.astro';
-import EmailCopy from '../components/ui/EmailCopy.astro';
+import Land from '../components/land/Land.astro';
 import { linkProps } from '../components/ui/format';
-import { socialLinks } from '../data/site';
+import { siteMetadata, socialLinks } from '../data/site';
 
-const toDisplayValue = (href: string) => {
-  try {
-    const url = new URL(href);
-    return url.hostname.replace(/^www\./, '') + url.pathname.replace(/\/$/, '');
-  } catch {
-    return href;
-  }
-};
-
-const channelUses = [
-  { label: 'GitHub', use: 'Code, issues, PRs' },
-  { label: 'LinkedIn', use: 'Work and intros' },
-  { label: 'X', use: 'Quick questions' },
-  { label: 'Discord', use: 'Hang out' },
-  { label: 'YouTube', use: 'Videos' }
+const { email } = siteMetadata;
+const places = [
+  ...socialLinks.filter((link) => link.href.startsWith('http')),
+  { label: 'RSS', href: '/feed.xml' },
+  { label: 'Support', href: '/support/' }
 ];
-
-const channels = channelUses.flatMap(({ label, use }) => {
-  const link = socialLinks.find((item) => item.label === label);
-  return link ? [{ label, use, href: link.href, displayValue: toDisplayValue(link.href) }] : [];
-});
 ---
 
-<BaseLayout title="Contact" description="Email's the fastest way to reach me.">
-  <div class="pg-contact">
-  <!-- ============ Header ============ -->
-  <header class="head wrap" aria-labelledby="page-title">
-    <h1 class="display" id="page-title" data-reveal style="--d:1">Say <em>hey</em>.</h1>
-    <p class="lede" data-reveal style="--d:2">Email's the fastest way to reach me. For code stuff, open an issue on GitHub.</p>
-    <EmailCopy d={3} />
-  </header>
-
-  <!-- ============ Elsewhere ============ -->
-  <section id="channels" class="section" aria-labelledby="channels-title">
-    <div class="wrap">
-      <SectionHead titleId="channels-title" title="Elsewhere." />
-      <ul class="routes" data-reveal>
-        {channels.map((channel) => (
-          <li>
-            <a class="route" {...linkProps(channel.href)}>
-              <span class="route__main">
-                <strong>{channel.label}</strong>
-                <span class="meta">{channel.displayValue}</span>
-              </span>
-              <span class="route__for">{channel.use}</span>
-              <span class="route__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="support__foot" data-reveal>
-        <a class="link link--quiet" href="/support/">Support the notes →</a>
-      </p>
-    </div>
+<BaseLayout title="Contact" description="Email's the fastest way to reach me." footer={false}>
+  <section aria-labelledby="page-title">
+    <Land scene="dawn" />
+    <h1 class="big" id="page-title">Say hey.</h1>
+    <p class="line">Email’s the fastest way to reach me.</p>
+    <a class="mail" href={`mailto:${email}`}>{email}</a>
+    <button class="do" type="button" data-copy={email}><span data-copy-label>Copy the address</span></button>
+    <ul id="channels">
+      {places.map((place) => <li><a {...linkProps(place.href)}>{place.label}</a></li>)}
+    </ul>
   </section>
-  </div>
 </BaseLayout>
 
-<style is:global>
-  /* Global under the .pg-contact root (no data-astro-cid attributes). Page head (mockup blog.html .head) */
-  .pg-contact .head { padding-block: clamp(40px, 7vw, 104px) clamp(48px, 6vw, 88px); }
-  .pg-contact .head .display { max-width: 12ch; }
-  .pg-contact .head .lede { margin-top: 28px; }
-
-  /* Channel rows (post-row rhythm: name | what it's for | arrow) */
-  .pg-contact .routes { border-top: 1px solid var(--line); }
-  .pg-contact .route {
-    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) 20px; gap: 12px 28px; align-items: baseline;
-    padding: 22px 4px; border-bottom: 1px solid var(--line); color: var(--ink);
-    transition: background-color var(--t-2) ease;
+<style>
+  section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-top: calc(-1 * var(--nav-h));
+    padding: calc(var(--nav-h) + 7svh) var(--gutter) 22svh;
+    text-align: center;
   }
-  .pg-contact .route:hover { background: var(--surface); }
-  .pg-contact .route__main { display: grid; gap: 2px; min-width: 0; }
-  .pg-contact .route__main strong { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; line-height: 1.15; transition: color var(--t-1) ease; }
-  .pg-contact .route:hover .route__main strong { color: var(--accent-hi); }
-  .pg-contact .route__main .meta { overflow-wrap: anywhere; }
-  .pg-contact .route__for { color: var(--muted); font-size: 0.975rem; line-height: 1.55; }
-  .pg-contact .route__arrow { color: var(--faint); transition: color var(--t-1) ease, transform var(--t-2) var(--ease-out); }
-  .pg-contact .route:hover .route__arrow { color: var(--accent-hi); transform: translate(2px, -2px); }
-  @media (max-width: 960px) {
-    .pg-contact .route { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
-    .pg-contact .route__main, .pg-contact .route__for { grid-column: 1; }
-    .pg-contact .route__arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .line {
+    margin-top: 18px;
+    color: var(--ink-2);
   }
-
-  .pg-contact .support__foot { margin-top: 28px; }
+  .mail {
+    margin: 4svh 0 28px;
+    font: 800 min(9.6vw, 20svh) / 1 var(--font-display);
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--ink);
+  }
+  :global(html:not(.js)) button {
+    display: none;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+    font: 600 1.1875rem/1.2 var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+  li a:hover {
+    color: var(--accent);
+  }
 </style>

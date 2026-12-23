@@ -1,67 +1,35 @@
 ---
-import { getEntry } from 'astro:content';
-import readingTime from 'reading-time';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHead from '../../components/ui/SectionHead.astro';
-import { labSpec } from '../../data/site';
-
-const setup = await getEntry('docs', 'setup');
-if (!setup) {
-  throw new Error('Missing docs content source (setup).');
-}
-
-const minutes = (body: string) => Math.max(1, Math.round(readingTime(body).minutes));
-
-const docs = [
-  {
-    kind: 'Reference',
-    title: 'Setup',
-    accent: 'notes',
-    href: '/docs/setup/',
-    description: 'My workstation, and where the homelab went.',
-    meta: `${minutes(setup.body)} min read`
-  },
-  {
-    kind: 'Tour',
-    title: 'The',
-    accent: 'lab',
-    href: '/lab/',
-    description: 'The homelab as drawings: the cabinet, the server and the stack.',
-    meta: `Revised ${labSpec.lastRevised}`
-  }
-];
+import Opening from '../../components/Opening.astro';
 ---
 
-<BaseLayout
-  title="Docs"
-  description="Reference docs for my setup and the homelab."
->
-  <section class="section pg-docs" aria-labelledby="docs-title">
-    <div class="wrap">
-      <SectionHead headingLevel="h1" titleId="docs-title" title="<em>Docs</em>." aside={`${docs.length} pages`} />
-
-      <div class="post-list">
-        {docs.map((doc, i) => (
-          <article class="post-row" data-reveal style={`--d:${i}`}>
-            <span class="post-row__date">{String(i + 1).padStart(2, '0')} · {doc.kind}</span>
-            <div class="post-row__main">
-              <h2 class="post-row__title"><a href={doc.href}>{doc.title} <em>{doc.accent}</em></a></h2>
-              <p class="post-row__desc">{doc.description}</p>
-            </div>
-            <div class="post-row__meta">
-              <span class="post-row__mins">{doc.meta}</span>
-              <span class="docs__go" aria-hidden="true">Open <span class="arrow">→</span></span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Docs" description="Reference docs for my setup and the homelab.">
+  <Opening scene="dawn" height="tall" title="Docs.">
+    <ul class="rows">
+      <li>
+        <a href="/docs/setup/">Setup notes</a>
+        <p>My workstation, and where the homelab went.</p>
+      </li>
+      <li>
+        <a href="/lab/">The lab</a>
+        <p>The homelab as drawings: the cabinet, the servers and the stack.</p>
+      </li>
+    </ul>
+  </Opening>
 </BaseLayout>
 
-<style is:global>
-  /* Global under the .pg-docs root (no data-astro-cid attributes). */
-  .pg-docs .post-row__title em { font-style: italic; color: var(--accent); }
-  .pg-docs .docs__go { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); }
-  .pg-docs .post-row:hover .arrow { transform: translateX(3px); }
+<style>
+  ul {
+    margin-top: 20px;
+  }
+  a {
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--ink);
+  }
+  p {
+    margin-top: 6px;
+    color: var(--ink-2);
+  }
 </style>

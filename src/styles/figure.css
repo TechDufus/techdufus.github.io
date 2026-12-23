@@ -33,7 +33,7 @@
 .fg .fg-h{fill:var(--gold-light);font-weight:500}
 .fg .txt-label{letter-spacing:.06em}
 
-/* tones: default is the kit's gold ink; new/removed are the kit's sem-* */
+/* tones: default is the kit's lime ink; new/removed are the kit's sem-* */
 .fg-keep{--dwg-obj:var(--ink-2);--flow:var(--ink-2)}
 .fg-keep .txt-label{fill:var(--ink)}
 .fg-planned{--dwg-obj:var(--gold);--flow:var(--muted)}
@@ -61,6 +61,5 @@
 }
 @keyframes fg-grow{from{transform:scaleX(0)}}
 
-/* breakout: the post grid is rail · 680px column · empty margin from 1120px up (blog/[slug]) */
-@media (min-width:1120px){.prose .fg--b{width:min(920px,calc(50vw + 340px - var(--gutter)))}}
-@media (max-width:1119.98px){.prose .fg--b{--bw:min(920px,calc(100vw - 2*var(--gutter)));width:var(--bw);margin-inline:calc((100% - var(--bw))/2)}}
+/* breakout: wider than the 680px column, centred on it, never past the page gutter */
+.prose .fg--b{--bw:min(920px,calc(100vw - 2*var(--gutter)));width:var(--bw);margin-inline:calc((100% - var(--bw))/2)}

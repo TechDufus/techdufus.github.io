@@ -16,16 +16,16 @@ export const siteMetadata = {
     favicon32: '/favicon-32x32.png',
     appleTouchIcon: '/apple-touch-icon.png',
     manifestPath: '/site.webmanifest',
-    themeColor: '#0a1122',
+    themeColor: '#050705',
     defaultSocialImage: '/img/social-default.png',
     defaultSocialImageAlt:
-      'Duotone portrait of TechDufus beside the gold wordmark and the line “I break things, fix them, and write down what actually worked.”, laid out like an engineering drawing.',
+      'TechDufus in large letters over a dark pixel mountain range. Four streams of light, pink, blue, yellow and amber, pour from its brightest peak.',
     defaultSocialImageWidth: 1200,
     defaultSocialImageHeight: 630,
-    /** The /lab pages' card (same size as the default): the site drawn as sheet TD-SITE-00. */
+    /** The /lab pages' card, the same size as the default. scripts/share-images.mjs draws both. */
     labSocialImage: '/img/social-lab.png',
     labSocialImageAlt:
-      'Gold-ink drawing sheet on navy: the TechDufus wordmark with dimension lines, a front elevation of the Dell R730 with its ten drives, and a schedule of writing, the lab and projects.'
+      '“The lab” in large letters over a dark pixel city of server racks. The tallest is my cabinet, with every unit in use lit green.'
   }
 };
 
@@ -62,14 +62,12 @@ export type Faq = {
   draft: boolean;
 };
 
-/** Values rendered as `.ph` placeholders in the mockup: `[Bracketed copy]` and the `$—` price stubs. */
-export const isPlaceholder = (value: string): boolean => /^\[.*\]$/s.test(value) || /^\$[-—]$/.test(value);
-
 const businessCompanyName = '[Company] LLC';
 const businessAppName = '[App name]';
 const businessEmail = 'hey@techdufus.com';
 const ph = (value: string) => `<span class="ph">${value}</span>`;
 
+/** Drafts for a paid side. No page renders them: build the pages when real names and prices exist. */
 export const business: {
   enabled: boolean;
   companyName: string;
@@ -215,7 +213,7 @@ export const business: {
   }
 };
 
-/** Section copy around the business data (mockup `index.html#services`, `app.html#pricing`/`#faq`). Only rendered when `business.enabled`. */
+/** Section copy around the business data. */
 export const businessCopy = {
   services: {
     title: 'The work I already do, <em>for your team</em>.',
@@ -248,41 +246,12 @@ export const businessCopy = {
   }
 };
 
-/** `business: true` items render only when `business.enabled`. */
-export type NavItem = { label: string; href: string; business?: boolean };
-
-export const primaryNavigation: NavItem[] = [
-  { label: 'Writing', href: '/blog/' },
+export const primaryNavigation = [
   { label: 'Projects', href: '/projects/' },
   { label: 'Lab', href: '/lab/' },
-  { label: business.appName, href: business.appHref, business: true },
-  { label: 'Services', href: '/#services', business: true },
+  { label: 'Writing', href: '/blog/' },
   { label: 'About', href: '/about/' }
 ];
-
-export const primaryCta: { label: 'Get in touch'; href: '/contact/' } = {
-  label: 'Get in touch',
-  href: '/contact/'
-};
-
-export const footerNavigation: { site: NavItem[] } = {
-  site: [
-    { label: 'Home', href: '/' },
-    { label: 'Writing', href: '/blog/' },
-    { label: 'Projects', href: '/projects/' },
-    { label: 'Lab', href: '/lab/' },
-    { label: business.appName, href: business.appHref, business: true },
-    { label: 'Services', href: '/#services', business: true },
-    { label: 'About', href: '/about/' },
-    { label: 'Setup', href: '/docs/setup/' },
-    { label: 'Contact', href: '/contact/' },
-    { label: 'Support', href: '/support/' }
-  ]
-};
-
-/** Filters out business-only items while `business.enabled` is false. */
-export const visibleNav = (items: NavItem[]): NavItem[] =>
-  items.filter((item) => !item.business || business.enabled);
 
 export const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/TechDufus' },
@@ -307,23 +276,13 @@ export const supportLinks = [
 ];
 
 export const homeCopy = {
-  headline: 'I break things, fix them, and write down what actually worked.',
   metaDescription:
     'TechDufus writes about platform engineering, homelab rebuilds, and agent workflows that hold up in the real world.'
 };
 
 export const aboutCopy = {
   intro:
-    "I'm Matthew, but most people online know me as TechDufus. I started in PowerShell, worked my way through DevOps, full-stack and platform engineering, and now I build with AI and teach others to.",
-  body: [
-    'Nobody handed me a career path. Every time I ran out of new things to learn, I found the area I had the least exposure to and switched into it.'
-  ]
-};
-
-export const aboutNow = {
-  timeframe: 'Updated February 26, 2026',
-  primaryFocus:
-    'AI inference and GPU workloads on Kubernetes, and pushing Codex and Claude Code until the rough edges show.'
+    "I'm Matthew, but most people online know me as TechDufus. I started in PowerShell, worked my way through DevOps, full-stack and platform engineering, and now I build with AI and teach others to."
 };
 
 export const aboutHowIOperate = {
@@ -331,7 +290,7 @@ export const aboutHowIOperate = {
     { title: 'Reproducible by default', detail: 'If Terraform can rebuild it from a fresh box, I trust it.' },
     { title: 'Automate early', detail: 'One-off steps drift fast.' },
     { title: 'Fast, with guardrails', detail: 'Risky changes still get review and a rollback plan.' },
-    { title: 'Write it down', detail: "If it only lives in someone's head, it's a risk." }
+    { title: 'Write it down', detail: 'If it only lives in someone’s head, it’s a risk.' }
   ]
 };
 
@@ -438,110 +397,77 @@ export const featuredRepos: FeaturedRepo[] = [
 ];
 
 export type FeaturedProject = {
+  /** Its anchor on /projects/, and its colour token: `var(--<id>)`. */
+  id: 'omp-cloud' | 'dash' | 'ompcraft' | 'yahwai';
   name: string;
   href: string;
-  status: string;
   tagline: string;
   description: string;
-  image: { src: string; alt: string; width: number; height: number };
-  facts: { k: string; v: string }[];
-  /** A second link beside the "Visit" button. */
+  /** The real way in: a page to open, or a command to run. */
+  start: { label: string; href: string } | { label: string; command: string };
+  /** What that takes. */
+  needs: string;
+  /** A second link beside it. */
   more: { label: string; href: string };
 };
 
-/**
- * YahwAI, on /projects/ and the home Projects section. Tagline, description, image and facts
- * all come from yahwai.com itself (meta description, og:image, the "will and won't" list, /plans).
- */
+/** YahwAI. Its copy comes from yahwai.com itself (meta description, the "will and won't" list, /plans). */
 export const yahwai: FeaturedProject = {
+  id: 'yahwai',
   name: 'YahwAI',
   href: 'https://yahwai.com/',
-  status: 'Live',
   tagline: 'Search the Scriptures. Keep your eyes fixed on Jesus.',
   description:
     'An AI Bible-study tool for personal study and for preparing questions to bring to church or a small group. It answers in plain words and shows you the passages, so you can read them for yourself.',
-  image: {
-    src: '/img/projects/yahwai.webp',
-    alt: 'The YahwAI share card: an open book with a gold flame, the name YahwAI, and the words "Search the Scriptures. Keep your eyes fixed on Jesus."',
-    width: 1200,
-    height: 630
-  },
-  facts: [
-    { k: 'Shows', v: 'The passages behind a reply, from the Berean Standard Bible' },
-    { k: 'Plans', v: 'Study tools and a prayer list are free. Paid plans add AI replies.' },
-    { k: "Won't", v: "Speak for God. Replies aren't Scripture." }
-  ],
+  start: { label: 'Start exploring', href: 'https://yahwai.com/register' },
+  needs: 'Needs a browser and a free account',
   more: { label: 'See the plans', href: 'https://yahwai.com/plans' }
 };
 
-/** omp-cloud, on /projects/. Copy and image come from omp-cloud.techdufus.com (hero, og:image). */
+/** omp-cloud. Its copy comes from omp-cloud.techdufus.com. */
 export const ompCloud: FeaturedProject = {
+  id: 'omp-cloud',
   name: 'omp-cloud',
   href: 'https://omp-cloud.techdufus.com/',
-  status: 'Open source',
   tagline: 'Cloud agents for omp. On your hardware.',
   description:
     'Hand a task from omp to an agent in its own KVM microVM, on your own Linux box. It brings your repo and the conversation, asks you questions, sleeps when idle with its processes intact, and returns a branch.',
-  image: {
-    src: '/img/projects/omp-cloud.webp',
-    alt: 'The omp-cloud share card: the words "Cloud agents for omp. On your hardware." beside the dashboard\'s Threads page.',
-    width: 1280,
-    height: 640
-  },
-  facts: [
-    { k: 'Runs', v: 'Each task in its own KVM microVM. No Kubernetes.' },
-    { k: 'Returns', v: 'A branch you pull back into your repo' },
-    { k: 'License', v: 'MIT' }
-  ],
+  start: { label: 'Copy the install command', command: 'curl -fsSL https://omp-cloud.techdufus.com/install.sh | sh' },
+  needs: 'Needs Linux x86_64 with /dev/kvm, systemd, sudo and omp',
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/omp-cloud' }
 };
 
-/** ompcraft, on /projects/. Copy and image come from ompcraft.techdufus.com (hero, og:image, "Is it safe?"). */
+/** ompcraft. Its copy comes from ompcraft.techdufus.com (hero, "Is it safe?"). */
 export const ompcraft: FeaturedProject = {
+  id: 'ompcraft',
   name: 'ompcraft',
   href: 'https://ompcraft.techdufus.com/',
-  status: 'Open source',
   tagline: 'Your AI coding agents, in your quest log.',
   description:
     'Watch your omp agents work without leaving World of Warcraft: Forever. A native objective tracker, achievement pop-ups when one finishes or needs you, and every reply on parchment, one click away.',
-  image: {
-    src: '/img/projects/ompcraft.webp',
-    alt: 'The ompcraft share card: the words "Your AI coding agents, in your quest log" over a Mulgore landscape, beside an in-game agent tracker and a "Finished" achievement pop-up.',
-    width: 1200,
-    height: 630
+  start: {
+    label: 'Copy the install command',
+    command: 'curl -fsSL https://raw.githubusercontent.com/TechDufus/ompcraft/main/install.sh | sh'
   },
-  facts: [
-    { k: 'Shows', v: 'Agent state, todo progress and replies, in game' },
-    { k: 'Never', v: 'Touches game memory, captures your screen or sends input' },
-    { k: 'License', v: 'MIT. Unofficial fan project.' }
-  ],
+  needs: 'Needs World of Warcraft: Forever, and Stencil Tern running omp',
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/ompcraft' }
 };
 
-/** dash, on /projects/. Copy and image come from dash.techdufus.com (hero, og:image) and the repo README. */
+/** dash. Its copy comes from dash.techdufus.com and the repo README. */
 export const dash: FeaturedProject = {
+  id: 'dash',
   name: 'dash',
   href: 'https://dash.techdufus.com/',
-  status: 'Open source',
   tagline: 'Homelab mission control.',
   description:
     'One Go binary, a live web UI over Proxmox, Kubernetes, Flux, hardware, storage, alerts and service status. It reads the whole lab and shows the state on one screen, worst problems first.',
-  image: {
-    src: '/img/projects/dash.webp',
-    alt: 'The dash share card: the words "Your whole homelab, live on one screen." beside the Overview page, with its KPIs and the topology from the Proxmox host to the cluster.',
-    width: 1280,
-    height: 640
-  },
-  facts: [
-    { k: 'Runs', v: 'One container, or in Kubernetes with the Helm chart' },
-    { k: 'Writes', v: 'In three places only, each off until you turn it on' },
-    { k: 'License', v: 'MIT' }
-  ],
+  start: { label: 'Open the live demo', href: 'https://dash.techdufus.com/demo/' },
+  needs: 'Needs a browser',
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/dash' }
 };
 
-/** The Featured section of /projects/, in order. */
-export const featuredProjects: FeaturedProject[] = [yahwai, ompCloud, ompcraft, dash];
+/** In the order the horizon passes them, on the home page and on /projects/. */
+export const featuredProjects: FeaturedProject[] = [ompCloud, dash, ompcraft, yahwai];
 
 export type EarlierWork = {
   name: string;
@@ -578,101 +504,7 @@ export const earlierWork: EarlierWork[] = [
   }
 ];
 
-export const homeProofPoints = [
-  {
-    label: 'Production Scale',
-    value: '200-node AKS + 100TB+ data platform',
-    note: 'The architecture is written up publicly.',
-    sourceLabel: 'Read the write-up',
-    sourceHref:
-      'https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/'
-  },
-  {
-    label: 'Secure Delivery',
-    value: 'High-security + air-gapped platform operations',
-    note: 'GitOps and compliance in high-stakes environments.',
-    sourceLabel: 'Related Fox coverage (Starsage AI test)',
-    sourceHref:
-      'https://www.foxnews.com/politics/fighter-pilots-take-directions-from-ai-pentagons-groundbreaking-test'
-  },
-  {
-    label: 'Agentic Work',
-    value: 'Multi-agent workflows with human ownership',
-    note: 'Fast iteration with explicit review and rollback.'
-  }
-];
-
-export const externalReferences = [
-  {
-    title: 'Secure Low-Latency Queries at Scale with Raft Data Platform',
-    href: 'https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/'
-  },
-  {
-    title: "Fighter pilots take directions from AI in Pentagon's groundbreaking test",
-    href: 'https://www.foxnews.com/politics/fighter-pilots-take-directions-from-ai-pentagons-groundbreaking-test'
-  }
-];
-
 export const homeOperatingStyle = ['If I repeat something twice, I script it on the third pass.'];
-
-export const profileSpotlight = {
-  photo: '/img/profile/techdufus.webp',
-  nickname: 'You can call me Dufus.',
-  status: 'Status: probably fighting DNS somewhere.'
-};
-
-export type TrustItem = { value: string; label: string; href?: string; accent?: string };
-
-/** Replaces `{token}` placeholders in copy (e.g. heroCopy.trust) with values computed at build time. */
-export const fillCopy = (template: string, values: Record<string, string | number>): string =>
-  template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
-
-export const heroCopy: {
-  eyebrow: string;
-  headline: string;
-  accentWord: 'actually';
-  lede: string;
-  trust: TrustItem[];
-  ctas: {
-    primary: { label: string; href: string };
-    /** Secondary CTA while business.enabled is false. */
-    lab: { label: string; href: string };
-    /** Secondary CTA while business.enabled is true. */
-    waitlist: { label: string; href: string };
-  };
-} = {
-  eyebrow: 'Hello from the command line',
-  headline: 'I break things, fix them, and write down what actually worked.',
-  accentWord: 'actually',
-  lede: 'Platform engineering notes from a guy who lives in tmux. Real incidents, homelab rebuilds, and AI agent experiments.',
-  // Values in {braces} are computed by the page (post count, first year, live stars); fill them with fillCopy().
-  trust: [
-    { value: '{posts}', label: 'posts since {firstYear}' },
-    { value: '{stars}', accent: '★', label: 'across {repos} repos' },
-    {
-      value: '200-node',
-      label: 'AKS in production',
-      href: 'https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/'
-    }
-  ],
-  ctas: {
-    primary: { label: 'Read the writing', href: '/blog/' },
-    lab: { label: 'See the lab', href: '/lab/' },
-    waitlist: { label: `${business.appName} · join the waitlist`, href: '/#app' }
-  }
-};
-
-/** Ticker topics: things I actually write about. */
-export const topics: string[] = [
-  'Kubernetes',
-  'Homelab',
-  'AI agents',
-  'GitOps',
-  'Talos',
-  'Terraform',
-  'PowerShell',
-  'Incident notes'
-];
 
 type LabSpecRow = { k: string; v: string; href?: string; note?: string };
 
@@ -687,20 +519,12 @@ export const labSpec: {
   lastRevised: 'Nov 2026';
   lastRevisedIso: '2026-11';
   status: 'Rebuilt';
-  headline: string;
-  lede: string;
   setupHref: string;
-  /** The "Drawn to spec" section: the three sheets, and the posts that use them. */
-  drawings: {
-    lede: string;
-    sheets: LabDrawing[];
-    posts: { title: string; href: string; note: string; thumb: 'path' | 'lanes' }[];
-  };
+  /** The three drawing sheets. */
+  drawings: { sheets: LabDrawing[] };
   /** Newest first. `cta` is the link text (default "Read the post"). */
   changelog: { date: string; title: string; href?: string; note?: string; cta?: string }[];
   workstation: {
-    host: string;
-    role: string;
     specs: LabSpecRow[];
     keyboard: { name: string; layout: string; configHref: string };
     terminalStack: string[];
@@ -709,11 +533,8 @@ export const labSpec: {
   lastRevised: 'Nov 2026',
   lastRevisedIso: '2026-11',
   status: 'Rebuilt',
-  headline: 'The <em>lab</em>.',
-  lede: 'What runs at home, drawn to spec. The rebuild is done, for now.',
   setupHref: '/docs/setup/',
   drawings: {
-    lede: 'The lab as engineering drawings, all generated from one set of data. All three are as built.',
     sheets: [
       {
         no: 'TD-LAB-01',
@@ -738,20 +559,6 @@ export const labSpec: {
         note: 'What runs on the metal, in three layers. Nothing dashed.',
         thumb: 'stack',
         state: 'As built'
-      }
-    ],
-    posts: [
-      {
-        title: 'From hardware RAID to ZFS',
-        href: '/blog/from-hardware-raid-to-zfs/',
-        note: 'The swap, start to finish, with the drawings in it.',
-        thumb: 'path'
-      },
-      {
-        title: 'I rebuilt my homelab for an AI operator',
-        href: '/blog/i-rebuilt-my-homelab-for-an-ai-operator/',
-        note: 'Why it’s built for an agent to run, and who did what.',
-        thumb: 'lanes'
       }
     ]
   },
@@ -876,8 +683,6 @@ export const labSpec: {
     }
   ],
   workstation: {
-    host: 'Sherlock',
-    role: 'custom build, Ubuntu',
     specs: [
       { k: 'CPU', v: 'Ryzen 9 5950X', href: 'https://a.co/d/4pwKHpI' },
       { k: 'GPU', v: 'RTX 3080', href: 'https://www.gigabyte.com/Graphics-Card/GV-N3080AORUS-M-10GD-rev-30#kf' },

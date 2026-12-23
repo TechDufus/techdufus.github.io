@@ -1,201 +1,51 @@
 ---
 /*
-  /blog/ — the writing archive. One list, newest first, grouped by year, with its weight set by
-  age: the newest post leads, the two newest years get a description and tags, and older years
-  are one line a post. A filter (search or tag) puts every match back on equal footing.
-  Every row is server-rendered, so without JS this is the full list. src/scripts/writing.ts adds
-  search + tag filters with ?q=&tag= URL state and keeps the posts-per-year chart, which is also
-  the year navigator, in step with what's shown.
+  /blog/ : every post. The range at the top is the same list as a picture, one peak a post;
+  src/scripts/writing.ts lights the peak of the title you point at, and the matches of a search.
+  Every row is server-rendered, so without JS this is the full list, by year.
 */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Opening from '../../components/Opening.astro';
 import PostRow from '../../components/ui/PostRow.astro';
-import { getPostMetas, groupByYear, postStats } from '../../lib/content';
+import { getPostMetas, groupByYear } from '../../lib/content';
 import { siteMetadata } from '../../data/site';
-import { fmtDate, visibleTags } from '../../components/ui/format';
+import { visibleTags } from '../../components/ui/format';
 
 const posts = await getPostMetas();
-const stats = postStats(posts);
 const groups = groupByYear(posts);
-const feedUrl = `${siteMetadata.url}/feed.xml`;
-/* Tag buttons each row shows (PostRow showTags). The filter reads a row's tags from those
-   buttons plus the row wrapper's data-t, which lists only the tags past this cap. */
-const ROW_TAGS = 4;
-/* Year groups that get full rows; the ones after are the back catalogue (.year--back). */
-const RECENT_YEARS = 2;
-/* A tag earns a chip in the filter bar at this many posts. Every other tag still filters: from a
-   row's own tags, a post's footer, or ?tag= in the URL. */
-const TOPIC_MIN_POSTS = 3;
 
-/* posts per year, oldest first, zero years included (drawn dashed) */
-const lastYear = stats.years[stats.years.length - 1]?.year;
-const maxPerYear = Math.max(1, ...stats.years.map((y) => y.count));
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-const tagCount = new Map<string, number>();
-for (const post of posts) for (const tag of visibleTags(post.tags)) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
-const topics = [...tagCount]
-  .filter(([, count]) => count >= TOPIC_MIN_POSTS)
-  .sort(([a, x], [b, y]) => y - x || a.localeCompare(b));
-
-/* "A quiet year" note when the next older year with posts isn't the year before */
-const gapNote = (index: number): string | null => {
-  const older = groups[index + 1];
-  if (!older) return null;
-  const year = groups[index].year;
-  const span = year - older.year;
-  if (span <= 1) return null;
-  return span > 2
-    ? `A quiet stretch: nothing published in ${older.year + 1}–${year - 1}.`
-    : `A quiet year: nothing published in ${older.year + 1}.`;
-};
+/* The topics worth a word in the filter line. Every other tag still works from a post, or in ?tag=. */
+const TOPICS = 5;
+const counts = new Map<string, number>();
+for (const post of posts) for (const tag of visibleTags(post.tags)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const topics = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b)).slice(0, TOPICS).map(([tag]) => tag);
 ---
 
 <BaseLayout
   title="Writing"
   description="Every TechDufus post, grouped by year: postmortems, homelab rebuilds, agent workflows, and the PowerShell that started it all."
 >
-  <link slot="head" rel="alternate" type="application/rss+xml" title={siteMetadata.title} href={feedUrl} />
+  <link slot="head" rel="alternate" type="application/rss+xml" title={siteMetadata.title} href={`${siteMetadata.url}/feed.xml`} />
 
-  <div class="pg-writing">
-    {/* Header */}
-    <header class="head wrap" aria-labelledby="page-title">
-      <div class="head__grid">
-        <div>
-          <h1 class="display" id="page-title" data-reveal>Written down while the details are <em>fresh</em>.</h1>
-          <p class="lede" data-reveal style="--d:1">Real incidents, homelab rebuilds, agent experiments, and a long tail of PowerShell.</p>
-          <p class="head__facts meta" data-reveal style="--d:2">
-            <span>{plural(stats.count, 'post')} since {fmtDate(stats.first, 'short')}</span>
-            <a href="/feed.xml">RSS feed</a>
-          </p>
-        </div>
-        {/* Posts per year. Each column jumps to its year; writing.ts redraws it for the active filter. */}
-        <nav class="cadence" aria-label="Posts per year" data-reveal style="--d:2">
-          <ol class="cadence__cols" style={`--n:${stats.years.length}`}>
-            {
-              stats.years.map(({ year, count }, i) => {
-                const bar = `--v:${(count / maxPerYear).toFixed(3)};--i:${i}`;
-                return (
-                  <li>
-                    {count ? (
-                      <a
-                        class:list={['cadence__col', { 'is-latest': year === lastYear }]}
-                        href={`#y${year}`}
-                        data-year={year}
-                        aria-label={`${year}: ${plural(count, 'post')}`}
-                      >
-                        <span class="cadence__n" aria-hidden="true">{count}</span>
-                        <span class="cadence__bar" style={bar} />
-                        <span class="cadence__yr" aria-hidden="true">{year}</span>
-                      </a>
-                    ) : (
-                      <span class="cadence__col is-zero">
-                        <span class="sr-only">{year}: no posts</span>
-                        <span class="cadence__n" aria-hidden="true">0</span>
-                        <span class="cadence__bar" style={bar} />
-                        <span class="cadence__yr" aria-hidden="true">{year}</span>
-                      </span>
-                    )}
-                  </li>
-                );
-              })
-            }
-          </ol>
-        </nav>
+  <div class="top"><Opening scene="range" title="Written down while the details are fresh." /></div>
+
+  <div class="writing wrap" data-writing>
+    <form class="find" role="search" aria-label="Find a post" action="/blog/">
+      <input id="q" name="q" type="search" placeholder={`Search ${posts.length} posts`} aria-label="Search posts" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80" />
+      <div role="group" aria-label="Topics">
+        {topics.map((tag) => <button type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
       </div>
-    </header>
+    </form>
+    <p class="found" role="status" hidden><span></span> <button type="button" data-clear>Show them all</button></p>
 
-    {/* Filters (hidden without JS; writing.ts sets each chip's aria-pressed on boot) */}
-    <div class="wrap" id="archive-top">
-      <form class="filters" role="search" aria-label="Filter posts" action="/blog/">
-        <div class="search">
-          <label class="sr-only" for="q">Search posts</label>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75" /><path d="M10.5 10.5L14 14" /></svg>
-          <input
-            class="input"
-            id="q"
-            name="q"
-            type="search"
-            placeholder="Search titles, descriptions, tags"
-            autocomplete="off"
-            spellcheck="false"
-            enterkeyhint="search"
-            maxlength="80"
-          />
-          <kbd class="search__kbd" aria-hidden="true">/</kbd>
-          <button class="search__clear" type="button" aria-label="Clear search">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
-          </button>
-        </div>
-        <div class="tags" role="group" aria-label="Filter by topic">
-          <button class="chip" type="button" data-tag="" aria-pressed="true">All <small>{stats.count}</small></button>
-          {topics.map(([tag, count]) => <button class="chip" type="button" data-tag={tag}>{tag} <small>{count}</small></button>)}
-        </div>
-      </form>
-      {/* What the filter matched, with a way out. Empty and hidden until a filter is on. */}
-      <p class="summary" hidden></p>
-      <p class="sr-only" aria-live="polite" aria-atomic="true"></p>
-    </div>
-
-    {/* Archive */}
-    <section class="archive wrap" aria-labelledby="archive-title">
-      <h2 class="sr-only" id="archive-title">All posts, by year</h2>
-      {
-        groups.map(({ year, posts: yearPosts }, gi) => {
-          const gap = gapNote(gi);
-          return (
-            <section
-              class:list={['year', { 'year--back': gi >= RECENT_YEARS }]}
-              id={`y${year}`}
-              aria-labelledby={`yh${year}`}
-              data-reveal
-              style={gi === 1 ? '--d:1' : undefined}
-            >
-              <header class="year__head">
-                <h2 class="year__num" id={`yh${year}`}>{year}</h2>
-                <p class="meta year__count"><b>{yearPosts.length}</b> {yearPosts.length === 1 ? 'post' : 'posts'}</p>
-                {gap && <p class="year__gap">{gap}</p>}
-              </header>
-              <div class="post-list">
-                {yearPosts.map((post, pi) => (
-                  <div class={gi === 0 && pi === 0 ? 'is-lead' : undefined} data-t={visibleTags(post.tags).slice(ROW_TAGS).join(' ') || undefined}>
-                    <PostRow post={post} variant="archive" showTags={ROW_TAGS} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          );
-        })
-      }
-      <div class="empty" hidden>
-        <span class="empty__mark" aria-hidden="true">∅</span>
-        <div>
-          <p class="empty__title">Nothing matches that.</p>
-          <p class="muted">Try a broader word. If I haven't written about it yet, the site guide will say so instead of guessing.</p>
-          <div class="empty__try"><span class="meta">Try</span><span class="chips"></span></div>
-          <div class="empty__actions">
-            <button class="btn btn--ghost btn--sm" type="button" data-clear-all>Clear filters</button>
-            <button class="btn btn--quiet btn--sm" type="button" data-guide-open="Where should I start reading?">Ask the site guide <span class="arrow" aria-hidden="true">→</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* Subscribe */}
-    <section class="wrap" aria-labelledby="sub-title">
-      <div class="sub">
-        <div>
-          <h2 class="h2" id="sub-title" data-reveal>New posts, <em>no inbox</em> required.</h2>
-          <p class="lede" data-reveal style="--d:1">Point any feed reader at the RSS feed. It updates when I publish, which is whenever something breaks in an interesting way.</p>
-        </div>
-        <div class="sub__feed" data-reveal style="--d:2">
-          <div class="sub__url">
-            <span>{feedUrl.replace(/^https?:\/\//, '')}</span>
-            <button class="btn btn--quiet btn--sm" type="button" data-copy={feedUrl} aria-label="Copy the feed URL"><span data-copy-label>Copy</span></button>
-          </div>
-          <a class="link link--quiet meta" href="/feed.xml">Open the feed <span class="arrow--ne" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
+    {
+      groups.map(({ year, posts: written }, g) => (
+        <section id={`y${year}`} aria-labelledby={`yh${year}`}>
+          <h2 id={`yh${year}`}>{year}</h2>
+          <ul>{written.map((post, i) => <PostRow post={post} lead={g === 0 && i === 0} />)}</ul>
+        </section>
+      ))
+    }
   </div>
 
   <script>
@@ -203,150 +53,32 @@ const gapNote = (index: number): string | null => {
   </script>
 </BaseLayout>
 
-<style is:global>
-  /* Page styles, scoped by the .pg-writing root (no per-element Astro cid attributes). */
-
-  /* ---------- Page head ---------- */
-  .pg-writing .head { padding-block: clamp(40px, 6vw, 88px) clamp(36px, 4.5vw, 64px); }
-  .pg-writing .head__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 6vw, 112px); align-items: end; }
-  .pg-writing .head .display { max-width: 12ch; }
-  .pg-writing .head .lede { margin-top: 28px; }
-  .pg-writing .head__facts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 20px; font-variant-numeric: tabular-nums; }
-  .pg-writing .head__facts a { color: var(--ink-2); transition: color var(--t-1) ease; }
-  .pg-writing .head__facts a, .pg-writing .summary__clear { text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
-  .pg-writing .head__facts a:hover, .pg-writing .summary__clear:hover { color: var(--accent-hi); }
-
-  /* posts per year: an honest column chart that is also the year navigator. The baseline sits
-     27px up: the year label (18px + 3px) and the column gap (6px). */
-  .pg-writing .cadence__cols { position: relative; display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); height: 132px; margin: 0; padding: 0; list-style: none; }
-  .pg-writing .cadence__cols::after { content: ""; position: absolute; inset-inline: 0; bottom: 27px; height: 1px; background: var(--line-2); pointer-events: none; }
-  .pg-writing .cadence__cols > li { display: grid; min-width: 0; }
-  .pg-writing .cadence__col { display: grid; align-content: end; justify-items: center; gap: 6px; padding-inline: 3px; border-radius: 4px; font-family: var(--font-mono); color: var(--faint); font-variant-numeric: tabular-nums; }
-  .pg-writing .cadence__n { font-size: 0.75rem; transition: color var(--t-1) ease; }
-  .pg-writing .cadence__bar { width: 100%; max-width: 30px; height: calc(var(--v) * 78px); min-height: 1px; border-radius: 3px 3px 0 0; background: var(--line-3); transform-origin: 50% 100%; transition: background-color var(--t-1) ease; }
-  .pg-writing .cadence__yr { height: 18px; margin-top: 3px; font-size: 0.6875rem; line-height: 18px; transition: color var(--t-1) ease; }
-  .pg-writing .is-latest .cadence__bar { background: var(--accent-line); }
-  .pg-writing :is(.is-zero, .is-empty) .cadence__bar { background: transparent; border-top: 1px dashed var(--line-3); border-radius: 0; }
-  .pg-writing a.cadence__col.is-empty { pointer-events: none; }
-  .pg-writing a.cadence__col:is(:hover, :focus-visible) .cadence__bar { background: var(--accent); }
-  .pg-writing a.cadence__col:is(:hover, :focus-visible) :is(.cadence__n, .cadence__yr) { color: var(--ink); }
-  @media (prefers-reduced-motion: no-preference) {
-    .js .pg-writing .cadence:not(.is-in) .cadence__bar { transform: scaleY(0); }
-    .pg-writing .cadence__bar { transition: transform 900ms var(--ease-out) calc(var(--i) * 70ms + 250ms), height 520ms var(--ease-out), background-color var(--t-1) ease; }
+<style>
+  /* Where there is room the range stays in view, so a title can light its peak. */
+  @media (min-width: 900px) and (min-height: 760px) {
+    :global(html) { scroll-padding-top: 42svh; }
+    .top { position: sticky; z-index: 2; top: -44svh; background: var(--bg); }
+    .top::after { content: ""; position: absolute; inset: 100% 0 auto; height: 44px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
   }
 
-  /* ---------- Filters ---------- */
-  html:not(.js) .pg-writing .filters { display: none; }
-  .pg-writing .filters { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 48px); align-items: start; padding-block: 24px; border-top: 1px solid var(--line); }
-  .pg-writing .search { position: relative; }
-  .pg-writing .search svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
-  .pg-writing .search > svg { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--faint); pointer-events: none; }
-  .pg-writing .search .input { padding-left: 42px; padding-right: 44px; border-radius: var(--r-pill); -webkit-appearance: none; appearance: none; }
-  .pg-writing .search .input::-webkit-search-cancel-button { display: none; }
-  .pg-writing .search__kbd, .pg-writing .search__clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
-  .pg-writing .search__kbd { right: 14px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 6px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--faint); pointer-events: none; }
-  .pg-writing .search__clear { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: color var(--t-1) ease, background-color var(--t-1) ease; }
-  .pg-writing .search__clear:hover { color: var(--ink); background: var(--surface-2); }
-  .pg-writing .search__clear svg { width: 14px; height: 14px; stroke-width: 1.5; }
-  .pg-writing .search.has-value .search__kbd, .pg-writing .search:not(.has-value) .search__clear { display: none; }
-  @media (hover: none) { .pg-writing .search__kbd { display: none; } }
+  .writing { max-width: calc(960px + 2 * var(--gutter)); margin-top: 12px; }
+  @media (min-width: 900px) and (min-height: 760px) { .writing { margin-top: 44px; } }
 
-  .pg-writing .tags { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 11px; }
-  .pg-writing .tags .chip { height: 30px; padding: 0 12px; font-size: 0.8125rem; }
-  .pg-writing .tags .chip small { font-size: 0.6875rem; color: var(--faint); transition: color var(--t-1) ease; }
-  .pg-writing .tags .chip[aria-pressed="true"] small { color: var(--on-accent); opacity: 0.7; }
+  .find { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; font: 600 1.0625rem/1.2 var(--font-display); letter-spacing: -.01em; }
+  :global(html:not(.js)) .find { display: none; }
+  input { width: 210px; min-height: 48px; padding: 0 20px 1px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink); appearance: none; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  input::-webkit-search-cancel-button { display: none; }
+  .find div { display: flex; flex-wrap: wrap; justify-content: center; }
+  .find button { min-height: 44px; padding-inline: 11px; color: var(--ink-2); }
+  .find button:hover, .find button[aria-pressed="true"] { color: var(--accent); }
 
-  .pg-writing .summary { padding-bottom: 22px; font-size: 0.975rem; color: var(--muted); }
-  .pg-writing .summary strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .pg-writing .summary em { font-style: normal; color: var(--ink-2); }
-  .pg-writing .summary__clear { font-size: 0.875rem; color: var(--ink); margin-left: 10px; }
+  .found { margin-top: 20px; color: var(--ink-2); text-align: center; }
+  .found button { min-height: 44px; padding-inline: 10px; color: var(--accent); font: 600 1.0625rem/1.2 var(--font-display); }
+  .found button:hover { color: var(--ink); }
 
-  /* ---------- Archive ---------- */
-  .pg-writing .archive { padding-bottom: clamp(64px, 8vw, 120px); }
-  .pg-writing .year, .pg-writing .empty { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); border-top: 1px solid var(--line-2); }
-  .pg-writing .year { scroll-margin-top: calc(var(--nav-h) + 12px); }
-  .pg-writing .year:not([hidden]) ~ .year { margin-top: clamp(40px, 5vw, 64px); }
-  .pg-writing .year__head { position: sticky; top: calc(var(--nav-h) + 16px); align-self: start; padding-top: 22px; }
-  .pg-writing .year__num, .pg-writing .empty__mark { font-family: var(--font-display); font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.75rem); line-height: 1; }
-  .pg-writing .year__num { font-weight: 400; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
-  .pg-writing .year__count { margin-top: 10px; }
-  .pg-writing .year__count b { color: var(--ink-2); font-weight: 500; }
-  .pg-writing .year__gap { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; line-height: 1.35; color: var(--muted); max-width: 16ch; }
-  .pg-writing .year .post-list { border-top: 0; }
-  /* each row sits in a display: contents wrapper that carries the filter data (data-t, data-last) */
-  .pg-writing .post-list > div { display: contents; }
-  .pg-writing .post-list > :is(:last-child, [data-last]) > .post-row { border-bottom: 0; }
-  .pg-writing .post-row { grid-template-columns: 64px minmax(0, 1fr) 96px; gap: 20px; padding: 24px 0; }
-  .pg-writing .post-row__desc { -webkit-line-clamp: 3; }
-  /* a row's tags are quiet words, not pills: the chips belong to the filter bar */
-  .pg-writing .post-row__tags { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; }
-  .pg-writing .post-row__tag { position: relative; z-index: 1; min-height: 24px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.01em; color: var(--faint); text-underline-offset: 4px; transition: color var(--t-1) ease; }
-  .pg-writing .post-row__tag:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent-line); }
-  .pg-writing .post-row__tag[aria-pressed="true"] { color: var(--accent-hi); }
-  .pg-writing mark { background: linear-gradient(transparent 58%, var(--accent-mark) 58%, var(--accent-mark) 92%, transparent 92%); color: var(--ink); padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .pg-writing .post-row__tag mark { background: none; color: var(--accent-hi); padding: 0; }
+  section { margin-top: clamp(56px, 7vw, 104px); }
+  h2 { margin-bottom: clamp(8px, 1vw, 16px); color: var(--muted); font: 600 1.1875rem/1.2 var(--font-display); letter-spacing: -.01em; }
 
-  /* Weight by age, until a filter is on (.is-filtering): the newest post leads… */
-  .pg-writing:not(.is-filtering) .is-lead .post-row { padding-block: 30px 40px; }
-  .pg-writing:not(.is-filtering) .is-lead .post-row__title { font-size: clamp(2rem, 1.25rem + 2.4vw, 3.125rem); line-height: 1.04; letter-spacing: -0.018em; max-width: 20ch; }
-  .pg-writing:not(.is-filtering) .is-lead .post-row__desc { display: block; margin-top: 16px; font-size: var(--fs-md); line-height: 1.6; max-width: 54ch; }
-  .pg-writing:not(.is-filtering) .is-lead .post-row__tags { margin-top: 16px; }
-  /* …and the back catalogue is one line a post. */
-  .pg-writing:not(.is-filtering) .year:not([hidden]) ~ .year--back { margin-top: 28px; }
-  .pg-writing:not(.is-filtering) .year--back .year__num { font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem); color: var(--ink-2); }
-  .pg-writing:not(.is-filtering) .year--back .post-list { padding-block: 17px 6px; }
-  .pg-writing:not(.is-filtering) .year--back .post-row { padding: 8px 0; border-bottom: 0; }
-  .pg-writing:not(.is-filtering) .year--back .post-row__title { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.005em; text-wrap: pretty; }
-  .pg-writing:not(.is-filtering) .year--back :is(.post-row__desc, .post-row__tags) { display: none; }
-
-  /* ---------- Empty state ---------- */
-  .pg-writing .empty { padding-top: 28px; }
-  .pg-writing .empty__mark { color: var(--faint); }
-  .pg-writing .empty__title { font-family: var(--font-display); font-size: var(--fs-xl); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; max-width: 24ch; overflow-wrap: anywhere; }
-  .pg-writing .empty__title em { color: var(--accent); }
-  .pg-writing .empty .muted { margin-top: 12px; max-width: 52ch; }
-  .pg-writing .empty__try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
-  .pg-writing .empty__try .meta { margin-right: 4px; }
-  .pg-writing .empty__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-
-  /* ---------- Subscribe ---------- */
-  .pg-writing .sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; padding-block: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-2); }
-  .pg-writing .sub .h2 { max-width: 16ch; }
-  .pg-writing .sub .lede { margin-top: 16px; }
-  .pg-writing .sub__feed { display: grid; gap: 12px; justify-items: start; }
-  .pg-writing .sub__url { display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 18px; border-radius: var(--r-pill); border: 1px solid var(--line-2); background: var(--bg-deep); font-family: var(--font-mono); font-size: 0.875rem; color: var(--ink-2); max-width: 100%; }
-  .pg-writing .sub__url span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pg-writing .sub__url .btn { flex: none; }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 960px) {
-    .pg-writing .head__grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
-    .pg-writing .cadence { max-width: 420px; }
-    .pg-writing .filters { grid-template-columns: minmax(0, 1fr); }
-    .pg-writing .tags { padding-top: 0; }
-    .pg-writing .year, .pg-writing .empty { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .pg-writing .year__head { position: static; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 4px; }
-    .pg-writing .year__count { margin-top: 0; }
-    .pg-writing .year__gap, .pg-writing .empty__mark { display: none; }
-    .pg-writing:not(.is-filtering) .year--back .post-list { padding-block: 6px 0; }
-    .pg-writing .sub { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  }
-  @media (max-width: 860px) {
-    .pg-writing .post-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "date mins" "main main"; gap: 8px 16px; padding: 22px 0; }
-    .pg-writing .post-row__date { grid-area: date; }
-    .pg-writing .post-row__meta { grid-area: mins; margin-top: 0; justify-content: end; text-align: right; }
-    .pg-writing .post-row__main { grid-area: main; }
-    .pg-writing:not(.is-filtering) .is-lead .post-row { padding-block: 22px 30px; }
-    .pg-writing:not(.is-filtering) .year--back .post-row { gap: 2px 16px; padding: 11px 0; }
-  }
-  @media (max-width: 640px) {
-    .pg-writing .head .display { font-size: clamp(2.5rem, 11.4vw, 3.25rem); }
-    /* on a phone the list is one thumb away; the chart is a wide-screen aid */
-    .pg-writing .cadence { display: none; }
-    .pg-writing .tags { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 40px), transparent); padding-bottom: 2px; }
-    .pg-writing .tags::-webkit-scrollbar { display: none; }
-    .pg-writing .tags .chip { flex: none; }
-    .pg-writing .sub__url { width: 100%; }
-    .pg-writing .sub__url span { flex: 1; min-width: 0; }
-  }
+  @media (max-width: 700px) { input { width: 100%; } }
 </style>

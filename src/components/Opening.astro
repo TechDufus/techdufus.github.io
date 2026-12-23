@@ -1,0 +1,65 @@
+---
+/*
+  The top of every inner page: a centred h1 in the sky above its own land. The nav lies over it.
+    <Opening scene="dawn" title="Say hello." lead="One sentence." height="low"> one action </Opening>
+  Long titles set themselves smaller. Over the range the opening grows with its words, so the summit
+  always keeps clear sky below them: --sky is their share of the height, --ground the peaks'.
+  Slot "above" sits over the title, the default slot under the lead.
+*/
+import Land from './land/Land.astro';
+
+interface Props {
+  scene: 'range' | 'clouds' | 'aurora' | 'spires' | 'dunes' | 'racks' | 'dawn' | 'flat';
+  focus?: string;
+  /** First light behind the range. */
+  dawn?: boolean;
+  title: string;
+  lead?: string;
+  height?: 'full' | 'tall' | 'low';
+  titleId?: string;
+}
+
+const { scene, focus, dawn, title, lead, height = 'tall', titleId = 'page-title' } = Astro.props;
+/* A dash stays with the words before it when the title wraps. */
+const set = title.replace(/ ([-–]) /g, '\u00a0$1 ');
+const size = title.length > 60 ? 'epic' : title.length > 44 ? 'long' : title.length > 26 ? 'mid' : 'short';
+---
+
+<header class:list={['opening', `opening--${height}`, `opening--${size}`, scene === 'range' && (focus ? 'opening--peak' : 'opening--range')]}>
+  <Land scene={scene} focus={focus} dawn={dawn} />
+  <div class="opening__sky wrap">
+    <slot name="above" />
+    <h1 id={titleId}>{set}</h1>
+    {lead && <p class="line">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .opening { position: relative; isolation: isolate; display: flow-root; margin-top: calc(-1 * var(--nav-h)); overflow: clip; text-align: center; }
+  .opening--full { min-height: 100svh; }
+  .opening--tall { min-height: 72svh; }
+  .opening--low { min-height: 46svh; }
+  .opening__sky { position: relative; z-index: 1; display: grid; justify-items: center; gap: 24px; padding-top: calc(var(--nav-h) + clamp(20px, 4.5svh, 56px)); padding-bottom: 26svh; }
+  .opening--low .opening__sky { padding-bottom: 18svh; }
+  h1 { font: 800 min(7.4vw, 14svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; text-wrap: balance; }
+  .opening--mid h1 { max-width: 15ch; font-size: min(6.4vw, 11.5svh); }
+  .opening--long h1 { max-width: 21ch; font-size: min(5vw, 9svh); }
+  .opening--epic h1 { max-width: 27ch; font-size: min(4.1vw, 7.2svh); }
+  .opening--range h1 { max-width: 21ch; font-size: min(5.4vw, 8.4svh); }
+  .opening--peak, .opening--range { display: grid; grid-template-rows: var(--sky) var(--ground); align-items: start; }
+  .opening--peak { --sky: 52fr; --ground: 48fr; }
+  .opening--range { --sky: 36fr; --ground: 64fr; min-height: 80svh; }
+  :is(.opening--peak, .opening--range) .opening__sky { padding-bottom: 0; }
+  .line { max-width: 34em; color: var(--ink-2); }
+  @media (max-width: 700px) {
+    .opening__sky { gap: 18px; }
+    h1 { font-size: min(14.5vw, 5rem); }
+    .opening--mid h1 { font-size: min(12vw, 4rem); }
+    .opening--long h1 { font-size: min(9.6vw, 3.25rem); }
+    .opening--epic h1 { font-size: min(8.4vw, 3rem); }
+    .opening--range h1 { font-size: min(11vw, 4rem); }
+    .opening--peak { --sky: 60fr; --ground: 40fr; }
+    .opening--range { --sky: 44fr; --ground: 56fr; min-height: 72svh; }
+  }
+</style>

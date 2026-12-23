@@ -102,7 +102,7 @@ export const devices: Device[] = [
     card: {
       title: 'Mac mini',
       kind: 'macOS host · top shelf',
-      lines: ['Apple M1, 16 GB, 1 TB.', 'A headless Mac for macOS CI: each job gets a throwaway macOS VM.', 'Plugged into the gateway’s port 6.']
+      lines: ['Apple M1, 16 GB, 1 TB.', 'A headless Mac for macOS CI: each job gets a throwaway macOS VM.', 'Wired to the gateway.']
     },
     sheetHref: '/lab/servers/'
   },
@@ -149,7 +149,7 @@ export const devices: Device[] = [
     card: {
       title: 'Raspberry Pi 4 Model B',
       kind: 'Control node · top shelf',
-      lines: ['8 GB, in a black case.', 'The control node. Ansible configures it too.', 'Plugged into the gateway’s port 2.']
+      lines: ['8 GB, in a black case.', 'The control node. Ansible configures it too.', 'Wired to the gateway.']
     },
     sheetHref: '/lab/servers/'
   },
@@ -304,9 +304,9 @@ export const devices: Device[] = [
       kind: 'Gateway · U10',
       lines: [
         'Router and firewall. Everything else hangs off it.',
-        'WAN on port 9, to the ONT.',
-        'Ports 2, 3, 6 and 8: the Pi, the R730, the Mac mini, the R730-2.',
-        'SFP+ port 11: the NAS, at 10 GbE.'
+        'The internet comes in from the ONT.',
+        'Wired to the Pi, the R730, the Mac mini and the R730-2.',
+        'The NAS is on it at 10 GbE.'
       ]
     }
   },

@@ -8,14 +8,12 @@
 ## Stack
 - Astro + TypeScript
 - Markdown/MDX content collections (MDX posts can import Astro components, e.g. drawings)
-- Design system: Studio Midnight in `src/styles/global.css` (tokens, components, utilities; ported from the `design/pro-studio/` mockup, class names match it)
-- Lamplight gold: static sheen with a warm glow (§17 of `global.css`); button and guide-coin sweeps play on hover/focus only; the home hero ambience lives in `src/components/ui/HeroAmbience.astro`; `src/scripts/site.ts` pauses ongoing gold motion off screen and in hidden tabs, reduced motion is static
-- Drawing kit ("Drawn to spec"): gold-ink engineering drawings generated at build time from typed data. Start with `src/components/drawing/README.md`. Two tiers: full sheets (`Sheet` + views; sheet components in `rack/`, `r730/`, `stack/`, plus `r720xd/`, the frozen archive of the old R720xd sheet) and post-sized figures (`src/components/drawing/figure/`: Flow, Stack, Compare, Lanes, Bars on a `Figure` wrapper that lays itself out for desktop and phone; post-specific ones in `post/`). Clickable parts are numbered and open a card (`PartCard` + `template[data-card]`). Helpers in `src/lib/drawing/`, behaviour in `src/scripts/drawing.ts`, styles in `src/styles/drawing.css` and `src/styles/figure.css` (loaded only where a drawing renders)
-- UI components: `src/components/ui/` (Astro only; shared SVG symbols in `SvgDefs.astro`)
-- Site guide: `src/components/SiteGuide.astro` launcher, `src/scripts/guide.ts` dock, answers loaded lazily from `/guide.json` (`src/pages/guide.json.ts`)
-- Tailwind CSS only as a utility layer (`@tailwind base` + `utilities`, preflight off); page styling lives in `global.css`
+- Design system: Horizon. One pixel-lit horizon runs through the site; every page is a place along it. Tokens in `src/styles/tokens.css` (the drawings read them too: `--gold` is their pale lime ink), shared classes in `src/styles/global.css`, page styles in the page's own `<style>`
+- Look: one picture per screen, few words, big Bricolage headings, lots of black. NEVER add cards, ruled lists, kickers, badges, side rails or text that explains the design. Pixels are only ever the land's light, never type or controls
+- The land: `src/components/land/Land.astro` (API in its header comment) over the WebGL engine in `src/lib/land/`; `src/components/Opening.astro` opens an inner page on it. Its peaks come from post dates and `labSpec.changelog`, the lab's lit rack units from `src/data/lab/rack.ts`, all at build time
+- Still pictures (`public/img/land/`) stand in without JS or WebGL and with reduced motion: `node scripts/land-stills.mjs`. Share cards and icons: `node scripts/share-images.mjs`. Both need the dev server and Chromium
+- Drawing kit ("Drawn to spec"): engineering drawings in pale lime ink generated at build time from typed data. Start with `src/components/drawing/README.md`. Two tiers: full sheets (`Sheet` + views; sheet components in `rack/`, `r730/`, `stack/`, plus `r720xd/`, the frozen archive of the old R720xd sheet) and post-sized figures (`src/components/drawing/figure/`: Flow, Stack, Compare, Lanes, Bars on a `Figure` wrapper that lays itself out for desktop and phone; post-specific ones in `post/`). Clickable parts are numbered and open a card (`PartCard` + `template[data-card]`). Helpers in `src/lib/drawing/`, behaviour in `src/scripts/drawing.ts`, styles in `src/styles/drawing.css` and `src/styles/figure.css` (loaded only where a drawing renders)
 - No React runtime (`react` and `@astrojs/react` are not installed)
-- No shadcn/ui runtime components (only `components.json` metadata remains; do not run `shadcn add`)
 
 ## Local workflow
 - Install: `npm install`
@@ -28,18 +26,18 @@
 ## Content locations
 - Blog posts: `src/content/blog/*.md` and `*.mdx`
   - The post page prints the title from frontmatter. `src/lib/remark-post.mjs` (wired in `astro.config.mjs`) keeps a body from adding a second `<h1>`: a leading `# heading` that repeats the title is dropped, any other leading `# heading` becomes the standfirst, and later ones become `<h2>`. It also turns an image followed by a bold `Figure N - caption` line into a `<figure>` with a caption
-- Writing archive: `src/pages/blog/index.astro` + `src/scripts/writing.ts`. One list weighted by age (the newest post leads, the two newest years are full rows, older years are one line a post); a search or tag filter shows every match as a full row and redraws the posts-per-year chart, which is also the year navigator
+- Writing archive: `src/pages/blog/index.astro` + `src/scripts/writing.ts`. All posts by year; search and tag filters light the matching peaks on the range
 - Setup docs: `src/content/docs/setup.md`
 - Site-wide metadata/copy/nav: `src/data/site.ts`
-  - `business`: `enabled` flag plus services, pricing, FAQ and legal data
-  - `heroCopy` and `topics` (home hero and ticker)
-  - `labSpec`: homelab spec rendered on `/lab/`
-  - `featuredRepos`, `featuredProjects` (`yahwai`, `ompCloud`, `dash`) and `earlierWork`: rendered on `/projects/` (repos and `yahwai` also on the home Projects section)
-- Lab data: `src/data/lab/` (`types.ts`; `rack.ts` for the cabinet, its devices and network links; `servers.ts` for the four machines that run things (the R730, the R730-2, the Mac mini, the Pi), gathered from the other files; `server.ts` for the R730 as built; `r730-2.ts` for the second R730 as built; `stack.ts` for the software layers; `snapshots/` for the R720xd as built on 2026-09-28, frozen with its own types: the R720xd post and the archived `/lab/r720xd/` sheet read only this, never edit it). Plain values; every clickable thing carries a `card`. Stack items are `running` or `planned` (planned draws as dashed phantom lines): flip the status as the homelab rebuild lands, and every drawing, the home lab section and the site guide follow
+  - `featuredProjects` (`ompCloud`, `dash`, `ompcraft`, `yahwai`): home and `/projects/`; `featuredRepos` and `earlierWork`: `/projects/`
+  - `labSpec`: sheet index, changelog and desk on `/lab/`
+  - `business`: drafts for a paid side, rendered nowhere
+- Home page: `src/pages/index.astro`. The land changes between screens while the words are away; each product holds still for more than a screen of scrolling
+- Lab data: `src/data/lab/` (`types.ts`; `rack.ts` for the cabinet, its devices and network links; `servers.ts` for the four machines that run things (the R730, the R730-2, the Mac mini, the Pi), gathered from the other files; `server.ts` for the R730 as built; `r730-2.ts` for the second R730 as built; `stack.ts` for the software layers; `snapshots/` for the R720xd as built on 2026-09-28, frozen with its own types: the R720xd post and the archived `/lab/r720xd/` sheet read only this, never edit it). Plain values; every clickable thing carries a `card`. Stack items are `running` or `planned` (planned draws as dashed phantom lines): flip the status as the homelab rebuild lands, and every drawing and page follows
 - Syncing the lab with the homelab repo (`../homelab`): follow `.omp/skills/lab-sync/SKILL.md` (source map, status rules, drawing limits, privacy scan); the last synced homelab commit is the marker on line 1 of `src/data/lab/stack.ts`
 - Lab page: `src/pages/lab.astro` (the cabinet and stack excerpts, the sheet index, changelog, desk); drawing sheets: `src/pages/lab/rack.astro` (Sheet 01), `src/pages/lab/servers.astro` (Sheet 02, the servers), `src/pages/lab/r730.astro` (Sheet 02A, the R730) and `src/pages/lab/r730-2.astro` (Sheet 02B, the R730-2), each opened from its card on Sheet 02, `src/pages/lab/stack.astro` (Sheet 03), with heavy secondary views pre-rendered as partials in `src/pages/lab/*/views.astro` (Sheet 02A's is `src/pages/lab/r730/views.astro`). `src/pages/lab/r720xd.astro` is the frozen archive of the R720xd sheet (stamped SUPERSEDED, off the `/lab/` index, reachable from the post, the changelog and Sheet 02A) on `src/data/lab/snapshots/`; don't change it
 - Projects page: `src/pages/projects.astro`
-- Global layout + metadata tags: `src/layouts/BaseLayout.astro`
+- Global layout + metadata tags (fonts are self-hosted from `@fontsource-variable/*`): `src/layouts/BaseLayout.astro`
 - Public icons/manifest: `public/*`
 
 ## Guardrails
@@ -47,10 +45,9 @@
 - Do not reintroduce legacy Jekyll layouts/includes/collections.
 - Do not add redirect scaffolding unless explicitly requested.
 - Preserve writing tone and content voice already established in `src/data/site.ts` and markdown content.
-- `business.enabled` (`src/data/site.ts`) gates `/app/`, the services and pricing sections, and every placeholder (`[Bracketed]` / `$—` copy, Draft chips). It must stay `false` until real names and pricing exist.
-- The site guide is scripted (prewritten answers plus a transparent keyword match over posts, not a live AI) and must stay labelled as such.
-- No fake forms: contact and waitlist go through real links (email, socials). Never add a form that pretends to submit or collect data; the only forms are client-side (blog filters, guide input).
-- Lab data and drawings are public: never publish IP addresses, subnets, VLAN IDs, VIPs, VM IDs, internal hostnames, MACs, serials or WWNs, bucket names, credentials or 1Password references, firmware versions, or security design (secrets flow, agent autonomy levels). Leave facts off rather than invent them; no citation or provenance clutter on the drawings.
+- `business.enabled` (`src/data/site.ts`) MUST stay `false`, and its placeholder copy (`[Bracketed]`, `$—`) off every page, until real names and pricing exist.
+- No fake forms: contact and waitlist go through real links (email, socials). Never add a form that pretends to submit or collect data; the only form is the client-side blog filter.
+- Lab data and drawings are public: never publish switch or gateway port positions, IP addresses, subnets, VLAN IDs, VIPs, VM IDs, internal hostnames, MACs, serials or WWNs, bucket names, credentials or 1Password references, firmware versions, or security design (secrets flow, agent autonomy levels). Leave facts off rather than invent them; no citation or provenance clutter on the drawings.
 
 ## Definition of done for changes
 - `npm run check` passes.

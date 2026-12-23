@@ -3,22 +3,21 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { remarkBodyTitle, remarkFigures } from './src/lib/remark-post.mjs';
 
-// Code blocks use the Studio mockup's code palette (the --tok-* tokens in src/styles/global.css):
-// plain text --ink-2 on --bg-deep, commands/keywords --accent-hi, strings --tok-s, numbers and
-// constants --tok-n, comments --faint italic. Colours are CSS variables, so the theme follows global.css.
-const studioCodeTheme = {
-  name: 'studio-midnight',
+// Code blocks: the same night as the page. Text --ink-2, commands and keywords lime, strings a cooler
+// green, numbers warm, comments quiet. The three literals are the .tok-* colours in global.css.
+const codeTheme = {
+  name: 'horizon',
   type: 'dark',
   fg: 'var(--ink-2)',
-  bg: 'var(--bg-deep)',
+  bg: 'var(--surface)',
   colors: {
     'editor.foreground': 'var(--ink-2)',
-    'editor.background': 'var(--bg-deep)'
+    'editor.background': 'var(--surface)'
   },
   tokenColors: [
     {
       scope: ['comment', 'punctuation.definition.comment', 'string.quoted.docstring.multi'],
-      settings: { foreground: 'var(--faint)', fontStyle: 'italic' }
+      settings: { foreground: 'var(--muted)' }
     },
     {
       scope: [
@@ -33,7 +32,7 @@ const studioCodeTheme = {
         'punctuation.definition.template-expression',
         'markup.heading'
       ],
-      settings: { foreground: 'var(--accent-hi)' }
+      settings: { foreground: 'var(--accent)' }
     },
     {
       scope: [
@@ -43,14 +42,14 @@ const studioCodeTheme = {
         'markup.fenced_code',
         'meta.link.inline.markdown'
       ],
-      settings: { foreground: 'var(--tok-s)' }
+      settings: { foreground: '#9fd8b4' }
     },
     {
       scope: ['constant.numeric', 'constant.language', 'constant.character', 'support.constant'],
-      settings: { foreground: 'var(--tok-n)' }
+      settings: { foreground: '#ffd98a' }
     },
     {
-      // Shell arguments and flags read as plain text, like the mockup's command lines.
+      // Shell arguments and flags read as plain text, so a command line stays calm.
       scope: ['string.unquoted.argument', 'constant.other.option', 'variable', 'variable.parameter', 'meta.property-name'],
       settings: { foreground: 'var(--ink-2)' }
     },
@@ -75,7 +74,7 @@ export default defineConfig({
     remarkPlugins: [remarkBodyTitle, remarkFigures],
     syntaxHighlight: 'shiki',
     shikiConfig: {
-      theme: studioCodeTheme,
+      theme: codeTheme,
       wrap: false
     }
   },

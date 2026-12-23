@@ -1,5 +1,5 @@
 import { getPostMetas } from '../lib/content';
-import { business, siteMetadata } from '../data/site';
+import { siteMetadata } from '../data/site';
 
 function urlEntry(pathname: string, lastmod?: string): string {
   const loc = new URL(pathname, siteMetadata.url).toString();
@@ -20,7 +20,6 @@ export async function GET() {
     '/lab/r730-2/',
     '/lab/r720xd/',
     '/lab/stack/',
-    ...(business.enabled ? [business.appHref] : []),
     '/docs/',
     '/docs/setup/',
     '/about/',

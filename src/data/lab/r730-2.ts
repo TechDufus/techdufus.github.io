@@ -140,7 +140,7 @@ if (!uplink?.from.port || !uplink.to.port) throw new Error('r730-2.ts: no gatewa
 const nicsCard: Card = {
   title: '4 × 1 GbE',
   kind: 'Network · Intel I350',
-  lines: [`${uplink.to.port} goes to the gateway’s ${uplink.from.port.toLowerCase()}.`, 'The other three have nothing plugged in.']
+  lines: ['One goes to the gateway.', 'The other three have nothing plugged in.']
 };
 
 const psusCard: Card = {

@@ -2,9 +2,9 @@
 
 Personal site for `techdufus.com`, built with Astro and deployed to GitHub Pages.
 
-Design: Studio Midnight (deep navy, living gold foil) in `src/styles/global.css`, ported from the `design/pro-studio/` mockup. Tailwind is only a utility layer.
+Design: Horizon. One pixel-lit horizon runs through the site, and every page is a place along it. The land is drawn in WebGL by `src/lib/land/`, with still pictures for everyone else. Its peaks are the posts and the lab changelog, so publishing grows the range.
 
-Pages: home, writing (`/blog/`, `/blog/<slug>/`), lab (`/lab/`), docs, about, contact, support. A scripted site guide (not a live AI) answers from `/guide.json`.
+Pages: home, projects, lab (`/lab/` and its drawing sheets), writing (`/blog/`, `/blog/<slug>/`), about, contact, support, docs.
 
 ## Run locally
 
@@ -25,9 +25,9 @@ npm run check:perf   # JS/CSS/HTML budgets on the built pages
 
 - Blog posts: `src/content/blog/*.md` (new post: `./scripts/newpost "Title"`)
 - Docs: `src/content/docs/*.md`
-- Site copy/nav/meta, hero, topics, lab spec: `src/data/site.ts`
-- UI components: `src/components/ui/`
-- Business sections (`/app/`, services, pricing) stay off until `business.enabled` in `src/data/site.ts` is set with real names and pricing.
+- Site copy, navigation, metadata, products, repos, lab changelog: `src/data/site.ts`
+- Lab hardware and software: `src/data/lab/`
+- Design tokens: `src/styles/tokens.css`
 
 ## Deploy
 

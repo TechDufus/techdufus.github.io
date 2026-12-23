@@ -34,6 +34,7 @@ const PAGES = [
   { page: 'contact/index.html' },
   { page: 'lab/index.html', html: DRAWING_HTML },
   { page: 'projects/index.html' },
+  { page: 'blog/how-to-organize-your-powershell-functions-into-a-module-part-2/index.html' },
   { page: 'lab/rack/index.html', html: DRAWING_HTML },
   { page: 'lab/servers/index.html', html: DRAWING_HTML },
   { page: 'lab/r730/index.html', html: DRAWING_HTML },
