@@ -18,8 +18,6 @@ This is my single source of truth for what I run every day. I keep it practical 
 
 Sherlock is my main desk machine. Custom build, running Ubuntu Linux.
 
-![](/img/setup/setup-sherlock-desktop.jpg)
-
 | Component | Item |
 | -- | -- |
 | CPU | [AMD Ryzen 9 5950X 16-core](https://a.co/d/4pwKHpI) |

@@ -49,28 +49,16 @@
 .pg-lab .log__links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--fs-sm); }
 
 /* ---------- Workstation ---------- */
-.pg-lab .ws { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-.pg-lab .photo { position: relative; }
-.pg-lab .photo__img { position: relative; aspect-ratio: 4080 / 2786; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background:
-  linear-gradient(110deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 300% 100%; }
-.pg-lab .photo__img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88) brightness(0.94); transition: opacity 900ms var(--ease-out); }
-.js .pg-lab .photo__img:not(.is-loaded) img { opacity: 0; }
-.pg-lab .photo figcaption { margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--faint); }
+.pg-lab .ws { max-width: 720px; }
 .pg-lab .ws .spec > div { grid-template-columns: 104px minmax(0, 1fr); padding: 11px 0; }
 .pg-lab .ws .spec dd { font-size: 0.95rem; }
 .pg-lab .ws .spec dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 3px; transition: text-decoration-color var(--t-1) ease, color var(--t-1) ease; }
 .pg-lab .ws .spec dd a:hover { color: var(--accent-hi); text-decoration-color: var(--accent); }
 .pg-lab .ws__foot { margin-top: clamp(48px, 6vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
 
-/* ---------- Motion ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .pg-lab .photo__img:not(.is-loaded) { animation: shimmer 1.8s linear infinite; }
-}
-@keyframes shimmer { to { background-position: -300% 0; } }
-
 /* ---------- Breakpoints ---------- */
 @media (max-width: 960px) {
-  .pg-lab .log, .pg-lab .ws, .pg-lab .dts-posts { grid-template-columns: minmax(0, 1fr); }
+  .pg-lab .log, .pg-lab .dts-posts { grid-template-columns: minmax(0, 1fr); }
   .pg-lab .lhero__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pg-lab .lhero__stats .stat:nth-child(4) { padding-left: 0; border-left: 0; }
   .pg-lab .lhero__stats .stat:nth-child(n+4) { border-top: 1px solid var(--line); }

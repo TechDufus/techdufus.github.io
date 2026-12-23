@@ -681,8 +681,6 @@ export const topics: string[] = [
 
 type LabSpecRow = { k: string; v: string; href?: string; note?: string };
 
-type LabPhoto = { src: string; alt: string; width: number; height: number; caption?: string };
-
 /** A drawing card on /lab/: `thumb` picks the SheetThumb. */
 type LabDrawing = { no: string; title: string; href: string; note: string; thumb: 'cabinet' | 'servers' | 'stack'; state: 'As built' | 'In progress' };
 
@@ -711,7 +709,6 @@ export const labSpec: {
     specs: LabSpecRow[];
     keyboard: { name: string; layout: string; configHref: string };
     terminalStack: string[];
-    photo: LabPhoto;
   };
 } = {
   lastRevised: 'Nov 2026',
@@ -896,13 +893,6 @@ export const labSpec: {
       layout: 'Dvorak',
       configHref: 'https://configure.zsa.io/moonlander/layouts/j6X5Z/latest/0'
     },
-    terminalStack: ['Ghostty', 'sesh', 'tmux', 'Neovim'],
-    photo: {
-      src: '/img/setup/setup-sherlock-desktop.jpg',
-      alt: "Sherlock's desk: a wide monitor full of terminal and editor panes, a RØDE microphone on a boom arm, and the ZSA Moonlander split keyboard with a Logitech mouse between the halves.",
-      width: 2400,
-      height: 1639,
-      caption: 'Sherlock at the desk · Moonlander front and centre'
-    }
+    terminalStack: ['Ghostty', 'sesh', 'tmux', 'Neovim']
   }
 };

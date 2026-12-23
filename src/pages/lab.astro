@@ -52,10 +52,6 @@ const changelog = labSpec.changelog.map((item, index) => {
 /* ---------- Drawn to spec: the posts that use the drawings ---------- */
 const posts = drawings.posts.map((p) => ({ ...p, meta: postByHref(p.href) }));
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
-
-/* ---------- Desk ---------- */
-const photo = ws.photo;
-const [photoLead, photoRest] = (photo.caption ?? '').split(' · ');
 ---
 
 <BaseLayout
@@ -194,13 +190,7 @@ const [photoLead, photoRest] = (photo.caption ?? '').split(' · ');
       </SectionHead>
 
       <div class="ws">
-        <figure class="photo" data-reveal>
-          <div class="photo__img">
-            <img data-lazy src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-          </div>
-          {photo.caption && <figcaption><span>{photoLead}</span>{photoRest && <span>{photoRest}</span>}</figcaption>}
-        </figure>
-        <div data-reveal style="--d:1">
+        <div data-reveal>
           <dl class="spec" aria-label={`${ws.host} specs`}>
             <div><dt>Machine</dt><dd>{ws.host}<small>{ws.role}</small></dd></div>
             {ws.specs.map((row) => (
@@ -219,17 +209,3 @@ const [photoLead, photoRest] = (photo.caption ?? '').split(' · ');
   </section>
   </div>
 </BaseLayout>
-
-<script>
-  // Big JPEGs: lazy, then fade in once decoded.
-  document.querySelectorAll<HTMLImageElement>('img[data-lazy]').forEach((img) => {
-    const box = img.parentElement;
-    if (!box) return;
-    const done = () => box.classList.add('is-loaded');
-    if (img.complete && img.naturalWidth) done();
-    else {
-      img.addEventListener('load', done, { once: true });
-      img.addEventListener('error', done, { once: true });
-    }
-  });
-</script>
