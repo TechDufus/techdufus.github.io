@@ -351,7 +351,6 @@ export type FeaturedRepo = {
   url: string;
   tag: string;
   status: string;
-  starsFallback: string;
   summary: string;
   whyItMatters: string;
   fallback?: RepoFallback;
@@ -365,7 +364,6 @@ export const featuredRepos: FeaturedRepo[] = [
     url: 'https://github.com/TechDufus/openkanban',
     tag: 'Terminal UI',
     status: 'Active',
-    starsFallback: '39+',
     summary:
       'Terminal-native Kanban for tracking parallel agent tasks without leaving tmux.',
     whyItMatters:
@@ -385,7 +383,6 @@ export const featuredRepos: FeaturedRepo[] = [
     url: 'https://github.com/TechDufus/oh-my-claude',
     tag: 'Agent Workflow',
     status: 'Active',
-    starsFallback: '81+',
     summary:
       'I built this after hitting the same Claude Code friction over and over. Opinionated defaults, still fully hackable.',
     whyItMatters:
@@ -405,7 +402,6 @@ export const featuredRepos: FeaturedRepo[] = [
     url: 'https://github.com/TechDufus/dotfiles',
     tag: 'Workstation',
     status: 'Maintained',
-    starsFallback: '391+',
     summary:
       'My terminal-first environment: tmux, Neovim, shell tooling, and scripts that keep my daily workflow fast.',
     whyItMatters:
@@ -425,7 +421,6 @@ export const featuredRepos: FeaturedRepo[] = [
     url: 'https://github.com/TechDufus/home.io',
     tag: 'Homelab IaC',
     status: 'Archived',
-    starsFallback: '35+',
     summary:
       'My old homelab as code: Terraform, k3s and Argo CD. Retired in September 2026, when I rebuilt the lab for an AI operator.',
     whyItMatters:

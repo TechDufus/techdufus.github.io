@@ -1,7 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import tailwind from '@astrojs/tailwind';
 import { remarkBodyTitle, remarkFigures } from './src/lib/remark-post.mjs';
 
 // Code blocks use the Studio mockup's code palette (the --tok-* tokens in src/styles/global.css):
@@ -67,7 +66,7 @@ const studioCodeTheme = {
 export default defineConfig({
   site: 'https://techdufus.com',
   output: 'static',
-  integrations: [mdx(), tailwind({ applyBaseStyles: false })],
+  integrations: [mdx()],
   build: {
     // Keep component/page CSS in cacheable files instead of repeating it inside every page's HTML.
     inlineStylesheets: 'never'

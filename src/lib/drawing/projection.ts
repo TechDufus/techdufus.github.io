@@ -56,15 +56,6 @@ export function fmtMm(mm: number, digits = 2): string {
   return String(Number(mm.toFixed(digits)));
 }
 
-/** "2U", "1.5U". */
-export const fmtU = (units: number): string => `${Number(units.toFixed(2))}U`;
-
-/** "19 in" style inch readout for secondary (bracketed) dimensions: 482.6 → "[19.00]". */
-export const fmtIn = (mm: number, digits = 2): string => `[${(mm / 25.4).toFixed(digits)}]`;
-
-/** Rack units → mm (2 → 88.9). */
-export const uToMm = (units: number): number => units * U_MM;
-
 /** SVG `matrix(a,b,c,d,e,f)`: maps (u, v) → (a·u + c·v + e, b·u + d·v + f). */
 export const matrix = (m: readonly number[]): string => `matrix(${m.map((v, i) => (i < 4 ? m4(v) : num(v))).join(',')})`;
 

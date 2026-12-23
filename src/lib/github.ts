@@ -118,16 +118,6 @@ const fetchRepo = (repoPath: string): Promise<GitHubRepoPayload | null> => {
   return pending;
 };
 
-export const getGitHubStarsByRepoUrl = async (repoUrl: string): Promise<number | null> => {
-  const repoPath = parseRepoPath(repoUrl);
-  if (!repoPath) {
-    return null;
-  }
-
-  const payload = await fetchRepo(repoPath);
-  return typeof payload?.stargazers_count === 'number' ? payload.stargazers_count : null;
-};
-
 const licenseName = (license: GitHubRepoPayload['license']): string | null => {
   if (!license) return null;
   if (license.spdx_id && license.spdx_id !== 'NOASSERTION') return license.spdx_id;
