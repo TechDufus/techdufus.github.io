@@ -4,8 +4,9 @@ export const siteMetadata = {
   description:
     'Platform engineering notes from a guy who lives in tmux. Real incidents, homelab rebuilds, and agent workflow experiments.',
   url: 'https://techdufus.com',
+  /** Signs the posts, with a link to About. */
   author: 'TechDufus',
-  /** Shown on About and as the byline on posts. */
+  /** Shown on About only. Everywhere else he is TechDufus. */
   fullName: 'Matthew DeGarmo',
   jobTitle: 'Platform engineer and team lead',
   email: 'hey@techdufus.com',
@@ -280,7 +281,7 @@ export const supportLinks = [
 
 export const homeCopy = {
   metaDescription:
-    'TechDufus is Matthew DeGarmo, a platform engineer and team lead. I build with AI agents, run a homelab and write down what actually worked.'
+    'I’m TechDufus, a platform engineer and team lead. I build with AI agents, run a homelab and write down what actually worked.'
 };
 
 export const aboutCopy = {

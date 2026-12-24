@@ -31,7 +31,7 @@ const neighbours = [prev, next].filter((p) => p !== null);
 const peaks: string | [string, string] = prev && next ? [isoDate(prev.date), isoDate(next.date)] : isoDate((prev ?? next)?.date);
 const tags = visibleTags(meta.tags);
 const updated = post.data.updatedDate;
-const { fullName, jobTitle, email } = siteMetadata;
+const { author, jobTitle, email } = siteMetadata;
 
 /* A list of sections, once there are enough of them to get lost in. */
 const sections = headings.filter((h) => h.depth === 2);
@@ -61,7 +61,7 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
     <Opening scene="range" focus={isoDate(meta.date)} title={meta.title} titleId="post-title">
       <div class="facts">
         <p>
-          <span class="by" itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="/about/" rel="author" itemprop="url"><span itemprop="name">{fullName}</span></a></span>
+          <span class="by" itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="/about/" rel="author" itemprop="url"><span itemprop="name">{author}</span></a></span>
           <time datetime={isoDate(meta.date)} itemprop="datePublished">{fmtDate(meta.date)}</time>
           <span>{meta.minutes} min read</span>
           {updated && <span>updated <time datetime={isoDate(updated)} itemprop="dateModified">{fmtDate(updated)}</time></span>}
@@ -91,7 +91,7 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
         <Content />
       </div>
       <p class="who">
-        I’m <a class="link" href="/about/">{fullName}</a>, a {jobTitle[0].toLowerCase() + jobTitle.slice(1)}. If this helped, or you’re building something like it, <a class="link" href={`mailto:${email}`}>email me</a>.
+        I’m <a class="link" href="/about/">{author}</a>, a {jobTitle[0].toLowerCase() + jobTitle.slice(1)}. If this helped, or you’re building something like it, <a class="link" href={`mailto:${email}`}>email me</a>.
       </p>
       {
         product && (
