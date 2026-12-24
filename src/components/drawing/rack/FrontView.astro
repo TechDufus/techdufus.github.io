@@ -12,7 +12,7 @@ import Leader from '../Leader.astro';
 import Balloon from '../Balloon.astro';
 import URuler from '../URuler.astro';
 import { atScale, join, ortho, type Pt } from '../../../lib/drawing/projection';
-import { CAB, HOLES, RAIL_W, faceRect, free, links, placeFront as place, showsAt, slotOf$, slots, yBot, zoneCentre, type Slot } from './model';
+import { CAB, HOLES, RAIL_W, faceRect, free, fromTop, links, placeFront as place, showsAt, slotOf$, slots, yBot, zoneCentre, type Slot } from './model';
 
 interface Props {
   dwg: string;
@@ -86,7 +86,7 @@ const call = [
     <path class="ln-ctr" d={E.poly([[241.3, CAB.y0 - 20], [241.3, CAB.y1 + 30]])} style="--p:4" />
 
     <g>
-      {slots.map((sl) => (
+      {fromTop(slots).map((sl) => (
         <Part id={sl.dev.id} label={sl.dev.short} p={2}>
           <path class="face-front" d={faceRect(E, sl)} />
           <g class="dwg-tex"><use href={`#${dwg}-pf-${sl.dev.id}`} transform={place(E, sl)} /></g>

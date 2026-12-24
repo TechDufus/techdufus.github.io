@@ -80,8 +80,8 @@ const spares = server.drives.filter((d) => !d.pool);
         <R730Defs id={DWG} />
         <OrthoViews dwg={DWG} active />
         {/* filled from /lab/r730/views/ (ExplodedView, HistoryView) by r730/page.ts */}
-        <View dwg={DWG} name="exploded" x={39} y={39} w={1182} h={813} />
-        <View dwg={DWG} name="history" x={39} y={39} w={1182} h={813} />
+        <View dwg={DWG} name="exploded" x={39} y={39} w={1182} h={813} focus={608} />
+        <View dwg={DWG} name="history" x={39} y={39} w={1182} h={813} focus={250} />
 
         <Fragment slot="cards"><R730Cards /></Fragment>
         <Fragment slot="legend">

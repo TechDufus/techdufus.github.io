@@ -27,8 +27,8 @@ interface Props {
   id?: string;
 }
 const { id = 'lab01' } = Astro.props;
-/** Tab panels filled from /lab/rack/views/ (see the header). */
-const LAZY = ['front', 'side', 'rear'] as const;
+/** Tab panels filled from /lab/rack/views/ (see the header), and the paper x each is about. */
+const LAZY = [['front', 216], ['side', 336], ['rear', 485]] as const;
 ---
 
 <Sheet
@@ -65,10 +65,8 @@ const LAZY = ['front', 'side', 'rear'] as const;
   </Fragment>
 
   <PanelDefs dwg={id} face="front" />
-  <IsoView dwg={id} active />
-  {LAZY.map((name) => <View dwg={id} name={name} x={39} y={39} w={798} h={813} />)}
 
-  <!-- off sheet, in every view -->
+  <!-- off sheet, in every view; first, as it's at the top (the order Tab takes) -->
   <g style="--p:5">
     <text class="txt-note" x={OFF.x} y={OFF.y - 10}>OFF SHEET</text>
     {elsewhere.map((d) => (
@@ -83,6 +81,9 @@ const LAZY = ['front', 'side', 'rear'] as const;
       </>
     ))}
   </g>
+
+  <IsoView dwg={id} active />
+  {LAZY.map(([name, focus]) => <View dwg={id} name={name} x={39} y={39} w={798} h={813} focus={focus} />)}
 
   <Fragment slot="aside"><DeviceList shelves /></Fragment>
 

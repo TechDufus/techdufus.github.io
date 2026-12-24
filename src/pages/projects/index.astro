@@ -21,12 +21,12 @@ const retired = repos.filter((repo) => repo.status === 'Archived');
   <h1>Things I’ve built.</h1>
   <ul class="worlds">
     {
-      featuredProjects.map(({ id, name, tagline, scene }) => (
+      featuredProjects.map(({ id, name, plain, scene }) => (
         <li style={`--c:var(--${id})`}>
           <Land scene={scene} />
           <a href={`/projects/${id}/`}>
             <strong>{name}</strong>
-            <span data-calm>{tagline}</span>
+            <span data-calm>{plain}</span>
           </a>
         </li>
       ))

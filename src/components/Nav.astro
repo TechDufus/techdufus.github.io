@@ -19,14 +19,17 @@ const pathname = Astro.url.pathname.replace(/\/?$/, '/');
   .nav { position: relative; z-index: 10; height: var(--nav-h); font: 600 1.125rem/1 var(--font-display); letter-spacing: -.02em; }
   nav { display: flex; align-items: center; height: 100%; gap: clamp(0px, 1vw, 12px); }
   nav a { display: flex; align-items: center; min-height: 44px; padding-inline: 10px; }
-  nav a:hover, nav a[aria-current] { color: var(--accent); }
+  nav a[aria-current] { color: var(--accent); }
+  @media (hover: hover) { nav a:hover { color: var(--accent); } }
   .nav__name { gap: 9px; margin-right: auto; padding-left: 0; font-size: 1.3125rem; font-weight: 750; letter-spacing: -.03em; }
   svg { flex: none; width: 18px; height: 18px; }
   @media (max-width: 480px) {
     .nav { font-size: .9375rem; }
     nav { gap: 0; }
     nav a { padding-inline: 6px; }
-    nav a:last-child { padding-right: 0; }
+    /* No room for it here. Every page ends on the address. */
+    nav a[href='/contact/'] { display: none; }
+    nav a[href='/about/'] { padding-right: 0; }
     .nav__name { gap: 6px; font-size: 1rem; }
     svg { width: 14px; height: 14px; }
   }

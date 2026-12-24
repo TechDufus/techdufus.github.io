@@ -2,7 +2,8 @@
 /*
   ViewTabs: ARIA tabs that switch the sheet's <View name=…> panels (Left/Right/Home/End move,
   the tab and its panel are linked by id). Put it in the Sheet's `toolbar` slot. Switching
-  re-plots the new view (unless reduced motion). Hidden without JS (the active view stays).
+  re-plots the new view (unless reduced motion). Hidden without JS (the active view stays, and a
+  line names the others).
 
   <ViewTabs dwg="lab01" active="iso" views={[{ id: 'iso', label: 'Isometric', icon: 'iso' },
                                              { id: 'front', label: 'Front', icon: 'front' }]} />
@@ -49,3 +50,4 @@ const ICONS: Record<Icon, string> = {
     </button>
   ))}
 </div>
+<noscript>More views with JavaScript on: {views.filter((v) => v.id !== active).map((v) => v.label).join(', ')}.</noscript>

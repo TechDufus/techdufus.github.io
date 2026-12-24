@@ -13,6 +13,7 @@
     r     radius (default 11)
     part  id of a [data-part] this balloon refers to: it lights up with that part, and clicking
           it selects the part (and opens its card)
+    label the part's name: makes the balloon the part's Tab stop (its Part has tab={false})
     k, p, class   as Dim (p default 6)
 */
 import type { Pt } from '../../lib/drawing/projection';
@@ -25,11 +26,12 @@ interface Props {
   qty?: string;
   r?: number;
   part?: string;
+  label?: string;
   k?: number;
   p?: number;
   class?: string;
 }
-const { at, n, to, end = 'dot', qty, r: r0 = 11, part, k = 1, p = 6, class: cls = '' } = Astro.props;
+const { at, n, to, end = 'dot', qty, r: r0 = 11, part, label, k = 1, p = 6, class: cls = '' } = Astro.props;
 const f = (v: number): string => String(Math.round(v * 10) / 10);
 const r = r0 / k;
 let lead = '';
@@ -46,7 +48,7 @@ if (to) {
 }
 ---
 
-<g class:list={['balloon', cls]} style={[p !== 6 && `--p:${p}`, k !== 1 && `--dwg-k:${k}`].filter(Boolean).join(';') || undefined} data-balloon-for={part}>
+<g class:list={['balloon', cls]} style={[p !== 6 && `--p:${p}`, k !== 1 && `--dwg-k:${k}`].filter(Boolean).join(';') || undefined} data-balloon-for={part} role={label ? 'button' : undefined} tabindex={label ? 0 : undefined} aria-label={label} aria-haspopup={label ? 'dialog' : undefined}>
   {lead && <path class="ln-lead" d={lead} pathLength="1" />}
   {to && end === 'dot' && <circle class="dim-arr" cx={f(to[0])} cy={f(to[1])} r={f(2 / k)} />}
   {tip && <path class="dim-arr" d={tip} />}

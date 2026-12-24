@@ -15,6 +15,12 @@
 
 .pg-lab > #changelog { padding-top: 0; }
 .lab-range { position: relative; isolation: isolate; min-height: 46svh; padding: 24px var(--gutter); text-align: center; }
+/* Over a still picture the heading's sky goes dark, as in Opening.astro. */
+html:not(.js) .lab-range h2, .lab-range .land--still ~ h2 { position: relative; }
+html:not(.js) .lab-range h2::before, .lab-range .land--still ~ h2::before {
+  content: ""; position: absolute; z-index: -1; inset: -24px calc(-1 * var(--gutter)) -10svh;
+  background: linear-gradient(to top, transparent, var(--bg) 10svh);
+}
 .lab-log { display: grid; gap: 26px; padding-top: 40px; }
 .lab-log time { color: var(--muted); font: 400 .9375rem/1.6 var(--font-mono); }
 .lab-log h3 { font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }

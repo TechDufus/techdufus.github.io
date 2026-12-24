@@ -167,6 +167,12 @@ export const slots: Slot[] = devices
   .filter((d) => d.placement.kind !== 'elsewhere')
   .map(slotOf)
   .sort((a, b) => a.y0 - b.y0 || b.body.z - a.body.z || a.body.x - b.body.x);
+/** Top to bottom: each shelf in the other order, so what stands on it keeps its painter's order. The
+ *  elevations draw their parts this way, which is also the order Tab takes through them. */
+export const fromTop = (list: Slot[]): Slot[] => {
+  const base = (s: Slot): number => (s.on ? slotOf(device(s.on)).y0 : s.y0);
+  return [...list].sort((a, b) => base(b) - base(a));
+};
 /** Things with something standing on them: their tops are hidden, so a balloon points at their front instead. */
 export const covered = new Set(slots.map((s) => s.atop).filter((id): id is DeviceId => !!id));
 /** Where a balloon's leader meets a shelf thing's face, across its width: the middle, or the end that shows when it's tucked behind. */

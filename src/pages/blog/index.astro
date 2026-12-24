@@ -31,7 +31,7 @@ const topics = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
 
   <div class="writing wrap" data-writing>
     <form class="find" role="search" aria-label="Find a post" action="/blog/">
-      <input id="q" name="q" type="search" placeholder={`Search ${posts.length} posts`} aria-label="Search posts" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80" />
+      <input id="q" name="q" type="search" placeholder={`Search ${posts.length} posts by title or tag`} aria-label="Search posts by title, summary or tag" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="80" />
       <div role="group" aria-label="Topics">
         {topics.map((tag) => <button type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
       </div>
@@ -58,7 +58,7 @@ const topics = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
 
   .find { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; font: 600 1.0625rem/1.2 var(--font-display); letter-spacing: -.01em; }
   :global(html:not(.js)) .find { display: none; }
-  input { width: 210px; min-height: 48px; padding: 0 20px 1px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink); appearance: none; }
+  input { width: 310px; min-height: 48px; padding: 0 20px 1px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink); appearance: none; }
   input::placeholder { color: var(--muted); opacity: 1; }
   input::-webkit-search-cancel-button { display: none; }
   .find div { display: flex; flex-wrap: wrap; justify-content: center; }

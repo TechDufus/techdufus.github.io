@@ -143,6 +143,8 @@ const hasLegend = Astro.slots.has('legend');
 const hasAside = L.framed && Astro.slots.has('aside');
 const hasFurn = revH > 0 || titleBlock || hasAside;
 const sheetNo = `${sheet[0]} OF ${sheet[1]}`;
+// A drawing with its own toolbar row has enough Tab stops to be worth a way past them.
+const skip = interactive && hasToolbar;
 ---
 
 <figure
@@ -161,6 +163,7 @@ const sheetNo = `${sheet[0]} OF ${sheet[1]}`;
     </div>
   )}
   <div class="dwg__stage">
+    {skip && <a class="skip dwg-skip" href={`#${id}-end`}>Skip the drawing</a>}
     <div class="dwg__view">
       <div class="dwg__pan">
         <svg
@@ -231,6 +234,7 @@ const sheetNo = `${sheet[0]} OF ${sheet[1]}`;
   </div>
   <slot name="cards" />
   {hasLegend && <div class="dwg__legend"><slot name="legend" /></div>}
+  {skip && <div id={`${id}-end`}></div>}
 </figure>
 
 <script>

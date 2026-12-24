@@ -22,7 +22,7 @@ import Dim from '../Dim.astro';
 import Particles from '../Particles.astro';
 import PanelDefs from './PanelDefs.astro';
 import { join, ortho, type Ortho, type Pt } from '../../../lib/drawing/projection';
-import { CAB, HOLES, RAIL_W, balloonOf, devicesByRole, elsewhere, faceRect, free, placeFront, showsAt, slotOf$, slots, yBot, yTop, zoneCentre, type Slot } from './model';
+import { CAB, HOLES, RAIL_W, balloonOf, devicesByRole, elsewhere, faceRect, free, fromTop, placeFront, showsAt, slotOf$, slots, yBot, yTop, zoneCentre, type Slot } from './model';
 
 interface Props {
   id?: string;
@@ -39,7 +39,7 @@ const lo = ortho({ x: RX, y: hiBot + GAP + yTop(CAB.units - 1) * S, scale: S, fl
 const loTop = hiBot + GAP, loBot = lo.pt(0, 0)[1];
 const H = Math.ceil(loBot + 54);
 const viewOf = (sl: Slot): Ortho => (sl.y0 < yBot(LAST) ? lo : hi);
-const shown = slots.filter((sl) => sl.y0 >= yBot(LAST) || sl.y0 < yTop(CAB.units - 1));
+const shown = fromTop(slots).filter((sl) => sl.y0 >= yBot(LAST) || sl.y0 < yTop(CAB.units - 1));
 const listed = new Set(devicesByRole().flatMap((g) => g.devices.map((d) => d.id)));
 const upperFree = free.filter((r) => r.y0 >= yBot(LAST));
 const skipped = CAB.units - 2 - LAST;
@@ -117,6 +117,19 @@ const desc =
     </g>
     <path class="ln-ctr" d={`M${f(hi.pt(241.3, 0)[0])} ${TOP - 10}V${f(hiBot + 4)}M${f(hi.pt(241.3, 0)[0])} ${f(loTop - 4)}V${f(loBot + 10)}`} style="--p:4" />
 
+    <!-- off sheet; before the gear, as it's above it (the order Tab takes) -->
+    {elsewhere.map((d) => (
+      <g style="--p:5">
+        <Part id={pid(d.id)} label={d.short}>
+          <path class="face" d={`M${OFF.x} ${OFF.y}h${OFF.w}v${OFF.h}h${-OFF.w}Z`} />
+          <path class="ln-hid" d={`M${OFF.x} ${OFF.y}h${OFF.w}v${OFF.h}h${-OFF.w}Z`} />
+          <text class="txt-label" x={OFF.x + 36} y={OFF.y + 18}>{d.short}</text>
+          <text class="txt-note" x={OFF.x + 36} y={OFF.y + 31}>OFF SHEET</text>
+        </Part>
+        <Balloon at={[OFF.x + 18, OFF.y + OFF.h / 2]} n={balloonOf(d.id)} part={pid(d.id)} />
+      </g>
+    ))}
+
     <!-- the gear -->
     <g>
       {shown.map((sl) => {
@@ -131,23 +144,12 @@ const desc =
       })}
     </g>
 
-    <!-- off sheet -->
+    <!-- the injector's PoE run to the U7 Pro -->
     <g class="sem-power" style="--p:5">
       <path class="ln-net" d={poeRun} pathLength="1" />
       <path class="dim-arr" d={`M${POE_X} ${OFF.y + OFF.h}l-3 8h6Z`} />
     </g>
     <Particles d={poeRun} kind="power" n={2} dur={2.8} r={2} guide={false} />
-    {elsewhere.map((d) => (
-      <g style="--p:5">
-        <Part id={pid(d.id)} label={d.short}>
-          <path class="face" d={`M${OFF.x} ${OFF.y}h${OFF.w}v${OFF.h}h${-OFF.w}Z`} />
-          <path class="ln-hid" d={`M${OFF.x} ${OFF.y}h${OFF.w}v${OFF.h}h${-OFF.w}Z`} />
-          <text class="txt-label" x={OFF.x + 36} y={OFF.y + 18}>{d.short}</text>
-          <text class="txt-note" x={OFF.x + 36} y={OFF.y + 31}>OFF SHEET</text>
-        </Part>
-        <Balloon at={[OFF.x + 18, OFF.y + OFF.h / 2]} n={balloonOf(d.id)} part={pid(d.id)} />
-      </g>
-    ))}
 
     <Dim a={lo.pt(0, 0)} b={lo.pt(482.6, 0)} offset={24} mm={482.6} sub="[19.00]" />
 
@@ -163,7 +165,7 @@ const desc =
 
     <ul class="rkx-list" slot="legend">
       {devicesByRole().flatMap((g) => g.devices).map((d) => (
-        <li><button type="button" data-balloon-for={pid(d.id)}>{d.name}</button><span>{d.card.kind}</span></li>
+        <li><b>{balloonOf(d.id)}</b><button type="button" data-balloon-for={pid(d.id)}>{d.name}</button><span>{d.card.kind}</span></li>
       ))}
     </ul>
   </Sheet>
@@ -176,9 +178,11 @@ const desc =
   .rkx .dwg__legend{display:block;padding:32px 0 0}
   .rkx .rkx-free .hatch{opacity:.45}
   .rkx-list{display:grid;gap:16px}
+  .rkx-list li{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:baseline;column-gap:14px}
+  .rkx-list b{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--dwg-dim);border-radius:50%;font:500 .8125rem/1 var(--font-mono);color:var(--gold-light)}
   .rkx-list button{display:block;min-height:44px;margin-top:-10px;outline-offset:0;color:var(--ink);font:700 1.5rem/1.1 var(--font-display);letter-spacing:-.03em;text-align:left;transition:color var(--t-1)}
   .rkx-list :is(button:hover,.is-hot){color:var(--accent)}
-  .rkx-list span{display:block;color:var(--muted);font-size:1rem;line-height:1.3}
+  .rkx-list span{grid-column:2;color:var(--muted);font-size:1rem;line-height:1.3}
   @container rkx (min-width:760px){
     .rkx .dwg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(32px,6cqw,88px);align-items:center}
     .rkx .dwg__bar{grid-column:1/-1}

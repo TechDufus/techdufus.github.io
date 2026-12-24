@@ -1,20 +1,23 @@
 ---
 import Land from './land/Land.astro';
-import { siteMetadata, socialLinks } from '../data/site';
+import { primaryNavigation, siteMetadata, socialLinks } from '../data/site';
 
 const links = [
   ...socialLinks.filter((link) => link.href.startsWith('http')),
   { label: 'RSS', href: '/feed.xml' },
   { label: 'Setup', href: '/docs/setup/' },
-  { label: 'Support', href: '/support/' },
-  { label: 'Contact', href: '/contact/' }
+  { label: 'Support', href: '/support/' }
 ];
 ---
 
 <footer class="foot">
   <Land scene="dawn" />
   <div class="wrap">
+    <p>Want to talk? Email’s the fastest way to reach me.</p>
     <a class="foot__mail" href={`mailto:${siteMetadata.email}`}>{siteMetadata.email}</a>
+    <ul class="foot__site">
+      {primaryNavigation.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
     <ul>
       {links.map(({ label, href }) => (
         <li><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{label}</a></li>
@@ -26,9 +29,11 @@ const links = [
 <style>
   .foot { position: relative; isolation: isolate; overflow: clip; margin-top: clamp(96px, 14vw, 200px); padding-bottom: clamp(170px, 24vw, 330px); text-align: center; }
   .foot .wrap { position: relative; z-index: 1; }
-  .foot__mail { display: inline-block; font: 800 min(7vw, 5.5rem)/1.1 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
+  p { margin-bottom: 10px; text-wrap: balance; color: var(--ink-2); font: 600 1.1875rem/1.3 var(--font-display); letter-spacing: -.015em; }
+  .foot__mail { display: inline-block; padding-block: 6px; font: 800 min(7vw, 5.5rem)/1.1 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
   a:hover { color: var(--accent); }
-  ul { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 12px; color: var(--ink-2); font: 600 1.0625rem/1.2 var(--font-display); letter-spacing: -.01em; }
+  .foot__site { margin-top: 12px; color: var(--ink); }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; color: var(--ink-2); font: 600 1.0625rem/1.2 var(--font-display); letter-spacing: -.01em; }
   li a { display: flex; align-items: center; min-height: 44px; padding-inline: 12px; }
   /* A page that is one opening already ends on its own land. A second one under it would be a second horizon. */
   :global(body:has(#main > .opening:only-child)) .foot { margin-top: 0; padding-block: 24px 96px; }

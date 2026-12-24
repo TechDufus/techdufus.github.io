@@ -8,6 +8,7 @@
 const $$ = <T extends HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
 
 const page = document.querySelector<HTMLElement>('[data-writing]')!;
+const form = page.querySelector('form')!;
 const input = page.querySelector<HTMLInputElement>('#q')!;
 const found = page.querySelector<HTMLElement>('.found')!;
 const topics = $$<HTMLButtonElement>('[data-tag]', page);
@@ -39,7 +40,8 @@ function render(): void {
   found.hidden = !filtering;
   if (filtering) {
     const count = hits.length ? `${hits.length} ${hits.length === 1 ? 'post' : 'posts'}` : 'Nothing';
-    found.firstElementChild!.textContent = `${count}${tag ? ` about ${tag}` : ''}${q ? ` with “${q}”` : ''}.`;
+    const where = q && !hits.length ? ' in a title, summary or tag' : '';
+    found.firstElementChild!.textContent = `${count}${tag ? ` about ${tag}` : ''}${q ? ` with “${q}”` : ''}${where}.`;
   }
   matches = filtering ? hits.map((row) => row.date) : null;
   light(matches);
@@ -63,13 +65,11 @@ function write(push: boolean): void {
   look();
 }
 
-/** Where the range has scrolled away, bring it back to just above the answer. */
+/** Where the first match is below the screen, bring the search row to the top. Once there, it stays put. */
 function look(): void {
-  const land = document.querySelector('.top')!.getBoundingClientRect();
-  if (land.bottom > 240) return;
-  const view = window.visualViewport?.height ?? innerHeight;
-  const answer = found.hidden ? input : found;
-  scrollTo({ top: Math.max(0, scrollY + answer.getBoundingClientRect().bottom + 24 - view) });
+  if (!matches) return;
+  const answer = rows.find((row) => !row.el.hidden)?.el.querySelector('h3') ?? found;
+  if (answer.getBoundingClientRect().bottom > (window.visualViewport?.height ?? innerHeight)) form.scrollIntoView();
 }
 
 let typing = 0;
@@ -80,7 +80,7 @@ input.addEventListener('input', () => {
     write(false);
   }, 120);
 });
-page.querySelector('form')!.addEventListener('submit', (event) => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
   clearTimeout(typing);
   q = input.value.trim();

@@ -12,6 +12,7 @@ import Land from '../../components/land/Land.astro';
 import '../../styles/prose.css';
 import { adjacentPosts, getPostMetas, postMeta } from '../../lib/content';
 import { fmtDate, isoDate, visibleTags } from '../../components/ui/format';
+import { siteMetadata } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -30,6 +31,7 @@ const neighbours = [prev, next].filter((p) => p !== null);
 const peaks: string | [string, string] = prev && next ? [isoDate(prev.date), isoDate(next.date)] : isoDate((prev ?? next)?.date);
 const tags = visibleTags(meta.tags);
 const updated = post.data.updatedDate;
+const { fullName, jobTitle, email } = siteMetadata;
 
 /* A list of sections, once there are enough of them to get lost in. */
 const sections = headings.filter((h) => h.depth === 2);
@@ -59,6 +61,7 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
     <Opening scene="range" focus={isoDate(meta.date)} title={meta.title} titleId="post-title">
       <div class="facts">
         <p>
+          <span class="by" itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="/about/" rel="author" itemprop="url"><span itemprop="name">{fullName}</span></a></span>
           <time datetime={isoDate(meta.date)} itemprop="datePublished">{fmtDate(meta.date)}</time>
           <span>{meta.minutes} min read</span>
           {updated && <span>updated <time datetime={isoDate(updated)} itemprop="dateModified">{fmtDate(updated)}</time></span>}
@@ -75,6 +78,7 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
           <summary>Contents</summary>
           <nav aria-label="Contents">
             <ol>
+              <li><a href="#top">Top</a></li>
               {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
             </ol>
           </nav>
@@ -86,6 +90,9 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
       <div class="prose" id="top-of-post" itemprop="articleBody" data-prose>
         <Content />
       </div>
+      <p class="who">
+        I’m <a class="link" href="/about/">{fullName}</a>, a {jobTitle[0].toLowerCase() + jobTitle.slice(1)}. If this helped, or you’re building something like it, <a class="link" href={`mailto:${email}`}>email me</a>.
+      </p>
       {
         product && (
           <p class="line built" style={`--c:${product.color}`}>
@@ -163,6 +170,15 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
       new IntersectionObserver(([entry]) => {
         contents.hidden = !entry.isIntersecting && entry.boundingClientRect.top < 0;
       }, { rootMargin: '-50% 0px 0px 0px' }).observe(prose);
+
+      /* Where the button would sit on the text (see .is-away), it leaves as you read down and returns as you scroll up. */
+      let last = scrollY;
+      addEventListener('scroll', () => {
+        const y = Math.max(0, scrollY);
+        if (Math.abs(y - last) < 8) return;
+        contents.classList.toggle('is-away', y > last);
+        last = y;
+      }, { passive: true });
     }
   </script>
 </BaseLayout>
@@ -172,7 +188,8 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
   .facts p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
   .facts ul { display: flex; flex-wrap: wrap; justify-content: center; color: var(--muted); }
   .facts li a { display: flex; align-items: center; min-height: 32px; padding-inline: 8px; }
-  .facts li a:hover { color: var(--accent); }
+  .facts a:hover { color: var(--accent); }
+  .by a { position: relative; display: inline-block; color: var(--ink); }
 
   .post > .read { margin-top: clamp(24px, 3vw, 40px); }
 
@@ -186,7 +203,8 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
   .contents a { display: block; padding-block: 10px; text-wrap: balance; }
   .contents a:hover { color: var(--accent); }
 
-  .built { margin-top: 3.2em; color: var(--ink-2); }
+  .who { margin-top: 4em; color: var(--muted); text-wrap: pretty; }
+  .built { margin-top: 1.2em; color: var(--ink-2); }
   .built a { color: var(--c); }
   .built a:hover { color: var(--ink); }
 
@@ -197,14 +215,25 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
   .beside a:hover { color: var(--accent); }
   .beside span { display: block; margin-bottom: 10px; color: var(--muted); font: 400 .875rem/1.4 var(--font-mono); letter-spacing: 0; }
 
+  /* 44px to a finger. The tags' extra height comes out of the space around them. */
+  @media (pointer: coarse) {
+    .facts ul { margin-block: -6px; }
+    .facts li a { justify-content: center; min-width: 44px; min-height: 44px; }
+    .by a::after { content: ""; position: absolute; inset: -23px -8px 0; }
+  }
+  @media (max-width: 1000px) {
+    .contents { transition: opacity .2s; }
+    .contents.is-away:not([open]):not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+  }
   @media (max-width: 600px) {
+    .by { flex-basis: 100%; }
     .contents ol { columns: 1; }
     .contents nav { padding: 18px 24px; }
     .beside a { font-size: 1.125rem; }
   }
   @page { margin: 18mm; }
   @media print {
-    .beside, .contents, .built, .facts ul { display: none; }
+    .beside, .contents, .who, .built, .facts ul { display: none; }
     .facts, .facts p { justify-content: start; justify-items: start; color: var(--muted); }
     .post > .read { max-width: none; margin-top: 24pt; padding: 0; }
   }

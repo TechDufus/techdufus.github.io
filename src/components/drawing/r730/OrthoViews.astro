@@ -111,7 +111,7 @@ const wrap = (text: string, w: number): string[] => {
 };
 ---
 
-<View dwg={dwg} name="ortho" active={active} x={39} y={39} w={1182} h={813}>
+<View dwg={dwg} name="ortho" active={active} x={39} y={39} w={1182} h={813} focus={258}>
   <!-- ================= DETAIL B: the populated bays ================= -->
   <View x={500} y={150} w={700} h={290} title="DETAIL B" scale={SB} labelAt={[B.x + (SB * B.u1) / 2, 446]}>
     <BayStrip dwg={dwg} x={B.x} y={B.y} s={SB} to={B.to} nums="in" letter balloons={B.y - 24} brackets />

@@ -14,6 +14,8 @@
     label   accessible name and hover name tag (the part's short name, not an instruction)
     rail    [dx, dy] paper translation while selected (iso.slide(−mm) pulls it out of the front)
     p       plot order for the part's own lines (inherited by children; optional)
+    tab     false takes it out of the Tab order, for a view that has to paint its parts in another
+            order than they read: give their Balloons a `label` instead
     class   extra classes (e.g. "sem-removed")
 */
 import type { Pt } from '../../lib/drawing/projection';
@@ -23,12 +25,13 @@ interface Props {
   label: string;
   rail?: Pt;
   p?: number;
+  tab?: boolean;
   class?: string;
 }
-const { id, label, rail, p, class: cls = '' } = Astro.props;
+const { id, label, rail, p, tab = true, class: cls = '' } = Astro.props;
 const style = [rail ? `--rail:translate(${rail[0]}px,${rail[1]}px)` : '', p === undefined ? '' : `--p:${p}`].filter(Boolean).join(';');
 ---
 
-<g class:list={['part', cls]} data-part={id} role="button" tabindex="0" aria-pressed="false" aria-label={label} style={style || undefined}>
+<g class:list={['part', cls]} data-part={id} role="button" tabindex={tab ? 0 : -1} aria-pressed="false" aria-label={label} style={style || undefined}>
   <slot />
 </g>

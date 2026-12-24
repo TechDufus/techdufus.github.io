@@ -28,7 +28,7 @@ export const pourUniforms = ({ summit: [sx, sy], H, tall }: Painter, ends: Strea
     // On a wide screen they arch, the outer ones higher, so they never cross. On a phone the names stand above the summit.
     const mids = ends.flatMap(({ x, y }) => {
       const outer = ends.some((o) => Math.sign(o.x - sx) === Math.sign(x - sx) && Math.abs(o.x - sx) < Math.abs(x - sx));
-      return tall ? [x, sy + (y - sy) * 0.2] : [sx + (x - sx) * 0.78, sy + H * (outer ? 0.33 : 0.145)];
+      return tall ? [x, sy + (y - sy) * 0.2] : [sx + (x - sx) * 0.78, sy + H * (outer ? 0.25 : 0.12)];
     });
     gl.uniform2f(at('from'), sx, sy - 2);
     gl.uniform2fv(at('to'), ends.flatMap(({ x, y }) => [x, y]));

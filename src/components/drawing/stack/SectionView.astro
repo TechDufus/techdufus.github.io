@@ -155,7 +155,7 @@ const room = (t: Thing) => (planned(t) ? 'ln-phantom stk-void' : 'face-front ln-
 const up = (s: string) => s.toUpperCase();
 ---
 
-<View dwg={DWG} name="section" active={active} x={40} y={40} w={1180} h={810} title="SECTION A–A" scale="NOT TO SCALE" note="POOLS DRAWN TO SIZE" labelAt={[560, EB + 72]}>
+<View dwg={DWG} name="section" active={active} x={40} y={40} w={1180} h={810} focus={(X0 + TX1) / 2} title="SECTION A–A" scale="NOT TO SCALE" note="POOLS DRAWN TO SIZE" labelAt={[560, EB + 72]}>
   <!-- earth and grade -->
   <path class="stk-earth" d={earth} />
   <path class="ln-obj" d={`M56 ${G}H${X0}M${XR} ${G}H${AX}M${AX + AW} ${G}H1205`} pathLength="1" style="--p:1" />

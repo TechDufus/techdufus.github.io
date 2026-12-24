@@ -134,12 +134,12 @@ export const stack: StackLayer[] = [
           {
             id: 'unas',
             name: 'UNAS Pro 8',
-            what: 'NFS storage over 10 GbE',
+            what: 'NFS storage, on the gateway at 10 GbE',
             status: 'running',
             card: {
               title: 'UniFi UNAS Pro 8',
               kind: 'Network storage',
-              lines: ['NFS storage, 10 GbE from the gateway.']
+              lines: ['NFS storage for the lab.', '10 GbE to the gateway, 1 GbE from there to each server.']
             }
           }
         ]
@@ -197,26 +197,26 @@ export const stack: StackLayer[] = [
           {
             id: 'omp-cloud',
             name: 'omp-cloud',
-            what: 'Cloud agents for oh-my-pi',
+            what: 'Cloud agents for omp (oh-my-pi)',
             status: 'running',
             vm: { vcpu: 16, ramGiB: 48, diskGB: 300, pool: 'bulk' },
             card: {
               title: 'omp-cloud',
               kind: 'Standalone VM',
-              lines: ['Runs omp-cloud: cloud agents for oh-my-pi.', 'Each agent is a microVM inside it.', '16 vCPU, 48 GiB RAM, 300 GB on bulk.']
+              lines: ['Runs omp-cloud: cloud agents for omp (oh-my-pi).', 'Each agent is a microVM inside it.', '16 vCPU, 48 GiB RAM, 300 GB on bulk.']
             }
           },
           {
             id: 'robomp',
             name: 'robomp',
-            what: 'The oh-my-pi GitHub bot',
+            what: 'The omp GitHub bot',
             status: 'running',
             on: 'r730-2',
             card: {
               title: 'robomp',
               kind: 'Standalone VM',
               lines: [
-                'The oh-my-pi GitHub bot, in its own VM.',
+                'The omp (oh-my-pi) GitHub bot, in its own VM.',
                 'It triages issues on my personal projects and opens fix PRs.',
                 '8 vCPU, 8 GiB RAM, 100 GB, on the R730-2.'
               ]

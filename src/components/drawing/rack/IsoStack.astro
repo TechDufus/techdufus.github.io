@@ -3,8 +3,8 @@
   Sheet 01 · the isometric stack (./iso.ts): rails with top-down U rulers, broken between U16 and
   the bottom shelf, every box as a Part with its front panel symbol (PanelDefs, same dwg) mapped onto its face,
   a numbered balloon per part, and airflow where it runs front to back. Selecting a racked box
-  slides it out of the front on its rails; things on a shelf lift off it. Used by IsoView (the
-  sheet) and CabinetExcerpt (/lab).
+  slides it out of the front on its rails; things on a shelf lift off it. The boxes have to be
+  painted bottom to top, so Tab goes through the balloons, which run top to bottom. Used by IsoView.
 
     dwg      the Sheet id (panel symbols are #{dwg}-pf-{id})
     x, y, k  see isoStack()
@@ -129,7 +129,7 @@ const step = (by[1] - by[0]) / Math.max(1, col.length - 1);
 
 <g>
   {items.map(({ s, b, plate, brackets, perf, coil, drive, rail, tex }) => (
-    <Part id={s.dev.id} label={s.dev.short} rail={rail} p={2}>
+    <Part id={s.dev.id} label={s.dev.short} rail={rail} p={2} tab={false}>
       {coil ? (
         <path class="ln-med" d={coil} pathLength="1" />
       ) : (
@@ -169,5 +169,5 @@ const step = (by[1] - by[0]) / Math.max(1, col.length - 1);
   </>
 ))}
 
-{rowAt.map(({ s, a, at }) => <Balloon at={at} n={s.n} to={a} end="dot" part={s.dev.id} />)}
-{col.map(({ s, a }, i) => <Balloon at={[bx, by[0] + i * step]} n={s.n} to={a} end="dot" part={s.dev.id} />)}
+{rowAt.map(({ s, a, at }) => <Balloon at={at} n={s.n} to={a} end="dot" part={s.dev.id} label={s.dev.short} />)}
+{col.map(({ s, a }, i) => <Balloon at={[bx, by[0] + i * step]} n={s.n} to={a} end="dot" part={s.dev.id} label={s.dev.short} />)}

@@ -10,7 +10,7 @@ import Dim from '../Dim.astro';
 import Balloon from '../Balloon.astro';
 import Particles from '../Particles.astro';
 import { atScale, fmtMm, join, ortho, type Pt } from '../../../lib/drawing/projection';
-import { CAB, FRONT_TO_BACK, HOLES, el, free, slotOf$, slots, type Slot } from './model';
+import { CAB, FRONT_TO_BACK, HOLES, el, free, fromTop, slotOf$, slots, type Slot } from './model';
 
 interface Props {
   dwg: string;
@@ -103,7 +103,7 @@ const swing = (() => {
     })}
 
     <g>
-      {slots.map((sl) => (
+      {fromTop(slots).map((sl) => (
         <Part id={sl.dev.id} label={sl.dev.short} p={2}>
           <path class="face-front" d={profile(sl)} />
           <path class="ln-obj" d={profile(sl)} pathLength="1" />

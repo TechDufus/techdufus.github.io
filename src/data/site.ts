@@ -5,9 +5,11 @@ export const siteMetadata = {
     'Platform engineering notes from a guy who lives in tmux. Real incidents, homelab rebuilds, and agent workflow experiments.',
   url: 'https://techdufus.com',
   author: 'TechDufus',
+  /** Shown on About and as the byline on posts. */
+  fullName: 'Matthew DeGarmo',
+  jobTitle: 'Platform engineer and team lead',
   email: 'hey@techdufus.com',
   location: 'United States',
-  role: 'Platform Engineer / Agentic Engineer',
   xHandle: '@TechDufus',
   media: {
     faviconIco: '/favicon.ico',
@@ -250,7 +252,8 @@ export const primaryNavigation = [
   { label: 'Projects', href: '/projects/' },
   { label: 'Lab', href: '/lab/' },
   { label: 'Writing', href: '/blog/' },
-  { label: 'About', href: '/about/' }
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' }
 ];
 
 export const socialLinks = [
@@ -277,12 +280,12 @@ export const supportLinks = [
 
 export const homeCopy = {
   metaDescription:
-    'TechDufus writes about platform engineering, homelab rebuilds, and agent workflows that hold up in the real world.'
+    'TechDufus is Matthew DeGarmo, a platform engineer and team lead. I build with AI agents, run a homelab and write down what actually worked.'
 };
 
 export const aboutCopy = {
   intro:
-    "I'm Matthew, but most people online know me as TechDufus. I started in PowerShell, worked my way through DevOps, full-stack and platform engineering, and now I build with AI and teach others to."
+    "I'm Matthew DeGarmo, but most people online know me as TechDufus. I started in PowerShell, worked my way through DevOps, full-stack and platform engineering, and now I build with AI and teach others to."
 };
 
 export const aboutHowIOperate = {
@@ -404,6 +407,8 @@ export type FeaturedProject = {
   name: string;
   href: string;
   tagline: string;
+  /** What it does, for someone who has never heard of it. On its tile, where there is nothing else to explain it. */
+  plain: string;
   description: string;
   /** The real way in: a page to open, or a command to run. */
   start: { label: string; href: string } | { label: string; command: string };
@@ -420,6 +425,7 @@ export const yahwai: FeaturedProject = {
   name: 'YahwAI',
   href: 'https://yahwai.com/',
   tagline: 'Search the Scriptures. Keep your eyes fixed on Jesus.',
+  plain: 'AI Bible study that shows you the passages.',
   description:
     'An AI Bible-study tool for personal study and for preparing questions to bring to church or a small group. It answers in plain words and shows you the passages, so you can read them for yourself.',
   start: { label: 'Start exploring', href: 'https://yahwai.com/register' },
@@ -434,6 +440,7 @@ export const ompCloud: FeaturedProject = {
   name: 'omp-cloud',
   href: 'https://omp-cloud.techdufus.com/',
   tagline: 'Cloud agents for omp. On your hardware.',
+  plain: 'Hand work to AI coding agents on your own server.',
   description:
     'Hand a task from omp to an agent in its own KVM microVM, on your own Linux box. It brings your repo and the conversation, asks you questions, sleeps when idle with its processes intact, and returns a branch.',
   start: { label: 'Copy the install command', command: 'curl -fsSL https://omp-cloud.techdufus.com/install.sh | sh' },
@@ -448,6 +455,7 @@ export const ompcraft: FeaturedProject = {
   name: 'ompcraft',
   href: 'https://ompcraft.techdufus.com/',
   tagline: 'Your AI coding agents, in your quest log.',
+  plain: 'Watch your AI coding agents from inside World of Warcraft.',
   description:
     'Watch your omp agents work without leaving World of Warcraft: Forever. A native objective tracker, achievement pop-ups when one finishes or needs you, and every reply on parchment, one click away.',
   start: {
@@ -465,9 +473,10 @@ export const dash: FeaturedProject = {
   name: 'dash',
   href: 'https://dash.techdufus.com/',
   tagline: 'Homelab mission control.',
+  plain: 'Your whole homelab on one screen, worst problems first.',
   description:
     'One Go binary, a live web UI over Proxmox, Kubernetes, Flux, hardware, storage, alerts and service status. It reads the whole lab and shows the state on one screen, worst problems first.',
-  start: { label: 'Open the live demo', href: 'https://dash.techdufus.com/demo/' },
+  start: { label: 'Open the demo', href: 'https://dash.techdufus.com/demo/' },
   needs: 'Needs a browser',
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/dash' }
 };
@@ -580,7 +589,7 @@ export const labSpec: {
       date: '2026-11-09',
       title: 'robomp',
       href: '/lab/stack/',
-      note: 'The oh-my-pi bot is up. It triages issues on my personal projects and opens fix PRs, from a VM of its own on the new server.',
+      note: 'The omp (oh-my-pi) bot is up. It triages issues on my personal projects and opens fix PRs, from a VM of its own on the new server.',
       cta: 'See the stack'
     },
     {
@@ -594,7 +603,7 @@ export const labSpec: {
       date: '2026-11-08',
       title: 'Plex, Seerr, Radarr, Sonarr',
       href: '/lab/stack/',
-      note: 'Movies and TV off the NAS, a place to ask for more, and two apps that go and fetch it.',
+      note: 'Movies and TV off the NAS, and a place to ask for more.',
       cta: 'See the stack'
     },
     {

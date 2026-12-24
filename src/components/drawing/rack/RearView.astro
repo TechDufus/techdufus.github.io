@@ -13,7 +13,7 @@ import Balloon from '../Balloon.astro';
 import Particles from '../Particles.astro';
 import Dim from '../Dim.astro';
 import { RACK_19_MM, atScale, join, matrix, ortho, type Ortho, type Pt } from '../../../lib/drawing/projection';
-import { CAB, HOLES, RAIL_W, links, slotOf$, slots, yBot, yTop, zoneCentre, type Slot } from './model';
+import { CAB, HOLES, RAIL_W, fromTop, links, slotOf$, slots, yBot, yTop, zoneCentre, type Slot } from './model';
 import { BREAK } from './iso';
 import { OFF_SHEET as OFF } from './dwg';
 
@@ -119,7 +119,7 @@ const labels = [
   label(0, nic1[1], nic2[1], 560, ['TO THE R730-2', sp('gw-r730-2')]),
 ];
 // from behind, a thing tucked at the back of a shelf is in front of its neighbours: it goes on last
-const rearOrder = [...slots].sort((a, b) => a.y0 - b.y0 || a.body.z - b.body.z);
+const rearOrder = fromTop([...slots].sort((a, b) => a.y0 - b.y0 || a.body.z - b.body.z));
 
 /* balloons: the top shelf and its things in a row above the rails, leaders straight down; the
    racked boxes in a column right of the rails; the bottom run left of them (the cable way stops

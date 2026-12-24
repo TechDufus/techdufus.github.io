@@ -52,7 +52,7 @@ const CUT = 400;
 const cls = (t: { status: 'running' | 'planned' }) => (planned(t) ? 'stk-pl' : undefined);
 ---
 
-<View dwg={DWG} name="cluster" active={active} x={40} y={40} w={1180} h={810} title="PLAN · THE CLUSTER" scale="NOT TO SCALE" note="POOL AND DISKS DRAWN TO SIZE" labelAt={[560, 716]}>
+<View dwg={DWG} name="cluster" active={active} x={40} y={40} w={1180} h={810} focus={midX} title="PLAN · THE CLUSTER" scale="NOT TO SCALE" note="POOL AND DISKS DRAWN TO SIZE" labelAt={[560, 716]}>
   <Part id="c-proxmox" label={tagOf(pve)} p={1}>
     <path class="hatch ln-obj" fill-rule="evenodd" d={rc(H.x, H.y, H.w, H.h) + rc(H.x + WALL, H.y + WALL, H.w - 2 * WALL, H.h - 2 * WALL)} pathLength="1" />
     <text class="txt-label" x={H.x + 28} y={H.y + 40}>{pve.card.title.toUpperCase()}</text>

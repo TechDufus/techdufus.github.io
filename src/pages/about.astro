@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Opening from '../components/Opening.astro';
-import { aboutCopy, aboutHowIOperate, homeOperatingStyle, yahwai } from '../data/site';
+import { aboutCopy, aboutHowIOperate, homeOperatingStyle, siteMetadata, yahwai } from '../data/site';
 
 const ext = { target: '_blank', rel: 'noopener' };
 ---
@@ -10,10 +10,33 @@ const ext = { target: '_blank', rel: 'noopener' };
   <Opening
     scene="range"
     dawn
-    height="full"
     title="Hello, I’m TechDufus."
-    lead="I’m Matthew, but most people online know me as TechDufus. You can call me Dufus."
+    lead={`I’m ${siteMetadata.fullName}, a platform engineer and team lead. You can call me Dufus.`}
   />
+
+  <section id="short" class="wrap" aria-label="The short version">
+    <dl>
+      <div>
+        <dt>Now</dt>
+        <dd>Team lead and solutions architect. Most of the job is mentoring and training people to use AI well.</dd>
+      </div>
+      <div>
+        <dt>Before</dt>
+        <dd>PowerShell automation, DevOps, full-stack, then platform engineering. Regulated and air-gapped shops included.</dd>
+      </div>
+      <div>
+        <dt>Certified</dt>
+        <dd>CISSP and Security+.</dd>
+      </div>
+      <div>
+        <dt>Find me</dt>
+        <dd>
+          <a href={`mailto:${siteMetadata.email}`}>Email</a>, <a href="https://linkedin.com/in/techdufus" {...ext}>LinkedIn</a>
+          and <a href="https://github.com/TechDufus" {...ext}>GitHub</a>.
+        </dd>
+      </div>
+    </dl>
+  </section>
 
   <section id="story" class="read">
     <h2 class="big">Nobody handed me a career path.</h2>
@@ -62,15 +85,22 @@ const ext = { target: '_blank', rel: 'noopener' };
   <section id="proof" class="read">
     <h2 class="big">Proof.</h2>
     <p>
-      A 200-node AKS and 100TB+ data platform, in production. The architecture is
-      <a href="https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/" {...ext}>written up publicly</a>.
+      A 200-node AKS platform, in production.
+    </p>
+    <p>
+      Raft’s data platform, answering queries over 100TB of streamed test data in under a second.
+      <a href="https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/" {...ext}>Their write-up</a>
+      thanks me by name at the end.
     </p>
     <p>
       High-security and air-gapped platform operations: GitOps and compliance in high-stakes environments. There’s
       <a href="https://www.foxnews.com/politics/fighter-pilots-take-directions-from-ai-pentagons-groundbreaking-test" {...ext}>related Fox coverage</a>
       of the Starsage AI test.
     </p>
-    <p>Multi-agent workflows with human ownership: fast iteration, with explicit review and rollback.</p>
+    <p>
+      Multi-agent workflows with human ownership. My homelab runs that way, and I
+      <a href="/blog/i-rebuilt-my-homelab-for-an-ai-operator/">wrote down how it went</a>.
+    </p>
   </section>
 
   <nav class="wrap on" aria-label="More">
@@ -98,6 +128,32 @@ const ext = { target: '_blank', rel: 'noopener' };
   }
   #story h2 + p {
     margin-top: 1.6em;
+    color: var(--ink);
+  }
+
+  #short {
+    margin-top: 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 36px clamp(28px, 4vw, 64px);
+  }
+  dt {
+    font: 750 1.5rem/1.1 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  dd {
+    margin: 10px 0 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  dd a {
+    color: var(--accent);
+  }
+  dd a:hover {
     color: var(--ink);
   }
 

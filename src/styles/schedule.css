@@ -3,6 +3,7 @@
   threads and memory). Lettered in the sheet's paper units (--pu), so it scales with the drawing.
   Each name is a button with data-balloon-for, which drawing.ts treats like a balloon.
     .rk-list--tight  closer rows, for a long schedule in a fixed column (Sheet 01)
+  Under the drawing (a narrow sheet) there's room, so each row is tall enough for a thumb.
   Imported by the components that render one (rack/DeviceList.astro, servers/ServersSheet.astro).
 */
 .rk-list{--s:var(--pu,1.1px);width:calc(100% - var(--s)*14);border-collapse:collapse;font:calc(var(--s)*10.5)/1.25 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
@@ -26,3 +27,4 @@
 .rk-list tr:has(.is-hot) .rk-list__n span{border-color:var(--gold-pale);color:var(--gold-pale)}
 .rk-list--tight :is(td,th){padding-block:calc(var(--s)*2)}
 .rk-list--tight .rk-list__g th{padding:calc(var(--s)*6.5) 0 calc(var(--s)*2)}
+@media screen{@container dwg (max-width:1079.98px){.rk-list tbody tr:not(.rk-list__g){height:44px}}}

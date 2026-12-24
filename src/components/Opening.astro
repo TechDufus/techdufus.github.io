@@ -5,6 +5,8 @@
   Long titles set themselves smaller. Over the range the opening grows with its words, so the summit
   always keeps clear sky below them: --sky is their share of the height, --ground the peaks'.
   Slot "above" sits over the title, the default slot under the lead.
+  A still picture can't make room for the words the way the live land does, so there the sky behind
+  the nav and the words goes dark, and the picture shows from below them.
 */
 import Land from './land/Land.astro';
 
@@ -40,8 +42,12 @@ const size = title.length > 60 ? 'epic' : title.length > 44 ? 'long' : title.len
   .opening--full { min-height: 100svh; }
   .opening--tall { min-height: 72svh; }
   .opening--low { min-height: 46svh; }
-  .opening__sky { position: relative; z-index: 1; display: grid; justify-items: center; gap: 24px; padding-top: calc(var(--nav-h) + clamp(20px, 4.5svh, 56px)); padding-bottom: 26svh; }
-  .opening--low .opening__sky { padding-bottom: 18svh; }
+  .opening__sky { --below: 26svh; position: relative; z-index: 1; display: grid; justify-items: center; gap: 24px; padding-top: calc(var(--nav-h) + clamp(20px, 4.5svh, 56px)); padding-bottom: var(--below); }
+  .opening--low .opening__sky { --below: 18svh; }
+  :global(html:not(.js)) .opening__sky::before, :global(.land--still) ~ .opening__sky::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 -50vw calc(var(--below) - 10svh);
+    background: linear-gradient(to top, transparent, var(--bg) 10svh);
+  }
   h1 { font: 800 min(7.4vw, 14svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; text-wrap: balance; }
   .opening--mid h1 { max-width: 15ch; font-size: min(6.4vw, 11.5svh); }
   .opening--long h1 { max-width: 21ch; font-size: min(5vw, 9svh); }
@@ -50,7 +56,7 @@ const size = title.length > 60 ? 'epic' : title.length > 44 ? 'long' : title.len
   .opening--peak, .opening--range { display: grid; grid-template-rows: var(--sky) var(--ground); align-items: start; }
   .opening--peak { --sky: 52fr; --ground: 48fr; }
   .opening--range { --sky: 36fr; --ground: 64fr; min-height: 80svh; }
-  :is(.opening--peak, .opening--range) .opening__sky { padding-bottom: 0; }
+  :is(.opening--peak, .opening--range) .opening__sky { --below: 0svh; }
   .line { max-width: 34em; color: var(--ink-2); }
   @media (max-width: 700px) {
     .opening__sky { gap: 18px; }

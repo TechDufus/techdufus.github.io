@@ -4,19 +4,20 @@
  * range goes to the four sides of me, and each is the way to its page.
  */
 import Land from '../components/land/Land.astro';
-import { fmtDate } from '../components/ui/format';
+import { fmtDate, linkProps } from '../components/ui/format';
 import { machines } from '../data/lab/servers';
-import { featuredProjects, homeCopy, labSpec, siteMetadata } from '../data/site';
+import { dash, featuredProjects, homeCopy, siteMetadata } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPostMetas } from '../lib/content';
 
 const posts = await getPostMetas();
 const cores = machines.reduce((sum, machine) => sum + machine.cores, 0);
-const [latest] = posts, [change] = labSpec.changelog;
+const best = posts.find(({ href }) => href.includes('i-rebuilt-my-homelab-for-an-ai-operator'))!;
+const latest = posts.find((post) => post !== best)!;
 
 /* x and y are the middle and the top of the words; tall is a phone. light: the stream's colour, then the one it is lit against. */
 const sides = [
-  { name: 'AI engineer', note: `${featuredProjects.length} things you can try`, href: '/projects/', light: '#ff6ec4 #1fb5bd', at: ['16%', '56svh'], tall: ['29%', '37svh'] },
+  { name: 'AI engineer', note: `${featuredProjects.length} things I’ve built`, href: '/projects/', light: '#ff6ec4 #1fb5bd', at: ['16%', '56svh'], tall: ['29%', '37svh'] },
   { name: 'homelabber', note: `${machines.length} machines, ${cores} cores`, href: '/lab/', light: '#48dcff #3a62ff', at: ['40%', '47svh'], tall: ['23%', '53svh'] },
   { name: 'nerd', note: `${posts.length} posts since ${posts.at(-1)!.date.getUTCFullYear()}`, href: '/blog/', light: '#ffd23f #a24cf0', at: ['80%', '46svh'], tall: ['66%', '36svh'] },
   { name: 'human', note: 'real name Matthew', href: '/about/', light: '#ffbe6b #ffe3ac', at: ['91%', '61svh'], tall: ['83%', '45svh'] }
@@ -24,10 +25,11 @@ const sides = [
 const [first, ...rest] = featuredProjects.slice(0, 4);
 ---
 
-<BaseLayout title={siteMetadata.role} description={homeCopy.metaDescription}>
+<BaseLayout title={siteMetadata.jobTitle} description={homeCopy.metaDescription}>
   <section id="top">
     <Land scene="range" still="home" />
     <h1>I’m TechDufus.</h1>
+    <p>{siteMetadata.jobTitle}. I build with AI agents.</p>
     <ul>
       {
         sides.map(({ name, note, href, light, at, tall }) => (
@@ -44,22 +46,28 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
 
   <section id="now" class="wrap" data-enter>
     <p class="me">
-      I stopped being the operator. I build things like
+      An AI agent runs <a href="/lab/">the lab in my house</a>. I stopped being the operator. I build tools like
       <a href={`/projects/${first.id}/`} style={`--c:var(--${first.id})`}>{first.name}</a>{
         rest.map(({ id, name }, i) => (
           <Fragment>{i === rest.length - 1 ? ' and ' : ', '}<a href={`/projects/${id}/`} style={`--c:var(--${id})`}>{name}</a></Fragment>
         ))
-      }, and an AI agent runs <a href="/lab/">the lab in my house</a>. I write down <a href="/blog/">what actually worked</a>.
+      }, and I write down <a href="/blog/">what actually worked</a>.
     </p>
     <ul class="new">
       <li>
-        <span>New post, {fmtDate(latest.date)}</span>
-        <a href={latest.href}>{latest.title}</a>
+        <span>Start here</span>
+        <a href={best.href}>{best.title}</a>
       </li>
       <li>
-        <span>New in the lab, {fmtDate(change.date)}</span>
-        <a href="/lab/#changelog">{change.title}</a>
+        <span>Newest post, {fmtDate(latest.date)}</span>
+        <a href={latest.href}>{latest.title}</a>
       </li>
+      {'href' in dash.start && (
+        <li>
+          <span>Try one in your browser</span>
+          <a {...linkProps(dash.start.href)}>The dash demo</a>
+        </li>
+      )}
     </ul>
   </section>
 
@@ -72,7 +80,8 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
   #top { position: relative; isolation: isolate; min-height: max(100svh, 560px); margin-top: calc(-1 * var(--nav-h)); padding: max(10svh, var(--nav-h) + 8px) var(--gutter) 0; text-align: center; }
   /* This still has the streams in it, and they have to end at the words. */
   #top :global(.land__still) { background-size: 100% 100%; }
-  h1 { font: 800 min(9vw, 14.5svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
+  h1 { font: 800 min(9vw, 13svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
+  #top p { margin-top: clamp(10px, 1.6svh, 18px); color: var(--ink-2); font: 600 clamp(1.125rem, 1.75vw, 2rem)/1.25 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
 
   #top li { position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%); }
   #top a { display: block; padding: 7px 10px; font-family: var(--font-display); white-space: nowrap; }
@@ -84,7 +93,7 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
   .me { max-width: 22em; font: 700 clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem)/1.12 var(--font-display); letter-spacing: -.035em; text-wrap: pretty; }
   .me a { color: var(--c, var(--accent)); }
   .me a:hover, .new a:hover { color: var(--ink); }
-  .new { display: flex; flex-wrap: wrap; gap: 28px clamp(40px, 7vw, 110px); margin-top: clamp(44px, 7svh, 76px); }
+  .new { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 28px clamp(28px, 5vw, 80px); margin-top: clamp(44px, 7svh, 76px); }
   .new span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 1rem; }
   .new a { color: var(--accent); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -.025em; }
 

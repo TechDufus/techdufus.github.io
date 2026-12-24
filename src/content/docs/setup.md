@@ -4,7 +4,7 @@ description: My current workstation + homelab setup, in one place.
 ---
 <h2 id="setup-overview">Setup Overview</h2>
 
-This is my single source of truth for what I run every day. I keep it practical and update it when I actually change something.
+What I run every day: an Omarchy laptop, a CachyOS desktop, a MacBook and an Omarchy desktop in a VM in my lab.
 
 - Workstation automation lives in [`dotfiles`](https://github.com/techdufus/dotfiles).
 - The homelab is on the [lab page](/lab/), drawn to spec. Its repo is private for now.
@@ -14,9 +14,9 @@ This is my single source of truth for what I run every day. I keep it practical 
 
 ### Computers
 
-#### Sherlock (primary desktop)
+#### Desktop
 
-Sherlock is my main desk machine. Custom build, running Ubuntu Linux.
+A custom build running CachyOS. My everyday desktop lives in a VM [in the lab](/lab/) now, so this one gets to sleep.
 
 | Component | Item |
 | -- | -- |
@@ -79,10 +79,11 @@ I use a cell-based layout with summon keys, not traditional manual tiling.
 
 ![Cell-based window layout showing 5 predefined screen regions](/img/setup/window-management-cell-layout-1-5.png)
 
-On Linux this runs through AwesomeWM automation; on macOS through Hammerspoon. Same mental model across both.
+On Omarchy this runs on Hyprland; on macOS through Hammerspoon. Same mental model across both.
 
 ### Agent workflow tooling
 
+- **[omp](https://omp.sh/)** (oh-my-pi), in Stencil Tern.
 - **Codex**
 - **Claude Code** with custom hooks and status integration in tmux.
 - **[oh-my-claude](https://github.com/TechDufus/oh-my-claude)** for sane defaults and repeatable workflows.

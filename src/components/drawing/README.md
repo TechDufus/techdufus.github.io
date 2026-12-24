@@ -249,6 +249,10 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
 - **Click, Enter or Space** on a part, or a **click on its balloon**, toggles it (one per
   drawing) and dispatches a bubbling `dwg:select` event with detail
   `{ dwg: string, id: string, selected: boolean }` (the drawing id, the part id, on or off).
+  On a touch screen the nearest balloon within 22px of a tap wins over whatever is under it.
+- **Tab** takes the parts in the order they're drawn, so draw them top to bottom. Where they have
+  to be painted another way (the isometric cabinet), the Parts get `tab={false}` and their Balloons
+  a `label`. A sheet with a toolbar row starts with a "Skip the drawing" link, seen on focus.
 - If a `<template data-card={id}>` exists (looked up in that drawing first, then the document),
   the page's one card `#dwg-card` (`div.dwg-card[role=dialog]`) opens with the template's
   content and the balloon number. It's a popover beside the part (`data-side` r/l/b/t, with a
@@ -260,7 +264,7 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
   `.dwg-card__t` title, `.dwg-card__l` list, then the default slot). Put it in a Sheet's or
   Figure's `cards` slot, or anywhere on the page (ids must be unique on the page).
 - `<Hint />` (or `hint` on Sheet or Figure) is the one quiet cue, "Hover or tap anything
-  numbered." It's hidden without JS, since nothing is clickable then.
+  numbered." ("Tap" on a touch screen). It's hidden without JS, since nothing is clickable then.
 - Under reduced motion there are no card or tag transitions, the plot is done at once, there are
   no particles, and bars don't grow.
 
@@ -294,7 +298,7 @@ Slots: default (SVG), `toolbar`, `cards`, `legend`, and `aside` (framed sheets o
 right column between the revision table and the title block, such as a schedule; it drops under
 the drawing on narrow sheets). Layout (`sheetLayout(size)`): `L.area` for views, `L.column` for
 the furniture, `L.aside` for the aside. On figures narrower than 1080px the SVG pans sideways and
-the furniture drops underneath.
+the furniture drops underneath; a named `View`'s `focus` (paper x) is what it opens on there.
 
 Other components (props are in each file's header): `View` (a view region, title, scale, tab
 panel), `ViewTabs`, `Part`, `Balloon`, `Dim`, `Leader`, `Particles` (≤ 8 per instance, ≤ 12 per
@@ -307,7 +311,7 @@ drawing), `Stamp`, `LineKey`, `ScaleBar`, `URuler`, `DrawingDefs`, `Monogram`, `
 | --- | --- |
 | `figure[data-dwg]` | wired on load; `initDrawings(root)` wires later ones (idempotent) |
 | `[data-plot]` | `pending` → `run` (≥ 15% visible) → `done`; `--p:N` orders plot steps (0 frame … 7 stamp) |
-| `[role=tab][data-view]` ↔ `[data-view-panel]` | tabs; ←/→/Home/End; the shown panel gets `data-active` and re-plots |
+| `[role=tab][data-view]` ↔ `[data-view-panel]` | tabs; ←/→/Home/End; the shown panel gets `data-active`, pans to its `data-focus` and re-plots |
 | `[data-part]`, `[data-balloon-for]` | selection, `.is-lit`, `.is-hot`, `.dwg-tag`, cards (above) |
 | `dwg:select` | bubbling `CustomEvent<{ dwg, id, selected }>` |
 | `.is-idle`, `html.dwg-paused` | particles pause off screen or in a hidden tab |
@@ -354,7 +358,7 @@ drawing), `Stamp`, `LineKey`, `ScaleBar`, `URuler`, `DrawingDefs`, `Monogram`, `
 ## Budgets
 
 - Per drawing page: HTML ≤ 80 KB raw / 20 KB gzip, CSS ≤ 90 / 24, JS ≤ 64 / 24.
-- `drawing.css` ≤ ~24 KB raw and `drawing.ts` ≤ ~14 KB raw. `figure.css` loads only with
+- `drawing.css` ≤ ~24 KB raw and `drawing.ts` ≤ ~16 KB raw. `figure.css` loads only with
   `Figure`.
 - Keep particles to ≤ 12 per drawing. Merge same-class paths (`Pen`), and write `pathLength="1"`
   only on solid lines that should be pen-plotted.

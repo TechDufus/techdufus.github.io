@@ -16,6 +16,8 @@
     scale      paper units per mm (printed as "SCALE 1:5") or a literal string ("NOT TO SCALE")
     note       small line under the scale
     labelAt    [x, y] of the title's centre (default: bottom centre of the region)
+    focus      paper x of what a named view is about: where the sheet pans it to the middle on a
+               narrow screen, on load and when its tab is picked (default: its first part, tabs only)
 */
 import { fmtScale } from '../../lib/drawing/projection';
 import { monoWidth } from '../../lib/drawing/sheet';
@@ -32,8 +34,9 @@ interface Props {
   scale?: number | string;
   note?: string;
   labelAt?: [number, number];
+  focus?: number;
 }
-const { dwg, name, active = false, x, y, w, h, title, scale, note, labelAt } = Astro.props;
+const { dwg, name, active = false, x, y, w, h, title, scale, note, labelAt, focus } = Astro.props;
 const f = (v: number): string => String(Math.round(v * 10) / 10);
 const [lx, ly] = labelAt ?? [x + w / 2, y + h - 34];
 const scaleText = scale === undefined ? '' : typeof scale === 'number' ? `SCALE ${fmtScale(scale)}` : scale;
@@ -47,6 +50,7 @@ const panel = name && dwg ? { id: `${dwg}-view-${name}`, tab: `${dwg}-tab-${name
   role={panel ? 'tabpanel' : undefined}
   aria-labelledby={panel?.tab}
   data-view-panel={name}
+  data-focus={focus}
   data-active={!name || active ? '' : undefined}
 >
   <slot />

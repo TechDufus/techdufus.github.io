@@ -42,9 +42,9 @@ function cardEl(): HTMLElement {
       closeCard(true);
     }
   });
+  // a click that picked a part was prevented by its drawing
   doc.addEventListener('click', (e) => {
-    const t = e.target as Element;
-    if (open && !c.contains(t) && !t.closest?.('[data-part],[data-balloon-for]')) closeCard(doc.activeElement === doc.body);
+    if (open && !e.defaultPrevented && !c.contains(e.target as Element)) closeCard(doc.activeElement === doc.body);
   });
   addEventListener('resize', place);
   doc.body.append(c);
@@ -57,6 +57,8 @@ function place(): void {
   const c = card;
   const sheet = coarse.matches || innerWidth <= 640;
   c.classList.toggle('is-sheet', sheet);
+  // a swipe on a card with nothing to scroll would move the page behind it
+  c.style.touchAction = sheet && c.scrollHeight <= c.clientHeight ? 'pinch-zoom' : '';
   const r = open.part.getBoundingClientRect();
   if (sheet) {
     c.style.left = c.style.top = '';
@@ -118,6 +120,8 @@ function init(fig: HTMLElement): void {
   const svg = fig.querySelector<SVGSVGElement>('.dwg__svg');
   if (!svg) return;
   const q = <T extends Element>(sel: string): T[] => [...fig.querySelectorAll<T>(sel)];
+  const view = fig.querySelector<HTMLElement>('.dwg__view');
+  const pan = fig.querySelector<HTMLElement>('.dwg__pan');
 
   /* ---------- plot ---------- */
   let plotting = 0;
@@ -134,6 +138,16 @@ function init(fig: HTMLElement): void {
   /* ---------- tabs ---------- */
   const tabs = q<HTMLButtonElement>('[role="tab"][data-view]');
   const panelOf = (t: HTMLElement): SVGElement | null => fig.querySelector(`[data-view-panel="${t.dataset.view}"]`);
+  /** Pans to what a view is about: its data-focus (paper x), or its first part. */
+  let aimed = 0;
+  const aim = (p: SVGElement): void => {
+    if (!pan) return;
+    const box = svg.getBoundingClientRect();
+    const r = p.querySelector('[data-part]')?.getBoundingClientRect();
+    const x = p.dataset.focus ? (+p.dataset.focus * box.width) / svg.viewBox.baseVal.width : r ? r.left + r.width / 2 - box.left : 0;
+    pan.scrollLeft = x - pan.clientWidth / 2;
+    aimed = pan.scrollLeft;
+  };
   const show = (tab: HTMLButtonElement, focus: boolean): void => {
     for (const t of tabs) {
       const on = t === tab;
@@ -143,6 +157,7 @@ function init(fig: HTMLElement): void {
     }
     if (focus) tab.focus();
     const p = panelOf(tab);
+    if (p) aim(p);
     if (p && fig.dataset.plot === 'done') plot(p, cssMs(fig, '--dwg-replot-ms', 1200));
   };
   for (const t of tabs) {
@@ -219,23 +234,40 @@ function init(fig: HTMLElement): void {
     const el = (t as Element | null)?.closest?.('[data-part],[data-balloon-for]') as HTMLElement | null;
     return el && fig.contains(el) ? [el.dataset.part ?? el.dataset.balloonFor ?? null, el.dataset.part ? el : null] : [null, null];
   };
+  /** The number nearest a touch, within a thumb's reach (44px across): it wins over what's under it. */
+  const near = (e: MouseEvent): string | null => {
+    const t = e.target as Element;
+    let id: string | null = null, reach = 22;
+    if (!coarse.matches || !svg.contains(t) || t.closest('a')) return id;
+    for (const ring of q<SVGElement>('[data-balloon-for] > .balloon__ring')) {
+      const r = ring.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+      if (r.width && d <= reach) (reach = d), (id = ring.parentElement?.dataset.balloonFor ?? null);
+    }
+    return id;
+  };
   fig.addEventListener('click', (e) => {
-    const [id, part] = idOf(e.target);
-    const p = part ?? (id ? same(id).find(shown) : null);
-    // an HTML row with data-balloon-for gets focus back when its card closes
-    const b = (e.target as Element).closest?.('[data-balloon-for]');
-    if (p) toggle(p, b instanceof HTMLElement ? b : p);
+    const [hit, part] = idOf(e.target);
+    const id = near(e) ?? hit;
+    const p = id === hit && part ? part : id ? same(id).find(shown) : null;
+    if (!p) return;
+    e.preventDefault();
+    // a balloon or row that takes focus gets it back when its card closes
+    const b = (e.target as Element).closest<HTMLElement>('[data-balloon-for]');
+    toggle(p, b?.tabIndex === 0 ? b : p);
   });
   fig.addEventListener('keydown', (e) => {
-    const [, part] = idOf(e.target);
-    if (part && (e.key === 'Enter' || e.key === ' ')) {
+    const el = e.target as HTMLElement;
+    const [id, part] = idOf(el);
+    // an HTML row is a button: Enter and Space click it
+    const p = svg.contains(el) ? part ?? (id ? same(id).find(shown) : null) : null;
+    if (p && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
-      toggle(part);
+      toggle(p, el);
     } else if (e.key === 'Escape' && selected && !open) drop();
   });
 
   /* name tag + hover light */
-  const view = fig.querySelector<HTMLElement>('.dwg__view');
   let tagEl: HTMLElement | null = null;
   const tag = (p: HTMLElement | null): void => {
     const label = p?.getAttribute('aria-label');
@@ -278,7 +310,6 @@ function init(fig: HTMLElement): void {
   fig.addEventListener('focusout', () => lit && light(null, null));
 
   /* ---------- pan ---------- */
-  const pan = fig.querySelector<HTMLElement>('.dwg__pan');
   if (view && pan) {
     const measure = (): void => {
       const on = pan.scrollWidth > pan.clientWidth + 2;
@@ -290,7 +321,9 @@ function init(fig: HTMLElement): void {
     };
     measure();
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(pan);
-    pan.addEventListener('scroll', () => view.classList.add('is-panned'), { once: true, passive: true });
+    const first = fig.querySelector<SVGElement>('[data-active][data-focus]');
+    if (first) aim(first);
+    pan.addEventListener('scroll', () => pan.scrollLeft !== aimed && view.classList.add('is-panned'), { passive: true });
   }
 
   /* ---------- visibility ---------- */
