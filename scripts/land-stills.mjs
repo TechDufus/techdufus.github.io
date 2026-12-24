@@ -51,11 +51,12 @@ async function sceneStills(width, height) {
   const load = (file) => import(/* @vite-ignore */ `/src/lib/land/${file}.ts`);
   const { context, Painter } = await load('engine');
   if (!context()) throw new Error('This browser has no WebGL2.');
-  const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: JSON.parse(document.querySelector('#lab .land').dataset.place).data.units };
-  const trio = JSON.parse(document.querySelector('#writing .land').dataset.place).view;
+  const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: (({ uMap, uHeight }) => uMap.map((span) => (span.device ? '1' : '0').repeat(uHeight(span.u))).join(''))(await import(/* @vite-ignore */ '/src/data/lab/rack.ts')) };
+  const { day } = await load('shape');
+  const near = [day('2026-09-30'), day('2026-10-11')];
   const stills = {
-    range: ['range'], 'range-dawn': ['range', 'whole', 0.8], focus: ['range', trio.slice(-1)], pair: ['range', trio.slice(-2)],
-    trio: ['range', trio, 0.8], dawn: ['range', 'low', 0.75], flat: ['range', 'flat'],
+    range: ['range'], 'range-dawn': ['range', 'whole', 0.8], focus: ['range', near.slice(1)], pair: ['range', near],
+    dawn: ['range', 'low', 0.75], flat: ['range', 'flat'],
     clouds: ['clouds'], aurora: ['aurora'], spires: ['spires'], dunes: ['dunes'], racks: ['racks']
   };
   // Words stand in the upper middle of every page, so the light gives way to them there.

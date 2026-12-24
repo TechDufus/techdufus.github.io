@@ -1,107 +1,67 @@
 ---
 /**
- * One picture a screen: his range, a land for each product, the lab, and the writing. Ordinary
- * sections that scroll like any page; each land comes up by itself when it is first in view.
+ * Home: who I am, on one screen, then a few words and what's new. The light that pours from the
+ * range goes to the four sides of me, and each is the way to its page.
  */
 import Land from '../components/land/Land.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { fmtDate, isoDate, linkProps } from '../components/ui/format';
-import { derived } from '../data/lab/rack';
+import { fmtDate } from '../components/ui/format';
 import { machines } from '../data/lab/servers';
-import { featuredProjects, homeCopy, siteMetadata } from '../data/site';
+import { featuredProjects, homeCopy, labSpec, siteMetadata } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPostMetas } from '../lib/content';
 
-const LANDS = {
-  'omp-cloud': { scene: 'clouds', x: '15%', y: '57svh', tallX: '25%', tallY: '38svh' },
-  dash: { scene: 'aurora', x: '39%', y: '47svh', tallX: '15%', tallY: '48svh' },
-  ompcraft: { scene: 'spires', x: '80%', y: '46svh', tallX: '64%', tallY: '36svh' },
-  yahwai: { scene: 'dunes', x: '92%', y: '60svh', tallX: '85%', tallY: '45svh' }
-} as const;
-
-// The light that pours to each name: its colour, then the one it is lit against (src/styles/tokens.css).
-const STREAMS = { 'omp-cloud': '#ff6ec4 #1fb5bd', dash: '#48dcff #3a62ff', ompcraft: '#ffd23f #a24cf0', yahwai: '#ffe3ac #ffa23a' } as const;
-
-// The newest post, and two worth starting with.
-const PICKS = ['i-rebuilt-my-homelab-for-an-ai-operator', 'ai-already-took-my-job', 'from-hardware-raid-to-zfs'];
 const posts = await getPostMetas();
-const picks = PICKS.map((slug) => posts.find((post) => post.slug === slug)).filter((post) => post !== undefined);
-const shown = [...new Set([posts[0], ...picks])].slice(0, 3).sort((a, b) => a.date.getTime() - b.date.getTime());
-
 const cores = machines.reduce((sum, machine) => sum + machine.cores, 0);
-const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-const machineCount = words[machines.length] ?? machines.length;
+const [latest] = posts, [change] = labSpec.changelog;
+
+/* x and y are the middle and the top of the words; tall is a phone. light: the stream's colour, then the one it is lit against. */
+const sides = [
+  { name: 'AI engineer', note: `${featuredProjects.length} things you can try`, href: '/projects/', light: '#ff6ec4 #1fb5bd', at: ['16%', '56svh'], tall: ['29%', '37svh'] },
+  { name: 'homelabber', note: `${machines.length} machines, ${cores} cores`, href: '/lab/', light: '#48dcff #3a62ff', at: ['40%', '47svh'], tall: ['23%', '53svh'] },
+  { name: 'nerd', note: `${posts.length} posts since ${posts.at(-1)!.date.getUTCFullYear()}`, href: '/blog/', light: '#ffd23f #a24cf0', at: ['80%', '46svh'], tall: ['66%', '36svh'] },
+  { name: 'human', note: 'call me Dufus', href: '/about/', light: '#ffbe6b #ffe3ac', at: ['91%', '61svh'], tall: ['83%', '45svh'] }
+];
+const [first, ...rest] = featuredProjects.slice(0, 4);
 ---
 
 <BaseLayout title={siteMetadata.role} description={homeCopy.metaDescription}>
-  <div class="stops">
-    <section id="top" class="stop stop--first">
-      <Land scene="range" still="home" />
-      <div class="stop__view">
-        <h1>I stopped being the operator.</h1>
-        <ul class="names">
-          {
-            featuredProjects.map(({ id, name }) => (
-              <li style={`--c:var(--${id});--x:${LANDS[id].x};--y:${LANDS[id].y};--tall-x:${LANDS[id].tallX};--tall-y:${LANDS[id].tallY}`}>
-                <a href={`#${id}`} data-stream={STREAMS[id]}>{name}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
-    <div id="work">
+  <section id="top">
+    <Land scene="range" still="home" />
+    <h1>I’m Matthew.</h1>
+    <ul>
       {
-        featuredProjects.map(({ id, name, tagline, start, needs }) => (
-          <section id={id} class="stop stop--thing" style={`--c:var(--${id})`}>
-            <Land scene={LANDS[id].scene} />
-            <div class="stop__view" data-enter>
-              <h2>{name}</h2>
-              <p class="line">{tagline}</p>
-              {'command' in start ? (
-                <>
-                  <button class="do" type="button" data-copy={start.command}>{start.label}</button>
-                  <code data-calm>{start.command}</code>
-                </>
-              ) : (
-                <a class="do" {...linkProps(start.href)}>{start.label}</a>
-              )}
-              <p class="needs">{needs}</p>
-            </div>
-          </section>
+        sides.map(({ name, note, href, light, at, tall }) => (
+          <li style={`--c:${light.split(' ')[0]};--x:${at[0]};--y:${at[1]};--tall-x:${tall[0]};--tall-y:${tall[1]}`}>
+            <a href={href} data-stream={light}>
+              <strong>{name}</strong>
+              <span>{note}</span>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
+  </section>
 
-    <section id="lab" class="stop">
-      <Land scene="racks" />
-      <div class="stop__view" data-enter>
-        <h2>{derived.uUsed}U used, {derived.uFree}U waiting for a bad idea.</h2>
-        <p class="line">One cabinet, {machineCount} machines, {cores} cores.</p>
-        <a class="do" href="/lab/">See the lab</a>
-      </div>
-    </section>
-
-    <section id="writing" class="stop stop--last">
-      <Land scene="range" focus={shown.map((post) => isoDate(post.date))} dawn />
-      <div class="stop__view" data-enter>
-        <h2>I write down what actually worked.</h2>
-        <a class="go" href="/blog/" data-calm>All writing</a>
-        <ul class="posts">
-          {
-            shown.map((post, i) => (
-              <li style={`--x:${[17, 50, 83][i]}%`}>
-                <a href={post.href} data-calm>
-                  <time datetime={isoDate(post.date)}>{fmtDate(post.date)}</time>
-                  {post.title}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-  </div>
+  <section id="now" class="wrap" data-enter>
+    <p class="me">
+      I stopped being the operator. I build things like
+      <a href={`/projects/${first.id}/`} style={`--c:var(--${first.id})`}>{first.name}</a>{
+        rest.map(({ id, name }, i) => (
+          <Fragment>{i === rest.length - 1 ? ' and ' : ', '}<a href={`/projects/${id}/`} style={`--c:var(--${id})`}>{name}</a></Fragment>
+        ))
+      }, and an AI agent runs <a href="/lab/">the lab in my house</a>. I write down <a href="/blog/">what actually worked</a>.
+    </p>
+    <ul class="new">
+      <li>
+        <span>New post, {fmtDate(latest.date)}</span>
+        <a href={latest.href}>{latest.title}</a>
+      </li>
+      <li>
+        <span>New in the lab, {fmtDate(change.date)}</span>
+        <a href="/lab/#changelog">{change.title}</a>
+      </li>
+    </ul>
+  </section>
 
   <script>
     import '../scripts/enter';
@@ -109,44 +69,30 @@ const machineCount = words[machines.length] ?? machines.length;
 </BaseLayout>
 
 <style>
-  :global(html) { scroll-padding-top: 0; }
-  .stops { margin-top: calc(-1 * var(--nav-h)); text-align: center; }
-  .stop { position: relative; isolation: isolate; }
-  /* This still has the streams in it, and they have to end at the names. */
-  .stop--first :global(.land__still) { background-size: 100% 100%; }
-  .stop__view { position: relative; min-height: 100svh; padding: max(12svh, var(--nav-h) + 12px) var(--gutter) 34svh; }
+  #top { position: relative; isolation: isolate; min-height: max(100svh, 560px); margin-top: calc(-1 * var(--nav-h)); padding: max(10svh, var(--nav-h) + 8px) var(--gutter) 0; text-align: center; }
+  /* This still has the streams in it, and they have to end at the words. */
+  #top :global(.land__still) { background-size: 100% 100%; }
+  h1 { font: 800 min(9vw, 14.5svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
 
-  h1, h2 { font: 800 min(6.9vw, 13svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; text-wrap: balance; }
-  h1 { white-space: nowrap; }
-  h2 { max-width: 13.5em; margin-inline: auto; }
-  .stop--thing h2 { font-size: min(14vw, 25svh); line-height: .86; white-space: nowrap; color: var(--c); }
-  .line { margin-top: 24px; }
-  .do { margin-top: 28px; }
-  code { display: block; margin-top: 18px; font: 400 .875rem/1.5 var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; user-select: all; }
-  .needs { margin-top: 12px; font: 400 .875rem/1.5 var(--font-mono); color: var(--muted); }
+  #top li { position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%); }
+  #top a { display: block; padding: 7px 10px; font-family: var(--font-display); white-space: nowrap; }
+  #top strong { display: block; color: var(--c); font-size: clamp(30px, 2.5vw, 54px); font-weight: 750; line-height: 1; letter-spacing: -.035em; }
+  #top span { display: block; margin-top: 8px; color: var(--ink-2); font-size: 1.0625rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+  #top a:hover strong { color: var(--ink); }
 
-  .names a { position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%); padding: 7px 10px; color: var(--c); font: 750 clamp(30px, 2.4vw, 52px)/1 var(--font-display); letter-spacing: -.035em; }
-  .names a:hover { color: var(--ink); }
-
-  .stop--last .go { margin-top: 14px; }
-  .posts { position: absolute; inset: 43svh 0 auto; }
-  .posts li { position: absolute; left: var(--x); width: 26vw; transform: translateX(-50%); }
-  .posts a { display: inline-block; font: 700 clamp(1.25rem, 1.6vw, 2rem)/1.12 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
-  .posts a:hover { color: var(--accent); }
-  time { display: block; margin-bottom: 8px; font: 400 .875rem/1.4 var(--font-mono); letter-spacing: 0; color: var(--muted); }
+  #now { padding-top: clamp(72px, 13svh, 150px); }
+  .me { max-width: 22em; font: 700 clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem)/1.12 var(--font-display); letter-spacing: -.035em; text-wrap: pretty; }
+  .me a { color: var(--c, var(--accent)); }
+  .me a:hover, .new a:hover { color: var(--ink); }
+  .new { display: flex; flex-wrap: wrap; gap: 28px clamp(40px, 7vw, 110px); margin-top: clamp(44px, 7svh, 76px); }
+  .new span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 1rem; }
+  .new a { color: var(--accent); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -.025em; }
 
   @media (max-width: 700px) {
-    h1 { font-size: min(18vw, 11svh); white-space: normal; }
-    h2 { font-size: min(13vw, 8.5svh); }
-    .stop--thing h2 { font-size: min(19vw, 14svh); }
-    .line { margin-top: 18px; }
-    .do { margin-top: 22px; }
-    .names a { left: var(--tall-x); top: var(--tall-y); padding: 9px 6px; font-size: min(7vw, 30px); }
-    .posts { position: static; display: grid; justify-items: center; gap: 6px; margin-top: 12px; }
-    .posts li { position: static; width: auto; transform: none; }
-    .posts a { padding-block: 5px; font-size: 1.1875rem; }
-    time { margin-bottom: 2px; }
+    h1 { font-size: min(23vw, 11.5svh); }
+    #top li { left: var(--tall-x); top: var(--tall-y); }
+    #top a { padding: 9px 6px; }
+    #top strong { font-size: min(7.4vw, 32px); }
+    #top span { display: none; }
   }
-
-  :global(html:not(.js)) button.do { display: none; }
 </style>

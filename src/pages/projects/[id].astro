@@ -1,0 +1,53 @@
+---
+/**
+ * One project's page. Its words and its way in come from src/data/site.ts; what is worth saying
+ * below that is a component in src/components/projects/, or else the project's description.
+ */
+import Land from '../../components/land/Land.astro';
+import Dash from '../../components/projects/Dash.astro';
+import OmpCloud from '../../components/projects/OmpCloud.astro';
+import Ompcraft from '../../components/projects/Ompcraft.astro';
+import YahwAI from '../../components/projects/YahwAI.astro';
+import Start from '../../components/ui/Start.astro';
+import { linkProps } from '../../components/ui/format';
+import { featuredProjects } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/project.css';
+
+export const getStaticPaths = () => featuredProjects.map((project) => ({ params: { id: project.id }, props: { project } }));
+
+const bodies: Record<string, typeof Dash> = { 'omp-cloud': OmpCloud, dash: Dash, ompcraft: Ompcraft, yahwai: YahwAI };
+const { project } = Astro.props;
+const Body = bodies[project.id];
+const others = featuredProjects.filter(({ id }) => id !== project.id);
+---
+
+<BaseLayout title={project.name} description={project.description}>
+  <article style={`--c:var(--${project.id})`}>
+    <div class="sky">
+      <Land scene={project.scene} />
+      <h1>{project.name}</h1>
+      <p class="line">{project.tagline}</p>
+      <Start project={project} />
+    </div>
+    <div class="ground">
+      {
+        Body ? (
+          <Body />
+        ) : (
+          <Fragment>
+            <p>{project.description}</p>
+            <p class="ways">
+              <a class="go" {...linkProps(project.href)}>Visit {project.name}</a>
+              <a class="go" {...linkProps(project.more.href)}>{project.more.label}</a>
+            </p>
+          </Fragment>
+        )
+      }
+    </div>
+  </article>
+
+  <nav class="others wrap" aria-label="Other projects">
+    {others.map(({ id, name }) => <a href={`/projects/${id}/`} style={`--c:var(--${id})`}>{name}</a>)}
+  </nav>
+</BaseLayout>

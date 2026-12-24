@@ -1,0 +1,20 @@
+---
+import { linkProps } from '../ui/format';
+import { ompcraft } from '../../data/site';
+---
+
+<img
+  src="/img/projects/ompcraft.webp"
+  alt="ompcraft in World of Warcraft: a tracker lists each agent and what it’s doing, and a pop-up says one has finished."
+  width="1200"
+  height="630"
+  loading="lazy"
+  decoding="async"
+/>
+<p>{ompcraft.description}</p>
+<p class="line">It never touches game memory, captures your screen or sends input.</p>
+<p>It’s an unofficial fan project, open source, MIT.</p>
+<p class="ways">
+  <a class="go" {...linkProps(ompcraft.href)}>See how it works</a>
+  <a class="go" {...linkProps(ompcraft.more.href)}>{ompcraft.more.label}</a>
+</p>

@@ -1,0 +1,124 @@
+/* A project's own page: src/pages/projects/[id].astro and the bodies in src/components/projects/. */
+.sky h1, .steps, .reads, .others a {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.04em;
+}
+.sky {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--nav-h));
+  padding: max(13vh, var(--nav-h) + 12px) var(--gutter) 0;
+  text-align: center;
+}
+.sky h1 {
+  color: var(--c);
+  font-size: min(14vw, 26vh);
+  line-height: 0.86;
+}
+.sky .line {
+  margin: 24px 0 28px;
+}
+
+.ground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr);
+  gap: 28px 0;
+  margin-top: clamp(64px, 11vh, 130px);
+  padding-inline: var(--gutter);
+}
+.ground > * {
+  grid-column: 2;
+}
+.ground > p:not(.line, .reads) {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.ground .line {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.ground p > a:not(.go) {
+  color: var(--c);
+}
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.ground > .steps,
+.ground > .reads,
+.ground > img {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: min(100%, 1000px);
+}
+.steps {
+  display: grid;
+  gap: 0.5em;
+  margin-bottom: 28px;
+  font-size: clamp(1.75rem, 4.2vw, 3.75rem);
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
+}
+.steps li:last-child {
+  color: var(--c);
+}
+.ask p {
+  color: var(--ink-2);
+}
+.ask blockquote {
+  margin: 14px 0;
+  font: 400 0.875rem/1.7 var(--font-mono);
+  color: var(--ink-2);
+}
+.ask button {
+  text-align: left;
+}
+html:not(.js) .ask button {
+  display: none;
+}
+
+.reads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.4em;
+  margin-bottom: 20px;
+  font-size: clamp(2.5rem, 7vw, 6.25rem);
+  line-height: 0.98;
+  color: var(--c);
+}
+.reads b {
+  font-weight: inherit;
+}
+
+.ground img {
+  height: auto;
+  border-radius: var(--r-lg);
+}
+
+.others {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0.6em;
+  margin-top: clamp(96px, 16vh, 200px);
+  font-size: clamp(1.75rem, 4.2vw, 3.75rem);
+  line-height: 1.1;
+}
+.others a { color: var(--c); }
+.others a:hover { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .sky h1 { font-size: min(19vw, 14vh); }
+}

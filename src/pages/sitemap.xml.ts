@@ -1,5 +1,5 @@
 import { getPostMetas } from '../lib/content';
-import { siteMetadata } from '../data/site';
+import { featuredProjects, siteMetadata } from '../data/site';
 
 function urlEntry(pathname: string, lastmod?: string): string {
   const loc = new URL(pathname, siteMetadata.url).toString();
@@ -13,6 +13,7 @@ export async function GET() {
     '/',
     '/blog/',
     '/projects/',
+    ...featuredProjects.map(({ id }) => `/projects/${id}/`),
     '/lab/',
     '/lab/rack/',
     '/lab/servers/',

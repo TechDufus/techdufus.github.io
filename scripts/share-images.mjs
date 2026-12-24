@@ -75,7 +75,7 @@ async function draw(card) {
   const { context, Painter, program, textBoxes } = await load('lib/land/engine');
   if (!context()) throw new Error('This browser has no WebGL2.');
   const { day } = await load('lib/land/shape');
-  const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: JSON.parse(document.querySelector('#lab .land').dataset.place).data.units };
+  const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: (({ uMap, uHeight }) => uMap.map((span) => (span.device ? '1' : '0').repeat(uHeight(span.u))).join(''))(await import(/* @vite-ignore */ '/src/data/lab/rack.ts')) };
   const inks = [...document.querySelectorAll('[data-stream]')].map((name) => name.dataset.stream.split(' '));
   // A post's card stands on the same peak as the post.
   const row = (cells) => `<li>${cells.map((cell) => `<span>${cell}</span>`).join('')}</li>`;

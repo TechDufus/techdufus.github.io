@@ -12,7 +12,7 @@ Engineers and self-hosters who find Matthew through a post, a repo or a product,
 
 ## Product Purpose
 
-techdufus.com is the home of TechDufus (Matthew), a platform and agentic engineer. It holds his writing, his homelab and the products he ships. Success, confirmed by Matthew on 2026-12-23: the right visitor tries something he built (YahwAI, omp-cloud, dash or ompcraft).
+techdufus.com is the home of TechDufus (Matthew), a platform and agentic engineer. It holds his writing, his homelab and the products he ships. Home is about all of him (AI engineer, homelabber, nerd, human) and stays short; the products live on `/projects/`, which has to hold many more. Success, confirmed by Matthew on 2026-12-23: the right visitor tries something he built (YahwAI, omp-cloud, dash or ompcraft).
 
 ## Positioning
 

@@ -12,8 +12,8 @@ import { day } from '../../lib/land/shape';
 
 interface Props {
   scene: 'range' | 'clouds' | 'aurora' | 'spires' | 'dunes' | 'racks' | 'dawn' | 'flat';
-  /** ISO date of a post: the range close up, that post's peak lit in the middle. Two or three dates, older first, stand side by side. */
-  focus?: string | string[];
+  /** ISO date of a post: the range close up, that post's peak lit in the middle. Two dates, older first, stand at a quarter and three quarters. */
+  focus?: string | [string, string];
   /** First light behind the land. */
   dawn?: boolean;
   /** Its own still picture, by name in public/img/land/, where the scene's would not do. */
@@ -30,7 +30,7 @@ const place = {
   dawn: scene === 'dawn' ? 0.75 : dawn ? 0.8 : undefined,
   data: { days: scene === 'range' ? data.days : [], units: scene === 'racks' ? data.units : '' }
 };
-const still = `/img/land/${own ?? (near ? ['focus', 'pair', 'trio'][near.length - 1] : dawn && scene === 'range' ? 'range-dawn' : scene)}`;
+const still = `/img/land/${own ?? (near ? (near.length > 1 ? 'pair' : 'focus') : dawn && scene === 'range' ? 'range-dawn' : scene)}`;
 ---
 
 <div class="land" aria-hidden="true" data-place={JSON.stringify(place)} style={`--still:url(${still}.webp);--still-tall:url(${still}-tall.webp)`}>

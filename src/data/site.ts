@@ -397,8 +397,10 @@ export const featuredRepos: FeaturedRepo[] = [
 ];
 
 export type FeaturedProject = {
-  /** Its anchor on /projects/, and its colour token: `var(--<id>)`. */
-  id: 'omp-cloud' | 'dash' | 'ompcraft' | 'yahwai';
+  /** Its page, /projects/<id>/, and its colour token, `var(--<id>)` in src/styles/tokens.css. */
+  id: string;
+  /** The land it stands in. */
+  scene: 'clouds' | 'aurora' | 'spires' | 'dunes' | 'range' | 'racks';
   name: string;
   href: string;
   tagline: string;
@@ -414,6 +416,7 @@ export type FeaturedProject = {
 /** YahwAI. Its copy comes from yahwai.com itself (meta description, the "will and won't" list, /plans). */
 export const yahwai: FeaturedProject = {
   id: 'yahwai',
+  scene: 'dunes',
   name: 'YahwAI',
   href: 'https://yahwai.com/',
   tagline: 'Search the Scriptures. Keep your eyes fixed on Jesus.',
@@ -427,6 +430,7 @@ export const yahwai: FeaturedProject = {
 /** omp-cloud. Its copy comes from omp-cloud.techdufus.com. */
 export const ompCloud: FeaturedProject = {
   id: 'omp-cloud',
+  scene: 'clouds',
   name: 'omp-cloud',
   href: 'https://omp-cloud.techdufus.com/',
   tagline: 'Cloud agents for omp. On your hardware.',
@@ -440,6 +444,7 @@ export const ompCloud: FeaturedProject = {
 /** ompcraft. Its copy comes from ompcraft.techdufus.com (hero, "Is it safe?"). */
 export const ompcraft: FeaturedProject = {
   id: 'ompcraft',
+  scene: 'spires',
   name: 'ompcraft',
   href: 'https://ompcraft.techdufus.com/',
   tagline: 'Your AI coding agents, in your quest log.',
@@ -456,6 +461,7 @@ export const ompcraft: FeaturedProject = {
 /** dash. Its copy comes from dash.techdufus.com and the repo README. */
 export const dash: FeaturedProject = {
   id: 'dash',
+  scene: 'aurora',
   name: 'dash',
   href: 'https://dash.techdufus.com/',
   tagline: 'Homelab mission control.',
@@ -466,7 +472,7 @@ export const dash: FeaturedProject = {
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/dash' }
 };
 
-/** In the order the horizon passes them, on the home page and on /projects/. */
+/** In the order /projects/ shows them. Home names the first four. */
 export const featuredProjects: FeaturedProject[] = [ompCloud, dash, ompcraft, yahwai];
 
 export type EarlierWork = {

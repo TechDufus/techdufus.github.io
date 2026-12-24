@@ -1,0 +1,28 @@
+---
+import { linkProps } from '../ui/format';
+import { ompCloud } from '../../data/site';
+
+const prompt =
+  'Read https://omp-cloud.techdufus.com/docs/agent-setup/ and set up omp-cloud for me. First check that this machine has Linux x86_64, /dev/kvm, systemd and sudo. Tell me what is missing and ask before you change anything.';
+---
+
+<ol class="steps">
+  <li>Hand it a task from omp.</li>
+  <li>It brings your repo and the conversation to an agent in its own KVM microVM.</li>
+  <li>It asks you questions.</li>
+  <li>It sleeps when idle, with its processes intact.</li>
+  <li>It returns a branch.</li>
+</ol>
+<p>
+  All on your own Linux box, and no Kubernetes. Mine runs in a VM of its own <a href="/lab/stack/">in my lab</a>.
+  It’s open source, MIT.
+</p>
+<div class="ask">
+  <p>Or have your agent set it up:</p>
+  <blockquote>{prompt}</blockquote>
+  <button class="go" type="button" data-copy={prompt}><span data-copy-label>Copy the prompt</span></button>
+</div>
+<p class="ways">
+  <a class="go" {...linkProps('https://omp-cloud.techdufus.com/docs/')}>Read the docs</a>
+  <a class="go" {...linkProps(ompCloud.more.href)}>{ompCloud.more.label}</a>
+</p>
