@@ -8,9 +8,12 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && npm run check:images && npm run check:lab",
+    "check:images": "node scripts/check-image-privacy.mjs",
+    "check:lab": "node scripts/check-lab-privacy.mjs",
     "check:perf": "node scripts/check-performance.mjs",
-    "check:images": "node scripts/check-image-privacy.mjs"
+    "check:pages": "node scripts/check-pages.mjs",
+    "verify": "npm run check && npm run build && npm run check:perf && npm run check:pages"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.12",

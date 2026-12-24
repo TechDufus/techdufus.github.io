@@ -13,12 +13,15 @@ npm install
 npm run dev
 ```
 
-## Build
+## Check and build
 
 ```bash
-npm run check
+npm run verify   # everything below, in order
+
+npm run check         # types, location data in pictures, private lab values
 npm run build
-npm run check:perf   # JS/CSS/HTML budgets on the built pages
+npm run check:perf    # HTML, CSS and JS budgets for the built pages
+npm run check:pages   # opens every built page in Chromium, desktop and phone
 ```
 
 ## Content

@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'astro/config';
+import { defineConfig, passthroughImageService } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { remarkBodyTitle, remarkFigures } from './src/lib/remark-post.mjs';
 
@@ -66,6 +66,8 @@ export default defineConfig({
   site: 'https://techdufus.com',
   output: 'static',
   integrations: [mdx()],
+  // Pictures ship as they are, so the build doesn't need sharp, which some clean installs can't set up.
+  image: { service: passthroughImageService() },
   build: {
     // Keep component/page CSS in cacheable files instead of repeating it inside every page's HTML.
     inlineStylesheets: 'never'

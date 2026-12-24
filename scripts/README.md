@@ -11,11 +11,33 @@ Creates a new source blog post in `src/content/blog/`.
 ./scripts/newpost "Your Post Title"
 ```
 
+### `check-image-privacy.mjs`
+Fails if a tracked image carries location data. Part of `npm run check`.
+
+```bash
+npm run check:images
+```
+
+### `check-lab-privacy.mjs`
+Fails on anything private about the homelab: addresses, IDs and port numbers in the lab's files, and private names in whatever GitHub doesn't have yet, commit messages included. Reads the names from `../homelab`, or `HOMELAB=<path>`. Part of `npm run check`.
+
+```bash
+npm run check:lab
+```
+
 ### `check-performance.mjs`
 Checks HTML, CSS, JS and inline JS budgets for each page in its `PAGES` list. Run after `npm run build`.
 
 ```bash
 npm run check:perf
+```
+
+### `check-pages.mjs`
+Opens every built page in Chromium, desktop and phone, and fails on script errors, missing files, links to nowhere and sideways scrolling. Run after `npm run build`.
+
+```bash
+npm run check:pages
+npm run check:pages -- /lab/ /lab/rack/ --shots /tmp/shots   # only these, with pictures
 ```
 
 ### `land-stills.mjs`

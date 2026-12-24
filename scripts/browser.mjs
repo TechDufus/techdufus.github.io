@@ -1,4 +1,5 @@
-// A headless Chrome or Chromium over its own debugging protocol, for the scripts that draw pictures.
+// A headless Chrome or Chromium over its own debugging protocol, for the scripts that draw pictures
+// and the one that checks pages.
 // Set CHROME to pick a browser.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -36,7 +37,7 @@ export async function launch() {
       const { done, fail } = waiting.get(message.id);
       waiting.delete(message.id);
       if (message.error) fail(new Error(message.error.message)); else done(message.result);
-    } else events.get(message.method)?.();
+    } else events.get(message.method)?.(message.params);
   };
   const send = (method, params = {}) => new Promise((done, fail) => {
     waiting.set(++id, { done, fail });
@@ -48,6 +49,7 @@ export async function launch() {
 
   return {
     send,
+    on: (method, run) => events.set(method, run),
     open: async (url) => {
       const loaded = new Promise((done) => events.set('Page.loadEventFired', done));
       const { errorText } = await send('Page.navigate', { url });
