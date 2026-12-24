@@ -31,7 +31,7 @@ let night: NightFrame | undefined;
 let last = 0, lastNight = 0;
 
 function tick(ms: number): void {
-  // With no land on screen there is no reason to wake for every frame.
+  // With no land on screen there is no reason to wake for every frame: the wait alone sets the night's pace.
   if (drawn.size) requestAnimationFrame(tick);
   else setTimeout(requestAnimationFrame, NIGHT - 8, tick);
   if (drawn.size && ms - last >= LAND) {
@@ -39,7 +39,7 @@ function tick(ms: number): void {
     last = ms;
     drawn.forEach((draw) => draw(ms / 1000, dt));
   }
-  if (night && ms - lastNight >= NIGHT) {
+  if (night && (!drawn.size || ms - lastNight >= NIGHT)) {
     night(ms / 1000, Math.min(0.25, (ms - lastNight) / 1000), still.matches);
     lastNight = ms;
   }

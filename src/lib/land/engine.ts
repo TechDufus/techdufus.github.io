@@ -13,7 +13,7 @@ export type Box = { left: number; top: number; right: number; bottom: number };
 /** A box of text, and how far the light gives way to it. */
 export type Quiet = Box & { hush: number };
 
-const MAX_QUIET = 8, MAX_WORDS = 32;
+const MAX_QUIET = 8, MAX_WORDS = 64;
 const DAWN = '#050705 #0b1718 #173130 #36574a #7d9868 #b9c98a #f1f8dc';
 export const rgb = (hex: string): number[] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
