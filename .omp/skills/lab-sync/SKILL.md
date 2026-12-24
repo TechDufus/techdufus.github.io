@@ -29,7 +29,8 @@ homelab; never write to it.
   the apps they bring, whose code the runner builds, and anything about who or what else runs on the cluster.
   The owner doesn't want internals shared: keep cards short and generic, and a commit that is only
   about those is *none*. The same goes for how he reaches the lab from outside, for public tunnels,
-  and for an app of his own whose repo is still private.
+  and for an app of his own whose repo is still private: it goes on the lab, and on the projects page
+  with a land of its own, once he open-sources it.
 - Commit locally when verified; ask the owner before pushing or deploying.
 
 ## The lab section: data and who follows it
@@ -115,7 +116,7 @@ Today's folds:
 | `metrics-server` | `metrics-server` (incl. the kubelet serving-cert approver) |
 | `cilium` | `cilium`, `gateway-api-crds`, `gateway` (Cilium's Gateway API serves it) |
 | `cert-manager` | `cert-manager`, `cert-manager-issuers` |
-| `ci-1`, `ci-2` | the CI cluster's two VMs, its dashboard in the cluster and its webhook path (never named); the Mac mini takes the macOS jobs |
+| `ci-1`, `ci-2` and the Mac mini | the vibemon cluster that runs CI (the owner is fine with the name): a VM on each host and the Mac mini, its third node, for the macOS jobs. Its dashboard and webhook path stay off |
 
 If a new piece doesn't fit this table and the right call isn't obvious, ask the owner once, then
 add the answer here.

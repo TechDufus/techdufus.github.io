@@ -111,8 +111,8 @@ export const machines: Machine[] = [
     storage: '1 TB SSD',
     storageGB: 1000,
     os: 'macOS',
-    runs: ['macOS CI jobs, each in a throwaway macOS VM'],
-    notes: []
+    runs: ['The macOS node of the vibemon cluster, a fresh VM per job'],
+    notes: ['The other two nodes are CI node 1 and CI node 2.']
   },
   {
     ...base('rpi-4b'),

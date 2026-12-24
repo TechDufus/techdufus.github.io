@@ -581,9 +581,9 @@ export const labSpec: {
   changelog: [
     {
       date: '2026-12-21',
-      title: 'GitHub runner → microVMs',
+      title: 'GitHub runner → vibemon cluster',
       href: '/lab/stack/',
-      note: 'CI runs on two VMs now, one on each server. Every job gets a fresh microVM, and it’s gone when the job is. The Mac mini takes the macOS ones.',
+      note: 'CI runs on a vibemon cluster now: a VM on each server, plus the Mac mini for macOS jobs. Every job gets a fresh VM, and it’s gone when the job is.',
       cta: 'See the stack'
     },
     {

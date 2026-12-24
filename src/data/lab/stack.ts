@@ -192,9 +192,9 @@ export const stack: StackLayer[] = [
               title: 'CI node 1',
               kind: 'Standalone VM',
               lines: [
-                'Self-hosted CI for GitHub Actions. This node hands out the work.',
-                'Every job gets a fresh microVM, and it’s gone when the job is.',
-                'The Mac mini takes the macOS jobs.',
+                'The first of three nodes in my vibemon cluster, which runs CI for GitHub Actions.',
+                'This one hands out the work. Every job gets a fresh microVM.',
+                'The others are CI node 2 and the Mac mini.',
                 '24 vCPU, 80 GiB RAM, 300 GB on bulk.'
               ]
             }
@@ -240,7 +240,7 @@ export const stack: StackLayer[] = [
             card: {
               title: 'CI node 2',
               kind: 'Standalone VM',
-              lines: ['The other half of the CI, on the second server.', '16 vCPU, 32 GiB RAM, 200 GB, on the R730-2.']
+              lines: ['The second node of the vibemon cluster, on the second server.', '16 vCPU, 32 GiB RAM, 200 GB, on the R730-2.']
             }
           }
         ]

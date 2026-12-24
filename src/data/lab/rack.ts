@@ -102,7 +102,12 @@ export const devices: Device[] = [
     card: {
       title: 'Mac mini',
       kind: 'macOS host · top shelf',
-      lines: ['Apple M1, 16 GB, 1 TB.', 'A headless Mac for macOS CI: each job gets a throwaway macOS VM.', 'Wired to the gateway.']
+      lines: [
+        'Apple M1, 16 GB, 1 TB, no screen.',
+        'The third node of my vibemon cluster, after the two CI VMs.',
+        'It takes the macOS jobs, each in a throwaway macOS VM.',
+        'Wired to the gateway.'
+      ]
     },
     sheetHref: '/lab/servers/'
   },
