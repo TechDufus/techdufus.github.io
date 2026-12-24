@@ -1,6 +1,6 @@
 ---
 /*
-  OrthoViews: Sheet 02's ORTHOGRAPHIC tab, as built: the TOP VIEW (cover off) above the FRONT,
+  OrthoViews: Sheet 02's ORTHOGRAPHIC tab: the TOP VIEW (cover off) above the FRONT,
   the REAR beside it, DETAIL B (the populated front bays, big enough to click), DETAIL C (the
   rear flex bays and PSUs) and the ZFS POOLS tree. The details come first in the DOM: a balloon
   click opens its card beside the first part with that id, and the balloons live there. Drives, pools, the HBA330, its two cables,
@@ -68,7 +68,7 @@ const psuA = rz('psu-1'), psuB = rz('psu-2');
 // rear view: NICs and the drive in bay 24
 const nics = ['nic-1', 'nic-2', 'nic-3', 'nic-4'];
 const n1 = rz('nic-1'), n4 = rz('nic-4');
-const nicOut = rr(n1.x + n1.w / 2, n1.y + n1.h);
+const nicOut = rr((n1.x + n4.x + n4.w) / 2, n1.y + n1.h);
 const nicBox = R(...rr(n1.x - 2, n1.y - 2), s * (n4.x + n4.w - n1.x + 4), s * (n1.h + 4));
 
 // ZFS pools: a tree per pool
@@ -108,7 +108,7 @@ const layout = (p: (typeof pools)[number]) => (p.layout === 'mirror' ? `${p.copi
   </View>
 
   <!-- ================= ZFS POOLS ================= -->
-  <View x={480} y={440} w={740} h={200} title="ZFS POOLS" scale="AS BUILT" labelAt={[T.x + T.col * 1.5 - 20, 610]}>
+  <View x={480} y={440} w={740} h={200} title="ZFS POOLS" labelAt={[T.x + T.col * 1.5 - 20, 610]}>
     {pools.map((p, i) => {
       const x = T.x + i * T.col, y = T.y;
       const rows = p.bays.map((b) => drive(b));
@@ -174,7 +174,7 @@ const layout = (p: (typeof pools)[number]) => (p.layout === 'mirror' ? `${p.copi
     </Part>
     <g class="net-1g">
       <path class="ln-net" d={P([nicOut, [nicOut[0], 776]])} pathLength="1" />
-      <text class="txt-note" x={nicOut[0] + 6} y={772}>NIC 1 → GATEWAY · 1 GbE</text>
+      <text class="txt-note" x={nicOut[0] - 6} y={772} text-anchor="end">TO THE GATEWAY · 1 GbE</text>
     </g>
     <Balloon at={[rr(n4.x + n4.w, 0)[0] + 26, 752]} n={NUM.nics} to={rr(n4.x + n4.w / 2, n4.y + n4.h)} part="nics" />
     <g class="sv-s">

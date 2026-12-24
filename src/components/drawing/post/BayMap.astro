@@ -1,6 +1,6 @@
 ---
 /*
-  FIG 3 · Bay map, as built: the 24 front bays (0 far left → 23 far right) and the two rear flex
+  FIG 3 · Bay map: the 24 front bays (0 far left → 23 far right) and the two rear flex
   bays, from server.bays. Every filled bay is a clickable part; its bay number is its balloon.
   Wide: one row, rear at the right. Narrow (272 units): the front row broken in three (drafting
   break lines), rear and key below.
@@ -64,7 +64,7 @@ const keyItems = key.map((k, i) => {
 });
 const drives = [...filled, ...server.drives.filter((d) => d.bay >= FRONT)];
 const desc =
-  `As built. The ${FRONT} front bays, 0 far left to ${FRONT - 1} far right: ` +
+  `The ${FRONT} front bays, 0 far left to ${FRONT - 1} far right: ` +
   filled.map((d) => `${d.bay} ${shortName(d)} (${d.pool})`).join(', ') +
   `; ${filled.length} to ${FRONT - 1} empty. Rear flex bays: ` +
   rear.map(({ n, d }) => `${n} ${d ? `${shortName(d)} (${d.pool})` : 'empty'}`).join('; ') + '.';
@@ -75,7 +75,7 @@ const desc =
   fig="TD-LAB-02 · FIG 3"
   rev="B"
   date="2026-09-29"
-  title="Bay map, as built"
+  title="Bay map"
   desc={desc}
   caption="Five SSDs up front, one spinner out back, and twenty bays of optimism."
   size={[900, 214]}

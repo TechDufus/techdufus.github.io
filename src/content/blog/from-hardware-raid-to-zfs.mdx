@@ -46,11 +46,10 @@ Hardware usually has opinions. This time it mostly kept them to itself.
   rev="B"
   date="2026-09-29"
   title="The storage path, before and after"
-  desc="Before: seven disks into the PERC H710P Mini, a hardware RAID card, and four virtual disks up to Proxmox VE 8.4 on LVM-thin. After, as built: six disks straight through the HBA330 into ZFS, three pools up to Proxmox VE 9.2."
+  desc="Before: seven disks into the PERC H710P Mini, a hardware RAID card, and four virtual disks up to Proxmox VE 8.4 on LVM-thin. After: six disks straight through the HBA330 into ZFS, three pools up to Proxmox VE 9.2."
   caption="Same disks, minus one. The difference is who gets to see them."
   breakout
   bp={850}
-  stamp={{ text: 'AS BUILT', tone: 'ok' }}
   rows={[
     { label: 'Before', note: 'hardware RAID', nodes: [
       { id: 'path-d7', label: 'Seven disks', sub: 'SATA + SAS' },

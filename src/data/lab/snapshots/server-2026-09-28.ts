@@ -1,7 +1,7 @@
 /**
- * The R720xd as built on 2026-09-28, frozen for the post and the archived sheet.
+ * The R720xd as it was on 2026-09-28, frozen for the post and the archived sheet.
  *
- * Sheet 02 · The server, as built: the Dell PowerEdge R720xd after the PERC H710P Mini → HBA330
+ * Sheet 02 · The server: the Dell PowerEdge R720xd after the PERC H710P Mini → HBA330
  * swap on 2026-09-28, with the old controller and the pulled drive kept for the before/after views.
  *
  * A copy of server.ts and the R720xd's cabinet panels as they stood then. It imports nothing live
@@ -413,7 +413,7 @@ export const server: Server = {
     ports: 4,
     speed: '1 GbE',
     cabled: 1,
-    card: { title: '4 × 1 GbE', kind: 'Network', lines: ['NIC 1 goes to the gateway’s port 3.', 'The other three are free.'] }
+    card: { title: '4 × 1 GbE', kind: 'Network', lines: ['One goes to the gateway.', 'The other three are free.'] }
   },
   psus: { count: 2, card: psusCard },
   fans: { count: 6, card: fansCard },

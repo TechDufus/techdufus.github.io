@@ -1,5 +1,5 @@
 /**
- * The types the R720xd as built on 2026-09-28 is written in, frozen with it (see
+ * The types the R720xd of 2026-09-28 is written in, frozen with it (see
  * ./server-2026-09-28.ts). A copy of the Sheet 02 shapes from ../types.ts as they were then, so
  * rewriting the live types for another machine never touches the post or the archived sheet.
  * Imports nothing.
@@ -45,7 +45,7 @@ export type PanelLayout = {
 };
 
 /* ---------------------------------------------------------------------------------------------
- * The server, as built
+ * The server
  * ------------------------------------------------------------------------------------------ */
 
 export type PoolId = 'rpool' | 'fast' | 'bulk';

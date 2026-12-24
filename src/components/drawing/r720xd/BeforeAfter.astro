@@ -29,7 +29,7 @@ const s = atScale(1, 4);
 const Y0 = 162, PW = s * HANDLES;
 const sides = [
   { state: 'before' as const, x: 78, title: 'BEFORE', note: `UNTIL ${server.swapDate}`, click: ['perc', 'cable-1', server.removed.id] },
-  { state: 'now' as const, x: 666, title: 'AFTER', note: `AS BUILT ${server.swapDate}`, click: undefined },
+  { state: 'now' as const, x: 666, title: 'AFTER', note: `SINCE ${server.swapDate}`, click: undefined },
 ];
 const rt = routes();
 const hba = part('hba330'), perc = part('perc');
