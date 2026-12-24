@@ -35,7 +35,7 @@ const prompt =
   </header>
 
   <article id="omp-cloud" style={color('omp-cloud')}>
-    <div class="sky">
+    <div class="sky" data-enter>
       <Land scene="clouds" />
       <h2>{ompCloud.name}</h2>
       <p class="line">{ompCloud.tagline}</p>
@@ -66,7 +66,7 @@ const prompt =
   </article>
 
   <article id="dash" style={color('dash')}>
-    <div class="sky">
+    <div class="sky" data-enter>
       <Land scene="aurora" />
       <h2>{dash.name}</h2>
       <p class="line">{dash.tagline}</p>
@@ -90,7 +90,7 @@ const prompt =
   </article>
 
   <article id="ompcraft" style={color('ompcraft')}>
-    <div class="sky">
+    <div class="sky" data-enter>
       <Land scene="spires" />
       <h2>{ompcraft.name}</h2>
       <p class="line">{ompcraft.tagline}</p>
@@ -116,7 +116,7 @@ const prompt =
   </article>
 
   <article id="yahwai" style={color('yahwai')}>
-    <div class="sky">
+    <div class="sky" data-enter>
       <Land scene="dunes" />
       <h2>{yahwai.name}</h2>
       <p class="line">{yahwai.tagline}</p>
@@ -172,6 +172,10 @@ const prompt =
       ))
     }
   </section>
+
+  <script>
+    import '../scripts/enter';
+  </script>
 </BaseLayout>
 
 <style>

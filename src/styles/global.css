@@ -38,7 +38,16 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* src/scripts/enter.ts: words lift in, one after another, the first time they are seen */
+  .enter > :not(.land) { opacity: 0; }
+  .entered > :not(.land) { animation: lift .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .entered > :nth-child(2) { animation-delay: 90ms; }
+  .entered > :nth-child(3) { animation-delay: 180ms; }
+  .entered > :nth-child(n + 4) { animation-delay: 270ms; }
+}
+@keyframes lift { from { opacity: 0; translate: 0 28px; } }
 body {
   margin: 0;
   background: var(--bg);

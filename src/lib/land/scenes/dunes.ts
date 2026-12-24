@@ -19,10 +19,9 @@ export const dunes: Scene = {
 
   sparks: '.09',
 
-  whole: true,
-  // The sun comes up from behind the dunes, and goes down behind whatever is next.
+  // The sun comes up from behind the dunes.
   sky: `
-    float disc = H * .115, rise = H * (.295 - .5 * (1. - smoothstep(0., 1., HERE(size.x * .5)))), far = length(p - vec2(size.x * .5, rise)) / disc;
+    float disc = H * .115, rise = H * (.295 - .5 * (1. - smoothstep(0., 1., wake))), far = length(p - vec2(size.x * .5, rise)) / disc;
     if (far < 1.) { v = 6.4 - 1.9 * smoothstep(.35, -.8, (y - rise) / disc); solid = true; }
     else v = max(v, 3.5 * exp(-(far - 1.) * 1.05));
     quiet = mix(.45, 1., k);`,

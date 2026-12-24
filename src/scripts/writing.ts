@@ -63,7 +63,7 @@ function write(push: boolean): void {
   look();
 }
 
-/** Where the range has scrolled away (a phone, mostly), bring it back to just above the answer. */
+/** Where the range has scrolled away, bring it back to just above the answer. */
 function look(): void {
   const land = document.querySelector('.top')!.getBoundingClientRect();
   if (land.bottom > 240) return;

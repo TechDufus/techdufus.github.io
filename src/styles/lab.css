@@ -31,8 +31,3 @@
   .lab-log li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 32px; align-items: baseline; }
   .lab-log p { margin: 0; }
 }
-/* the range stays in view while its entries pass under it */
-@media (min-width: 800px) and (min-height: 700px) {
-  .lab-range { position: sticky; top: 0; z-index: 1; min-height: 40svh; }
-  .lab-log a { scroll-margin-top: calc(40svh + 32px); }
-}

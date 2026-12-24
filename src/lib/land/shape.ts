@@ -1,6 +1,5 @@
 /**
- * The ground. A land is four ridges deep, and a ridge is one height per column, so any land can
- * bend into any other. Heights are in cells, up from the bottom of the picture.
+ * The ground. A land is four ridges deep, and a ridge is one height per column. Heights are in cells, up from the bottom of the picture.
  */
 export type LandData = {
   /** Every dated post and lab entry, as day numbers, oldest first. They are the range. */
@@ -31,9 +30,7 @@ export type Scene = {
   sparks: string;
   /** GLSL: light in the sky, into `v`. */
   sky?: string;
-  /** The sky holds one solid thing (a sun): it is drawn whole while the land around it changes. */
-  whole?: boolean;
-  /** GLSL: things in front of the land. `here` is how much of this scene there is. */
+  /** GLSL: things in front of the land. Like every part, it can use `wake`, 0 to 1 as the place comes up. */
   front?: string;
   /** GLSL functions the parts above use. */
   glsl?: string;

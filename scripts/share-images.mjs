@@ -75,7 +75,7 @@ async function draw(card) {
   const { context, Painter, program, textBoxes } = await load('lib/land/engine');
   if (!context()) throw new Error('This browser has no WebGL2.');
   const { day } = await load('lib/land/shape');
-  const data = JSON.parse(document.querySelector('.horizon__land').dataset.land);
+  const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: JSON.parse(document.querySelector('#lab .land').dataset.place).data.units };
   const inks = [...document.querySelectorAll('[data-stream]')].map((name) => name.dataset.stream.split(' '));
   // A post's card stands on the same peak as the post.
   const row = (cells) => `<li>${cells.map((cell) => `<span>${cell}</span>`).join('')}</li>`;
@@ -134,7 +134,7 @@ async function draw(card) {
   await Promise.all(['800 88px', '700 40px', '650 32px'].map((font) => document.fonts.load(`${font} "Bricolage Grotesque Variable"`)));
 
   const box = document.querySelector('.card');
-  const painter = new Painter([{ scene: (await load(`lib/land/scenes/${scene}`))[scene], view }], data, () => {});
+  const painter = new Painter({ scene: (await load(`lib/land/scenes/${scene}`))[scene], view }, data, () => {});
   painter.fit(1200, land);
   const top = 630 - land;
   // The light gives way to small words. The name is big enough to stand in it.
@@ -145,7 +145,7 @@ async function draw(card) {
     const ends = [[0.1, 0.4], [0.33, 0.47], [0.83, 0.47], [0.95, 0.36]].map(([x, y], i) => ({ x: painter.W * x, y: painter.H * y, inks: inks[i] }));
     extra = { program: program(POUR, POINTS), count: painter.W * 22, set: pourUniforms(painter, ends, [1, 1, 1, 1], 1) };
   }
-  painter.paint({ stop: 0, mixed: 0, time: 20, dt: 0, quiet, extra });
+  painter.paint({ time: 20, dt: 0, quiet, extra });
   box.prepend(painter.canvas);
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 }

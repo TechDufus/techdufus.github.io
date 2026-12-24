@@ -54,15 +54,7 @@ const topics = [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b))
 </BaseLayout>
 
 <style>
-  /* Where there is room the range stays in view, so a title can light its peak. */
-  @media (min-width: 900px) and (min-height: 760px) {
-    :global(html) { scroll-padding-top: 42svh; }
-    .top { position: sticky; z-index: 2; top: -44svh; background: var(--bg); }
-    .top::after { content: ""; position: absolute; inset: 100% 0 auto; height: 44px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
-  }
-
   .writing { max-width: calc(960px + 2 * var(--gutter)); margin-top: 12px; }
-  @media (min-width: 900px) and (min-height: 760px) { .writing { margin-top: 44px; } }
 
   .find { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; font: 600 1.0625rem/1.2 var(--font-display); letter-spacing: -.01em; }
   :global(html:not(.js)) .find { display: none; }

@@ -37,9 +37,9 @@ try {
 
 async function homeStill() {
   for (let i = 0; i < 100; i++) {
-    const canvas = document.querySelector('.horizon__land canvas');
+    const canvas = document.querySelector('#top .land canvas');
     if (canvas) {
-      await new Promise((done) => setTimeout(done, 2500));
+      await new Promise((done) => setTimeout(done, 5000));
       return canvas.toDataURL('image/webp', 1); // quality 1 is lossless
     }
     await new Promise((done) => setTimeout(done, 100));
@@ -51,8 +51,8 @@ async function sceneStills(width, height) {
   const load = (file) => import(/* @vite-ignore */ `/src/lib/land/${file}.ts`);
   const { context, Painter } = await load('engine');
   if (!context()) throw new Error('This browser has no WebGL2.');
-  const data = JSON.parse(document.querySelector('.horizon__land').dataset.land);
-  const trio = JSON.parse(document.querySelector('.stop--last').dataset.view);
+  const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: JSON.parse(document.querySelector('#lab .land').dataset.place).data.units };
+  const trio = JSON.parse(document.querySelector('#writing .land').dataset.place).view;
   const stills = {
     range: ['range'], 'range-dawn': ['range', 'whole', 0.8], focus: ['range', trio.slice(-1)], pair: ['range', trio.slice(-2)],
     trio: ['range', trio, 0.8], dawn: ['range', 'low', 0.75], flat: ['range', 'flat'],
@@ -62,9 +62,9 @@ async function sceneStills(width, height) {
   const quiet = [{ left: width * 0.18, right: width * 0.82, top: height * 0.12, bottom: height * 0.46, hush: 1 }];
   const pictures = {};
   for (const [name, [scene, view, dawn]] of Object.entries(stills)) {
-    const painter = new Painter([{ scene: (await load(`scenes/${scene}`))[scene], view, dawn }], data, () => {});
+    const painter = new Painter({ scene: (await load(`scenes/${scene}`))[scene], view, dawn }, data, () => {});
     painter.fit(width, height);
-    painter.paint({ stop: 0, mixed: 0, time: 20, dt: 0, quiet });
+    painter.paint({ time: 20, dt: 0, quiet });
     pictures[name] = painter.canvas.toDataURL('image/webp', 1);
   }
   return pictures;

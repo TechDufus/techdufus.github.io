@@ -1,18 +1,15 @@
 ---
 /**
- * The horizon, end to end: his range, one land per product, the lab, and back home to the writing.
- * The words are ordinary sections. With script, WebGL and motion they stick while the land holds
- * still and clear while it travels (src/lib/land/travel.ts); without, each stands on its own still.
+ * One picture a screen: his range, a land for each product, the lab, and the writing. Ordinary
+ * sections that scroll like any page; each land comes up by itself when it is first in view.
  */
+import Land from '../components/land/Land.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { fmtDate, isoDate, linkProps } from '../components/ui/format';
 import { derived } from '../data/lab/rack';
 import { machines } from '../data/lab/servers';
 import { featuredProjects, homeCopy, siteMetadata } from '../data/site';
 import { getPostMetas } from '../lib/content';
-import { landData } from '../lib/land/data';
-import { day } from '../lib/land/shape';
-import '../components/land/journey.css';
 
 const LANDS = {
   'omp-cloud': { scene: 'clouds', x: '15%', y: '57svh', tallX: '25%', tallY: '38svh' },
@@ -30,20 +27,17 @@ const posts = await getPostMetas();
 const picks = PICKS.map((slug) => posts.find((post) => post.slug === slug)).filter((post) => post !== undefined);
 const shown = [...new Set([posts[0], ...picks])].slice(0, 3).sort((a, b) => a.date.getTime() - b.date.getTime());
 
-const land = await landData();
 const cores = machines.reduce((sum, machine) => sum + machine.cores, 0);
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const machineCount = words[machines.length] ?? machines.length;
-const still = (name: string) => `--still:url(/img/land/${name}.webp);--still-tall:url(/img/land/${name}-tall.webp)`;
 ---
 
 <BaseLayout title={siteMetadata.role} description={homeCopy.metaDescription}>
-  <div class="horizon">
-    <div class="horizon__land" aria-hidden="true" data-land={JSON.stringify(land)}></div>
-
-    <section id="top" class="stop stop--first" data-scene="range" style={still('home')}>
+  <div class="stops">
+    <section id="top" class="stop stop--first">
+      <Land scene="range" still="home" />
       <div class="stop__view">
-        <h1 data-calm>I stopped being the operator.</h1>
+        <h1>I stopped being the operator.</h1>
         <ul class="names">
           {
             featuredProjects.map(({ id, name }) => (
@@ -59,10 +53,11 @@ const still = (name: string) => `--still:url(/img/land/${name}.webp);--still-tal
     <div id="work">
       {
         featuredProjects.map(({ id, name, tagline, start, needs }) => (
-          <section id={id} class="stop stop--thing" data-scene={LANDS[id].scene} style={`--c:var(--${id});${still(LANDS[id].scene)}`}>
-            <div class="stop__view">
-              <h2 data-calm>{name}</h2>
-              <p class="line" data-calm>{tagline}</p>
+          <section id={id} class="stop stop--thing" style={`--c:var(--${id})`}>
+            <Land scene={LANDS[id].scene} />
+            <div class="stop__view" data-enter>
+              <h2>{name}</h2>
+              <p class="line">{tagline}</p>
               {'command' in start ? (
                 <>
                   <button class="do" type="button" data-copy={start.command}>{start.label}</button>
@@ -71,24 +66,26 @@ const still = (name: string) => `--still:url(/img/land/${name}.webp);--still-tal
               ) : (
                 <a class="do" {...linkProps(start.href)}>{start.label}</a>
               )}
-              <p class="needs" data-calm>{needs}</p>
+              <p class="needs">{needs}</p>
             </div>
           </section>
         ))
       }
     </div>
 
-    <section id="lab" class="stop" data-scene="racks" style={still('racks')}>
-      <div class="stop__view">
-        <h2 data-calm>{derived.uUsed}U used, {derived.uFree}U waiting for a bad idea.</h2>
-        <p class="line" data-calm>One cabinet, {machineCount} machines, {cores} cores.</p>
+    <section id="lab" class="stop">
+      <Land scene="racks" />
+      <div class="stop__view" data-enter>
+        <h2>{derived.uUsed}U used, {derived.uFree}U waiting for a bad idea.</h2>
+        <p class="line">One cabinet, {machineCount} machines, {cores} cores.</p>
         <a class="do" href="/lab/">See the lab</a>
       </div>
     </section>
 
-    <section id="writing" class="stop stop--last" data-scene="range" data-view={JSON.stringify(shown.map((post) => day(isoDate(post.date))))} style={still('trio')}>
-      <div class="stop__view">
-        <h2 data-calm>I write down what actually worked.</h2>
+    <section id="writing" class="stop stop--last">
+      <Land scene="range" focus={shown.map((post) => isoDate(post.date))} dawn />
+      <div class="stop__view" data-enter>
+        <h2>I write down what actually worked.</h2>
         <a class="go" href="/blog/" data-calm>All writing</a>
         <ul class="posts">
           {
@@ -107,16 +104,16 @@ const still = (name: string) => `--still:url(/img/land/${name}.webp);--still-tal
   </div>
 
   <script>
-    import '../lib/land/travel';
+    import '../scripts/enter';
   </script>
 </BaseLayout>
 
 <style>
-  .horizon { position: relative; isolation: isolate; margin-top: calc(-1 * var(--nav-h)); text-align: center; }
-  .horizon__land { display: none; pointer-events: none; }
-  .horizon__land :global(canvas) { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; }
-  .stop { background: var(--still) 50% 100% / cover no-repeat; image-rendering: pixelated; }
-  .stop--first { background-size: 100% 100%; }
+  :global(html) { scroll-padding-top: 0; }
+  .stops { margin-top: calc(-1 * var(--nav-h)); text-align: center; }
+  .stop { position: relative; isolation: isolate; }
+  /* This still has the streams in it, and they have to end at the names. */
+  .stop--first :global(.land__still) { background-size: 100% 100%; }
   .stop__view { position: relative; min-height: 100svh; padding: max(12svh, var(--nav-h) + 12px) var(--gutter) 34svh; }
 
   h1, h2 { font: 800 min(6.9vw, 13svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; text-wrap: balance; }
@@ -132,20 +129,20 @@ const still = (name: string) => `--still:url(/img/land/${name}.webp);--still-tal
   .names a:hover { color: var(--ink); }
 
   .stop--last .go { margin-top: 14px; }
-  .posts li { position: absolute; top: 43svh; left: var(--x); width: 26vw; transform: translateX(-50%); }
+  .posts { position: absolute; inset: 43svh 0 auto; }
+  .posts li { position: absolute; left: var(--x); width: 26vw; transform: translateX(-50%); }
   .posts a { display: inline-block; font: 700 clamp(1.25rem, 1.6vw, 2rem)/1.12 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
   .posts a:hover { color: var(--accent); }
   time { display: block; margin-bottom: 8px; font: 400 .875rem/1.4 var(--font-mono); letter-spacing: 0; color: var(--muted); }
 
   @media (max-width: 700px) {
-    .stop { background-image: var(--still-tall); }
     h1 { font-size: min(18vw, 11svh); white-space: normal; }
     h2 { font-size: min(13vw, 8.5svh); }
     .stop--thing h2 { font-size: min(19vw, 14svh); }
     .line { margin-top: 18px; }
     .do { margin-top: 22px; }
     .names a { left: var(--tall-x); top: var(--tall-y); padding: 9px 6px; font-size: min(7vw, 30px); }
-    .posts { display: grid; justify-items: center; gap: 6px; margin-top: 12px; }
+    .posts { position: static; display: grid; justify-items: center; gap: 6px; margin-top: 12px; }
     .posts li { position: static; width: auto; transform: none; }
     .posts a { padding-block: 5px; font-size: 1.1875rem; }
     time { margin-bottom: 2px; }

@@ -40,13 +40,13 @@ export const spires: Scene = {
     for (int i = 0; i < 3; i++) {
       vec4 q = tall ? (i == 0 ? vec4(.35, .4, .04, .06) : i == 1 ? vec4(.68, .455, .03, .048) : vec4(.52, .34, .018, .03))
         : i == 0 ? vec4(.175, .67, .062, .1) : i == 1 ? vec4(.825, .78, .05, .085) : vec4(.15, .87, .03, .05);
-      float fi = float(i), up = smoothstep(.1 + fi * .08, .9, here), wide = q.z * H;
+      float fi = float(i), up = smoothstep(.1 + fi * .08, .9, wake), wide = q.z * H;
       vec2 z = floor(p - vec2(q.x * size.x, q.y * H * mix(.45, 1., up) + sin(time * .5 + fi * 1.7) * H * .006));
       float t = -z.y / (q.w * H);
       if (t < 0. || t > 1.) continue;
       float reach = wide * pow(1. - t, .8) * (1. + .3 * (noise(vec2(z.x / (4. * m), fi), 70) - .5));
       if (abs(z.x) > reach || rnd(c, 71) > up * 3.) continue;
-      r = s; v = -z.y < 1.6 * m ? 5.6 : z.x > reach - 1.5 * m ? (t < .4 ? 5. : 3.) : z.x > wide * .1 ? 4. - t * 1.4 : 2.5 - t;
+      r = 0; v = -z.y < 1.6 * m ? 5.6 : z.x > reach - 1.5 * m ? (t < .4 ? 5. : 3.) : z.x > wide * .1 ? 4. - t * 1.4 : 2.5 - t;
       v *= mix(k, 1., .85);
     }`
 };
