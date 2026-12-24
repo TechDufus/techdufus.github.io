@@ -99,7 +99,7 @@ export type Placement =
   /**
    * Standing on a shelf; `x` is mm from the shelf's left edge to the item's left side, seen from the
    * front. `atop`: it stands on that item instead of on the tray. `back`: mm further back than the
-   * rest (tucked behind its neighbours).
+   * rest.
    */
   | { kind: 'shelf'; shelf: ShelfId; x: number; atop?: DeviceId; back?: number }
   /** Outside the cabinet, off the sheet. */

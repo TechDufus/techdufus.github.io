@@ -182,18 +182,19 @@ export const devices: Device[] = [
     short: 'PoE injector',
     model: 'PoE injector',
     role: 'network',
-    placement: { kind: 'shelf', shelf: 'top-shelf', x: 403, back: 100 },
-    body: { w: 60, h: 32, d: 110 },
+    placement: { kind: 'shelf', shelf: 'top-shelf', x: 425, back: 100 },
+    // Not measured. It stands in the 42 mm between the t540 and the bracket, so it can't be much wider.
+    body: { w: 35, h: 32, d: 110 },
     ports: [
       { group: 'LAN in', count: 1, kind: 'RJ45', face: 'front' },
       { group: 'PoE out', count: 1, kind: 'RJ45', face: 'front' }
     ],
     panels: {
       front: {
-        frame: 'Port end, 60 × 32 mm.',
+        frame: 'Port end, 35 × 32 mm.',
         zones: [
-          { id: 'lan', label: 'LAN in', kind: 'port', x0: 0.12, x1: 0.46, y0: 0.34, y1: 0.86 },
-          { id: 'poe', label: 'PoE out', kind: 'port', x0: 0.54, x1: 0.88, y0: 0.34, y1: 0.86 }
+          { id: 'lan', label: 'LAN in', kind: 'port', x0: 0.09, x1: 0.46, y0: 0.42, y1: 0.8 },
+          { id: 'poe', label: 'PoE out', kind: 'port', x0: 0.54, x1: 0.91, y0: 0.42, y1: 0.8 }
         ]
       }
     },
@@ -563,6 +564,15 @@ export const rackDevices: RackDevice[] = devices.filter(isRack).sort((a, b) => a
 /** What stands on a shelf, left to right. */
 export const shelfItems = (shelf: ShelfId): ShelfDevice[] =>
   devices.filter(isShelf).filter((d) => d.placement.shelf === shelf).sort((a, b) => a.placement.x - b.placement.x);
+
+/* Two things can't stand in the same place on a shelf. */
+for (const a of devices.filter(isShelf)) {
+  for (const b of shelfItems(a.placement.shelf)) {
+    if (a === b || a.placement.atop !== b.placement.atop) continue;
+    const across = b.placement.x - a.placement.x, behind = (b.placement.back ?? 0) - (a.placement.back ?? 0);
+    if (across >= 0 && across < a.body.w && behind < a.body.d && -behind < b.body.d) throw new Error(`rack.ts: ${b.id} stands inside ${a.id}`);
+  }
+}
 
 /** Every U from 1 to the last, as runs: each racked device, and the empty space between them. */
 export const uMap: USpan[] = (() => {

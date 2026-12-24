@@ -294,10 +294,11 @@ coordinates.
   `top ≤ bottom`. Load-time checks in `rack.ts` throw on: a duplicate id; a racked device whose
   `card.kind` doesn't end with its U label (`'NAS · U8–9'`, en dash); overlapping U ranges; a
   non-shelf device missing from `listed` (the `/lab/` names and Sheet 01's schedule). Shelf items use
-  `{ kind: 'shelf', shelf, x }` (mm from the shelf's left edge; nothing checks overlaps), plus
+  `{ kind: 'shelf', shelf, x }` (mm from the shelf's left edge; it throws when two things stand in
+  the same place), plus
   `atop: '<id>'` when the thing stands on another shelf item instead of on the tray (the Pi and
-  the ONT on the thin client) and `back: <mm>` when it is tucked behind its neighbours (the PoE
-  injector). `links` are documented links only; NEVER render a link's `port`. A machine that runs
+  the ONT on the thin client) and `back: <mm>` when it is set further back than its neighbours (the
+  PoE injector). `links` are documented links only; NEVER render a link's `port`. A machine that runs
   things also gets a row in `servers.ts` and `sheetHref: '/lab/servers/'`. A device on the rails
   changes the lit units in the land: redraw the pictures ("The still pictures and share cards").
 
@@ -379,7 +380,7 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
 - The top shelf, left to right: the Mac mini, a spare HP thin client lying flat with the Pi and
   the ONT on it, and the PoE injector tucked in at the right end. A thing with something on it
   (`covered` in `model.ts`) gets its isometric balloon in the left column, pointing at its front;
-  a tucked-back thing's leader lands on the end that shows (`showsAt`).
+  the leader of a thing set back lands on the end clear of what hangs over it (`showsAt`).
 - The rear view has 12 particles, the limit: a new link takes one from another. Its two runs
   down to the servers use the inner cable lanes (lane 0 the R730-2, lane 1 the R730; the R730's
   run crosses the R730-2's lane once, unavoidably); the runs up

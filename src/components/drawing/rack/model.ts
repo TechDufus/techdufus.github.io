@@ -97,7 +97,7 @@ export type Slot = {
   on?: DeviceId;
   /** the thing on that shelf it stands on top of, if any */
   atop?: DeviceId;
-  /** tucked behind its neighbours on the shelf */
+  /** set further back on the shelf than its neighbours */
   back?: boolean;
 };
 
@@ -117,7 +117,7 @@ function slotOf(d: Device): Slot {
   if (d.placement.kind === 'shelf') {
     const p = d.placement;
     const sh = slotOf(device(p.shelf));
-    // on the tray, or on top of another thing that is; `back` tucks it behind its neighbours
+    // on the tray, or on top of another thing that is; `back` sets it further back than its neighbours
     const base = p.atop ? slotOf(device(p.atop)).body : sh.body;
     const y = base.y + base.h;
     const z = ON_SHELF_Z + (p.back ?? 0);
@@ -175,8 +175,8 @@ export const fromTop = (list: Slot[]): Slot[] => {
 };
 /** Things with something standing on them: their tops are hidden, so a balloon points at their front instead. */
 export const covered = new Set(slots.map((s) => s.atop).filter((id): id is DeviceId => !!id));
-/** Where a balloon's leader meets a shelf thing's face, across its width: the middle, or the end that shows when it's tucked behind. */
-export const showsAt = (s: Slot): number => s.faceX + s.faceW * (s.back ? 0.9 : 0.5);
+/** Where a balloon's leader meets a shelf thing's face, across its width: the middle, or for a thing set back, the end clear of what hangs over it. */
+export const showsAt = (s: Slot): number => s.faceX + s.faceW * (s.back ? 0.83 : 0.5);
 export const slotOf$ = (id: DeviceId): Slot => {
   const s = slots.find((x) => x.dev.id === id);
   if (!s) throw new Error(`rack model: ${id} is not in the cabinet`);

@@ -51,7 +51,7 @@ if (kind === 'cabinet') {
     thin += rr(x - 8, 0, 16, Y(cut)) + rr(x - 8, Y(resume), 16, H - Y(resume));
     thin += `M${r1(x - 14)} ${r1(brk)}h8l3 -6l4 12l3 -6h8`;
   }
-  // (the PoE injector is tucked behind the thin client: at this size it's left out)
+  // (the PoE injector is too small to read at this size, so it's left out)
   for (const id of ['top-shelf', 'mini', 't540', 'rpi-4b', 'ont', 'unas-pro-8', 'udm-pro', 'r730', 'r730-2'] as const) {
     const s = slotOf$(id);
     if (id === 'top-shelf') {
