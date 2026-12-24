@@ -135,11 +135,8 @@ export type ShelfDevice = Device & { placement: Extract<Placement, { kind: 'shel
 /** Link ends that aren't devices on these sheets. */
 export type OffSheetId = 'isp';
 
-export type Endpoint = {
-  device: DeviceId | OffSheetId;
-  /** Omitted when the port isn't recorded. */
-  port?: string;
-};
+/** One end of a cable: the device, never which port. This repo is public. */
+export type Endpoint = { device: DeviceId | OffSheetId };
 
 export type Link = {
   id: string;
@@ -179,7 +176,7 @@ export type Cabinet = {
 export type USpan = { u: URange; device?: DeviceId };
 
 /* ---------------------------------------------------------------------------------------------
- * Sheet 02A · The R730, as built
+ * Sheet 02A · The R730
  * ------------------------------------------------------------------------------------------ */
 
 export type PoolId = 'rpool' | 'fast' | 'bulk';

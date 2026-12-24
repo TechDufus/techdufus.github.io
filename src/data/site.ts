@@ -72,7 +72,8 @@ const ph = (value: string) => `<span class="ph">${value}</span>`;
 
 /** Drafts for a paid side. No page renders them: build the pages when real names and prices exist. */
 export const business: {
-  enabled: boolean;
+  /** Typed as `false`: turning it on means changing the type too, once names and prices are real. */
+  enabled: false;
   companyName: string;
   appName: string;
   appHref: '/app/';
@@ -533,13 +534,11 @@ type LabDrawing = { no: string; title: string; href: string; note: string; thumb
  */
 export const labSpec: {
   lastRevised: 'Dec 2026';
-  lastRevisedIso: '2026-12';
-  status: 'Rebuilt';
   setupHref: string;
   /** The three drawing sheets. */
   drawings: { sheets: LabDrawing[] };
-  /** Newest first. `cta` is the link text (default "Read the post"). */
-  changelog: { date: string; title: string; href?: string; note?: string; cta?: string }[];
+  /** Newest first. */
+  changelog: { date: string; title: string; href?: string; note?: string }[];
   workstation: {
     specs: LabSpecRow[];
     keyboard: { name: string; layout: string; configHref: string };
@@ -547,8 +546,6 @@ export const labSpec: {
   };
 } = {
   lastRevised: 'Dec 2026',
-  lastRevisedIso: '2026-12',
-  status: 'Rebuilt',
   setupHref: '/docs/setup/',
   drawings: {
     sheets: [
@@ -580,8 +577,7 @@ export const labSpec: {
       date: '2026-12-21',
       title: 'GitHub runner → vibemon cluster',
       href: '/lab/stack/',
-      note: 'CI runs on a vibemon cluster now: a VM on each server, plus the Mac mini for macOS jobs. Every job gets a fresh VM, and it’s gone when the job is.',
-      cta: 'See the stack'
+      note: 'CI runs on a vibemon cluster now: a VM on each server, plus the Mac mini for macOS jobs. Every job gets a fresh VM, and it’s gone when the job is.'
     },
     {
       date: '2026-11-30',
@@ -592,106 +588,91 @@ export const labSpec: {
       date: '2026-11-26',
       title: 'A local LLM',
       href: '/lab/r730-2/',
-      note: 'The R730-2’s RTX 3060 has a job: running Inkling 2 Mini, in a VM of its own. Six of the R730’s memory sticks moved over with it.',
-      cta: 'See the sheet'
+      note: 'The R730-2’s RTX 3060 has a job: running Inkling 2 Mini, in a VM of its own. Six of the R730’s memory sticks moved over with it.'
     },
     {
       date: '2026-11-12',
       title: 'R430 → R730-2',
       href: '/lab/r730-2/',
-      note: 'A second R730 took the R430’s place, RAM and SSDs. My desktop lives in a VM on it now, so the PC on my desk can sleep.',
-      cta: 'See the sheet'
+      note: 'A second R730 took the R430’s place, RAM and SSDs. My desktop lives in a VM on it now, so the PC on my desk can sleep.'
     },
     {
       date: '2026-11-09',
       title: 'robomp',
       href: '/lab/stack/',
-      note: 'The omp (oh-my-pi) bot is up. It triages issues on my personal projects and opens fix PRs, from a VM of its own on the new server.',
-      cta: 'See the stack'
+      note: 'The omp (oh-my-pi) bot is up. It triages issues on my personal projects and opens fix PRs, from a VM of its own on the new server.'
     },
     {
       date: '2026-11-08',
       title: 'One Proxmox host → two',
       href: '/lab/rack/',
-      note: 'A Dell R430 joined the R730 in one Proxmox cluster, and the Pi breaks ties between them. It took the R730’s two spare SSDs for its boot pool.',
-      cta: 'See the cabinet'
+      note: 'A Dell R430 joined the R730 in one Proxmox cluster, and the Pi breaks ties between them. It took the R730’s two spare SSDs for its boot pool.'
     },
     {
       date: '2026-11-08',
       title: 'Plex, Seerr, Radarr, Sonarr',
       href: '/lab/stack/',
-      note: 'Movies and TV off the NAS, and a place to ask for more.',
-      cta: 'See the stack'
+      note: 'Movies and TV off the NAS, and a place to ask for more.'
     },
     {
       date: '2026-10-30',
       title: 'Dash',
       href: '/lab/stack/',
-      note: 'My homelab mission control runs in the cluster now: one screen over Proxmox, Kubernetes and Flux.',
-      cta: 'See the stack'
+      note: 'My homelab mission control runs in the cluster now: one screen over Proxmox, Kubernetes and Flux.'
     },
     {
       date: '2026-10-21',
       title: 'omp-cloud',
       href: '/lab/stack/',
-      note: 'omp-cloud got a VM of its own, so its cloud agents have somewhere to live.',
-      cta: 'See the stack'
+      note: 'omp-cloud got a VM of its own, so its cloud agents have somewhere to live.'
     },
     {
       date: '2026-10-08',
       title: 'NFS CSI',
       href: '/lab/stack/',
-      note: 'The cluster can carve volumes out of the UNAS over NFS now. Big or shared files go there; everything else stays on fast.',
-      cta: 'See the stack'
+      note: 'The cluster can carve volumes out of the UNAS over NFS now. Big or shared files go there; everything else stays on fast.'
     },
     {
       date: '2026-10-03',
       title: 'CloudNativePG, RustFS',
       href: '/lab/stack/',
-      note: 'Postgres for the apps that want one, and an S3 store inside the cluster for its backups.',
-      cta: 'See the stack'
+      note: 'Postgres for the apps that want one, and an S3 store inside the cluster for its backups.'
     },
     {
       date: '2026-10-02',
       title: 'R720xd → R730',
       href: '/lab/r730/',
-      note: 'Swapped the server for an R730: 64 threads, 512 GB of RAM, and a RAID card that does HBA mode on its own. Then rebuilt the whole cluster on it from git.',
-      cta: 'See the server'
+      note: 'Swapped the server for an R730: 64 threads, 512 GB of RAM, and a RAID card that does HBA mode on its own. Then rebuilt the whole cluster on it from git.'
     },
     {
       date: '2026-10-02',
       title: 'A registry, a GitHub runner',
       href: '/lab/stack/',
-      note: 'Zot keeps my container images in the lab, and a runner VM builds them.',
-      cta: 'See the stack'
+      note: 'Zot keeps my container images in the lab, and a runner VM builds them.'
     },
     {
       date: '2026-09-30',
       title: 'Homepage, Gatus',
       href: '/lab/stack/',
-      note: 'A start page for the lab, a status page that checks it, and alerts that finally reach my phone.',
-      cta: 'See the stack'
+      note: 'A start page for the lab, a status page that checks it, and alerts that finally reach my phone.'
     },
     {
       date: '2026-09-29',
       title: 'kubectl top → Grafana',
       href: '/lab/stack/',
-      note: 'Metrics and logs land in VictoriaMetrics and VictoriaLogs now, and Grafana draws them. The alert rules run too, but nothing pages me yet. On purpose.',
-      cta: 'See the stack'
+      note: 'Metrics and logs land in VictoriaMetrics and VictoriaLogs now, and Grafana draws them. The alert rules run too, but nothing pages me yet. On purpose.'
     },
     {
       date: '2026-09-29',
       title: 'Real HTTPS, first app',
       href: '/lab/stack/',
-      note: 'Apps on my network get proper HTTPS now: cert-manager fetches the certificates and Cilium serves them. First one in: Headlamp, a web UI for the cluster.',
-      cta: 'See the stack'
+      note: 'Apps on my network get proper HTTPS now: cert-manager fetches the certificates and Cilium serves them. First one in: Headlamp, a web UI for the cluster.'
     },
     {
       date: '2026-09-29',
       title: 'Talos cluster, Flux and friends',
       href: '/lab/stack/',
-      note: 'Three Talos VMs on Proxmox, built with OpenTofu. Cilium runs the network, and Flux runs the cluster from git.',
-      cta: 'See the stack'
+      note: 'Three Talos VMs on Proxmox, built with OpenTofu. Cilium runs the network, and Flux runs the cluster from git.'
     },
     {
       date: '2026-09-28',
@@ -703,15 +684,13 @@ export const labSpec: {
       date: '2026-02-20',
       title: 'Cloudflare Tunnels → Tailscale Operator',
       href: '/blog/i-deleted-my-cloudflare-tunnels-tailscale-operator-homelab-k8s/',
-      note: 'Swapped Cloudflare Tunnels for the Tailscale Kubernetes Operator, so a new service is one YAML file in git.',
-      cta: 'Read the write-up'
+      note: 'Swapped Cloudflare Tunnels for the Tailscale Kubernetes Operator, so a new service is one YAML file in git.'
     },
     {
       date: '2025-06-30',
       title: 'Talos Kubernetes on Proxmox, with Terraform',
       href: '/blog/building-a-talos-kubernetes-homelab-on-proxmox-with-terraform/',
-      note: 'An immutable, Kubernetes-only OS on Proxmox, built end to end with Terraform.',
-      cta: 'Read the build log'
+      note: 'An immutable, Kubernetes-only OS on Proxmox, built end to end with Terraform.'
     }
   ],
   workstation: {

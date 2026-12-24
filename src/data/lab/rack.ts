@@ -220,8 +220,8 @@ export const devices: Device[] = [
     body: { w: 442.4, h: 87.4, d: 480 },
     earsWidth: 482.6,
     ports: [
-      { group: '10 GbE (port 1)', count: 1, kind: 'RJ45', speed: '10 GbE', face: 'rear' },
-      { group: 'SFP+ (ports 2–3)', count: 2, kind: 'SFP+', speed: '10 GbE', face: 'rear' },
+      { group: '10 GbE', count: 1, kind: 'RJ45', speed: '10 GbE', face: 'rear' },
+      { group: 'SFP+', count: 2, kind: 'SFP+', speed: '10 GbE', face: 'rear' },
       { group: 'Power', count: 2, kind: 'AC inlet (PSU modules)', face: 'rear' }
     ],
     panels: {
@@ -244,9 +244,9 @@ export const devices: Device[] = [
         frame: 'Rear face as seen from behind, 442.4 × 87.4 mm.',
         zones: [
           { id: 'm2', label: 'M.2 NVMe bays', kind: 'slot', x0: 0.04, x1: 0.217, y0: 0.17, y1: 0.49 },
-          { id: 'rj45', label: '10 GbE RJ45 (port 1)', kind: 'port', x0: 0.037, x1: 0.075, y0: 0.75, y1: 0.89 },
-          { id: 'sfp-2', label: 'SFP+ port 2', kind: 'port', x0: 0.082, x1: 0.115, y0: 0.77, y1: 0.9 },
-          { id: 'sfp-3', label: 'SFP+ port 3', kind: 'port', x0: 0.123, x1: 0.156, y0: 0.77, y1: 0.9 },
+          { id: 'rj45', label: '10 GbE RJ45', kind: 'port', x0: 0.037, x1: 0.075, y0: 0.75, y1: 0.89 },
+          { id: 'sfp-2', label: 'SFP+', kind: 'port', x0: 0.082, x1: 0.115, y0: 0.77, y1: 0.9 },
+          { id: 'sfp-3', label: 'SFP+', kind: 'port', x0: 0.123, x1: 0.156, y0: 0.77, y1: 0.9 },
           { id: 'fan-1', label: 'Fan', kind: 'fan', x0: 0.247, x1: 0.399, y0: 0.09, y1: 0.88 },
           { id: 'fan-2', label: 'Fan', kind: 'fan', x0: 0.422, x1: 0.576, y0: 0.09, y1: 0.88 },
           { id: 'psu-1', label: 'PSU 1', kind: 'psu', x0: 0.613, x1: 0.786, y0: 0.5, y1: 0.99 },
@@ -271,10 +271,10 @@ export const devices: Device[] = [
     body: { w: 442.4, h: 43.7, d: 285.6 },
     earsWidth: 482.6,
     ports: [
-      { group: 'LAN (ports 1–8)', count: 8, kind: 'RJ45', speed: '1 GbE', face: 'front' },
-      { group: 'WAN (port 9)', count: 1, kind: 'RJ45', speed: '1 GbE', face: 'front' },
-      { group: 'WAN (port 10, SFP+)', count: 1, kind: 'SFP+', speed: '10 GbE', face: 'front' },
-      { group: 'LAN (port 11, SFP+)', count: 1, kind: 'SFP+', speed: '10 GbE', face: 'front' },
+      { group: 'LAN', count: 8, kind: 'RJ45', speed: '1 GbE', face: 'front' },
+      { group: 'WAN', count: 1, kind: 'RJ45', speed: '1 GbE', face: 'front' },
+      { group: 'WAN, SFP+', count: 1, kind: 'SFP+', speed: '10 GbE', face: 'front' },
+      { group: 'LAN, SFP+', count: 1, kind: 'SFP+', speed: '10 GbE', face: 'front' },
       { group: 'Power', count: 1, kind: 'AC inlet', face: 'rear' },
       { group: 'Redundant power', count: 1, kind: 'DC input', face: 'rear' }
     ],
@@ -291,8 +291,8 @@ export const devices: Device[] = [
           { id: 'lan-top', label: 'LAN 1 · 3 · 5 · 7', kind: 'port', x0: 0.697, x1: 0.843, y0: 0.19, y1: 0.48 },
           { id: 'lan-bottom', label: 'LAN 2 · 4 · 6 · 8', kind: 'port', x0: 0.697, x1: 0.843, y0: 0.52, y1: 0.81 },
           { id: 'wan-9', label: 'WAN 9 (RJ45)', kind: 'port', x0: 0.872, x1: 0.917, y0: 0.47, y1: 0.81 },
-          { id: 'sfp-10', label: 'Port 10 · SFP+ WAN', kind: 'port', x0: 0.919, x1: 0.954, y0: 0.19, y1: 0.47 },
-          { id: 'sfp-11', label: 'Port 11 · SFP+ LAN', kind: 'port', x0: 0.919, x1: 0.954, y0: 0.53, y1: 0.81 },
+          { id: 'sfp-10', label: 'SFP+ WAN', kind: 'port', x0: 0.919, x1: 0.954, y0: 0.19, y1: 0.47 },
+          { id: 'sfp-11', label: 'SFP+ LAN', kind: 'port', x0: 0.919, x1: 0.954, y0: 0.53, y1: 0.81 },
           { id: 'reset', label: 'Reset', kind: 'button', x0: 0.966, x1: 0.972, y0: 0.86, y1: 0.92 }
         ]
       },
@@ -329,7 +329,7 @@ export const devices: Device[] = [
     ports: [
       { group: 'VGA (front)', count: 1, kind: 'DB-15 VGA', face: 'front' },
       { group: 'USB (front)', count: 2, kind: 'USB-A', speed: 'USB 2.0', face: 'front' },
-      { group: 'NIC ports 1–4', count: 4, kind: 'RJ45', speed: '10 GbE', face: 'rear' },
+      { group: 'NIC', count: 4, kind: 'RJ45', speed: '10 GbE', face: 'rear' },
       { group: 'iDRAC port', count: 1, kind: 'RJ45', face: 'rear' },
       { group: 'Serial', count: 1, kind: 'DB-9', face: 'rear' },
       { group: 'VGA (rear)', count: 1, kind: 'DB-15 VGA', face: 'rear' },
@@ -411,7 +411,7 @@ export const devices: Device[] = [
     ports: [
       { group: 'VGA (front)', count: 1, kind: 'DB-15 VGA', face: 'front' },
       { group: 'USB (front)', count: 2, kind: 'USB-A', speed: 'USB 2.0', face: 'front' },
-      { group: 'NIC ports 1–4', count: 4, kind: 'RJ45', speed: '1 GbE', face: 'rear' },
+      { group: 'NIC', count: 4, kind: 'RJ45', speed: '1 GbE', face: 'rear' },
       { group: 'iDRAC port', count: 1, kind: 'RJ45', face: 'rear' },
       { group: 'Serial', count: 1, kind: 'DB-9', face: 'rear' },
       { group: 'VGA (rear)', count: 1, kind: 'DB-15 VGA', face: 'rear' },
@@ -594,53 +594,53 @@ export const uMap: USpan[] = (() => {
   return spans;
 })();
 
-/** Documented links only. */
+/** Documented links only: which box, never which port. */
 export const links: Link[] = [
   {
     id: 'gw-pi',
-    from: { device: 'udm-pro', port: 'Port 2' },
-    to: { device: 'rpi-4b', port: 'Ethernet' },
+    from: { device: 'udm-pro' },
+    to: { device: 'rpi-4b' },
     speed: '1 GbE',
     medium: 'copper'
   },
   {
     id: 'gw-server',
-    from: { device: 'udm-pro', port: 'Port 3' },
-    to: { device: 'r730', port: 'NIC 1' },
+    from: { device: 'udm-pro' },
+    to: { device: 'r730' },
     speed: '1 GbE',
     medium: 'copper'
   },
   {
     id: 'gw-r730-2',
-    from: { device: 'udm-pro', port: 'Port 8' },
-    to: { device: 'r730-2', port: 'NIC 1' },
+    from: { device: 'udm-pro' },
+    to: { device: 'r730-2' },
     speed: '1 GbE',
     medium: 'copper'
   },
   {
     id: 'gw-mini',
-    from: { device: 'udm-pro', port: 'Port 6' },
-    to: { device: 'mini', port: 'Ethernet' },
+    from: { device: 'udm-pro' },
+    to: { device: 'mini' },
     speed: '1 GbE',
     medium: 'copper'
   },
   {
     id: 'gw-nas',
-    from: { device: 'udm-pro', port: 'Port 11 · SFP+ LAN' },
-    to: { device: 'unas-pro-8', port: 'SFP+' },
+    from: { device: 'udm-pro' },
+    to: { device: 'unas-pro-8' },
     speed: '10 GbE',
     medium: 'sfp+'
   },
   {
     id: 'gw-ont',
-    from: { device: 'udm-pro', port: 'Port 9 · WAN' },
-    to: { device: 'ont', port: 'Ethernet' },
+    from: { device: 'udm-pro' },
+    to: { device: 'ont' },
     speed: '1 GbE',
     medium: 'copper'
   },
   {
     id: 'ont-isp',
-    from: { device: 'ont', port: 'Fiber' },
+    from: { device: 'ont' },
     to: { device: 'isp' },
     medium: 'fiber',
     offSheet: true
@@ -648,13 +648,13 @@ export const links: Link[] = [
   {
     id: 'gw-injector',
     from: { device: 'udm-pro' },
-    to: { device: 'poe-injector', port: 'LAN in' },
+    to: { device: 'poe-injector' },
     medium: 'copper'
   },
   {
     id: 'injector-ap',
-    from: { device: 'poe-injector', port: 'PoE out' },
-    to: { device: 'u7-pro', port: 'Uplink' },
+    from: { device: 'poe-injector' },
+    to: { device: 'u7-pro' },
     medium: 'poe',
     offSheet: true
   }

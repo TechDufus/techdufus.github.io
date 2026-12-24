@@ -132,7 +132,7 @@ const controllerCard: Card = {
 
 /** The one cable: the documented link to the gateway in ./rack.ts. */
 const uplink = links.find((l) => l.to.device === 'r730-2');
-if (!uplink?.from.port || !uplink.to.port) throw new Error('r730-2.ts: no gateway link to the R730-2 in rack.ts');
+if (!uplink?.speed) throw new Error('r730-2.ts: rack.ts has no gateway link to the R730-2, or not its speed');
 
 const nicsCard: Card = {
   title: '4 × 1 GbE',
@@ -197,7 +197,7 @@ export const r7302 = {
   drives,
   pools,
   gpu: { slot: 4, zone: 'gpu', card: gpuCard },
-  nics: { ports: 4, speed: '1 GbE', cabled: 1, uplink: { nic: uplink.to.port, port: uplink.from.port, speed: uplink.speed ?? '' }, card: nicsCard },
+  nics: { ports: 4, speed: '1 GbE', cabled: 1, uplink: uplink.speed, card: nicsCard },
   psus: { count: 2, card: psusCard },
   fans: { count: 6, card: fansCard },
   dims: { body: dev.body satisfies Mm, earsWidth: dev.earsWidth },

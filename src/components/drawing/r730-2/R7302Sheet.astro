@@ -109,7 +109,6 @@ const gz = rz('gpu'), blank2 = rz('blank-2'), handle = rz('handle');
 const riser2 = { x0: gz.x, x1: gz.x + gz.w, y0: gz.y, y1: handle.y + handle.h };
 const box = (r: { x0: number; x1: number; y0: number; y1: number }, pad = 2) => R(...rr(r.x0 - pad, r.y0 - pad), s * (r.x1 - r.x0 + 2 * pad), s * (r.y1 - r.y0 + 2 * pad));
 const riser3 = rz('riser-3');
-const up = r7302.nics.uplink;
 
 /* ---------- Detail B: the cluster and the eight bays at 1:1.5, under the sheet's revision block ---------- */
 const SB = atScale(1, 1.5);
@@ -359,7 +358,7 @@ const desc =
     <text class="sv-s sv-ko" x={n(rr(riser3.x + riser3.w / 2, 0)[0])} y={n(rr(0, riser3.y + riser3.h / 2)[1] + 10)}>OUT</text>
     <g class="net-1g">
       <path class="ln-net" d={P([nicOut, [nicOut[0], 776]])} pathLength="1" />
-      <text class="txt-note" x={nicOut[0] - 6} y={772} text-anchor="end">TO THE GATEWAY · {up.speed}</text>
+      <text class="txt-note" x={nicOut[0] - 6} y={772} text-anchor="end">TO THE GATEWAY · {r7302.nics.uplink}</text>
     </g>
     <Balloon at={[rr((r1.x0 + r1.x1) / 2, 0)[0], 640]} n={NUM['riser-1']} to={rr((r1.x0 + r1.x1) / 2, r1.y0 + 3)} part="riser-1" />
     <Balloon at={[rr(gz.x + gz.w * 0.22, 0)[0], 640]} n={NUM['riser-2']} to={rr(gz.x + gz.w * 0.22, gz.y + 3)} part="riser-2" />
