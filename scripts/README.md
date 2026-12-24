@@ -19,7 +19,7 @@ npm run check:perf
 ```
 
 ### `land-stills.mjs`
-Draws the land's still pictures (`public/img/land/`), shown without JavaScript or WebGL and with reduced motion. Run it when a scene changes. Needs the dev server and Chromium.
+Draws the land's still pictures (`public/img/land/`), shown without JavaScript or WebGL. Run it when a scene changes. Needs a freshly started dev server and Chromium.
 
 ```bash
 node scripts/land-stills.mjs http://127.0.0.1:4321

@@ -1,5 +1,9 @@
-/** Brings every <Land> on the page to life: each wakes once, when it comes into view, and is drawn only while it is on screen. */
-import { context, Painter, program, textBoxes, type Quiet } from './engine';
+/**
+ * Brings every <Land> on the page to life, and the night behind them. A land wakes once, when it comes into
+ * view, and is drawn only while it is on screen. The night is always there.
+ */
+import { context, lost, Painter, program, textBoxes, type Box, type Quiet } from './engine';
+import { nightfall, reading, type NightFrame } from './night';
 import { POINTS, POUR, pourUniforms, type Stream } from './pour';
 import { spotlight } from './scenes/range';
 import { clamp, day, smooth, type LandData, type Scene, type View } from './shape';
@@ -16,21 +20,40 @@ type Place = { scene: string; view?: View; dawn?: number; data: LandData };
 
 /** Seconds a place takes to come up, and how much of it must be in view first. */
 const WAKE = 1.8, ENOUGH = 0.4;
+/** Milliseconds between frames. Nothing here moves fast, the night least of all. */
+const LAND = 30, NIGHT = 80;
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 // Where a page already ends on its own land the footer's is not displayed.
 const boxes = [...document.querySelectorAll<HTMLElement>('.land[data-place]')].filter((box) => box.clientWidth > 0);
 const drawn = new Set<(seconds: number, dt: number) => void>();
-let last = 0;
+let night: NightFrame | undefined;
+let last = 0, lastNight = 0;
 
-// Nothing here moves fast, so thirty frames a second is plenty.
 function tick(ms: number): void {
-  if (!drawn.size) { last = 0; return; }
-  requestAnimationFrame(tick);
-  if (ms - last < 30) return;
-  const dt = last ? Math.min(0.1, (ms - last) / 1000) : 0.03;
-  last = ms;
-  drawn.forEach((draw) => draw(ms / 1000, dt));
+  // With no land on screen there is no reason to wake for every frame.
+  if (drawn.size) requestAnimationFrame(tick);
+  else setTimeout(requestAnimationFrame, NIGHT - 8, tick);
+  if (drawn.size && ms - last >= LAND) {
+    const dt = Math.min(0.1, (ms - last) / 1000);
+    last = ms;
+    drawn.forEach((draw) => draw(ms / 1000, dt));
+  }
+  if (night && ms - lastNight >= NIGHT) {
+    night(ms / 1000, Math.min(0.25, (ms - lastNight) / 1000), still.matches);
+    lastNight = ms;
+  }
+}
+
+/** The night takes its colours from the one place a page is about, and its sparks from whatever pours there. */
+async function fall(): Promise<void> {
+  const box = document.querySelector<HTMLElement>('.night');
+  if (!box) return;
+  const places = new Set(boxes.filter((land) => !land.closest('footer')).map((land) => (JSON.parse(land.dataset.place!) as Place).scene));
+  const { ink } = await SCENES[places.size === 1 ? [...places][0] : 'range'](), [, , , low, mid, high] = ink.split(' ');
+  const poured = [...document.querySelectorAll<HTMLElement>('[data-stream]')].map((name) => name.dataset.stream!.split(' ')[0]);
+  night = nightfall(box, ink, poured.length === 4 ? poured : [mid, high, mid, low]);
+  lost.add(() => { night = undefined; box.remove(); });
 }
 
 async function settle(box: HTMLElement): Promise<void> {
@@ -40,7 +63,7 @@ async function settle(box: HTMLElement): Promise<void> {
   const words = [...(box.parentElement?.querySelectorAll('h1, h2, p, [data-calm]') ?? [])];
   const names = [...(box.parentElement?.querySelectorAll<HTMLElement>('[data-stream]') ?? [])];
   const pour = names.length ? program(POUR, POINTS) : undefined, hot = names.map(() => 0);
-  let quiet: Quiet[] = [], ends: Stream[] = [], seen = false, awake = false, wake = 0;
+  let quiet: Quiet[] = [], small: Box[] = [], ends: Stream[] = [], seen = false, awake = false, wake = 0;
 
   const draw = (time: number, dt: number) => {
     if (!awake) return;
@@ -51,7 +74,7 @@ async function settle(box: HTMLElement): Promise<void> {
     names.forEach((name, i) => { hot[i] += (+name.matches(':hover, :focus-visible') - hot[i]) * (1 - Math.exp(-dt / 0.12)); });
     if (!painter.canvas.isConnected) box.append(painter.canvas);
     painter.paint({
-      time, dt, quiet, wake,
+      time, dt, quiet, words: small, wake,
       extra: pour && { program: pour, count: Math.round(painter.W * 14 + painter.H * 6), set: pourUniforms(painter, ends, hot, smooth(clamp(wake * 1.7 - 0.7))) }
     });
   };
@@ -59,6 +82,8 @@ async function settle(box: HTMLElement): Promise<void> {
   function measure(): void {
     painter.fit(box.clientWidth, box.clientHeight);
     quiet = textBoxes(words, box).map((r) => ({ ...r, hush: 1 }));
+    const { left, top, bottom } = box.getBoundingClientRect(), x = left + scrollX, y = top + scrollY;
+    small = reading().filter((b) => b.bottom > y && b.top < bottom + scrollY).map((b) => ({ left: b.left - x, top: b.top - y, right: b.right - x, bottom: b.bottom - y }));
     ends = textBoxes(names, box).map((r, i) => ({
       x: (r.left + r.right) / 2 / painter.cell,
       y: painter.H - (painter.tall ? r.bottom + 6 : r.top - 8) / painter.cell,
@@ -72,10 +97,9 @@ async function settle(box: HTMLElement): Promise<void> {
   new IntersectionObserver(([entry]) => {
     seen = entry.isIntersecting;
     awake ||= entry.intersectionRatio >= ENOUGH;
-    if (still.matches) { once(); } else if (seen) {
-      if (!drawn.size) requestAnimationFrame(tick);
-      drawn.add(draw);
-    } else drawn.delete(draw);
+    if (still.matches) once();
+    else if (seen) drawn.add(draw);
+    else drawn.delete(draw);
   }, { threshold: [0, ENOUGH] }).observe(box);
   if (place.scene === 'range' && place.view === undefined) {
     document.addEventListener('land:light', (event) => {
@@ -89,6 +113,8 @@ async function settle(box: HTMLElement): Promise<void> {
 /** Made ready one at a time, what is on screen first, so none is still being built when it is scrolled to. */
 async function settleAll(): Promise<void> {
   const away = (box: HTMLElement) => Math.max(0, box.getBoundingClientRect().top - innerHeight, -box.getBoundingClientRect().bottom);
+  requestAnimationFrame(tick);
+  await fall().catch(console.error);
   for (const box of boxes.sort((a, b) => away(a) - away(b))) {
     await settle(box).catch((error) => { box.classList.add('land--still'); console.error(error); });
     await new Promise<void>((done) => ('requestIdleCallback' in window ? requestIdleCallback(() => done(), { timeout: 300 }) : setTimeout(done, 30)));

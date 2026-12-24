@@ -1,4 +1,4 @@
-// Renders the land's still pictures, for no script, no WebGL and reduced motion, into public/img/land/.
+// Renders the land's still pictures, for no script and no WebGL, into public/img/land/.
 // Run `npm run dev`, then: node scripts/land-stills.mjs [http://127.0.0.1:4321]   (CHROME=path to pick a browser)
 //
 // Run it again when a scene changes, or now and then so the stills catch up with new posts. A new

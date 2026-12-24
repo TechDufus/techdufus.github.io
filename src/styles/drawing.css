@@ -19,7 +19,7 @@
   --dwg-w-obj:1.6px;--dwg-w-frame:1.5px;--dwg-w-med:1.1px;--dwg-w-thin:.7px;
   --dwg-plot-dur:950ms;--dwg-plot-step:170ms;--dwg-plot-ms:2500;--dwg-replot-ms:1150;
   --dwg-pan-min:calc(var(--dwg-vw,1260)*.84px);--flow:var(--dwg-dim);
-  container:dwg/inline-size;margin:0;background:var(--dwg-paper);color:var(--dwg-text);
+  container:dwg/inline-size;margin:0;color:var(--dwg-text);
 }
 .dwg__stage,.dwg__view{position:relative}
 .dwg__stage{--pu:calc(100cqw/var(--dwg-vw,1260))}

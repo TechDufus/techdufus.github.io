@@ -86,6 +86,7 @@ const socialImage = resolveAbsolute(ogImage ?? siteMetadata.media.defaultSocialI
     <slot name="head" />
   </head>
   <body>
+    <div class="night" aria-hidden="true"></div>
     <Nav />
     <main id="main">
       <slot />

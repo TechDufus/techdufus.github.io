@@ -50,13 +50,16 @@ html {
 @keyframes lift { from { opacity: 0; translate: 0 28px; } }
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--ink);
   font: 400 1.125rem/1.65 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
+/* The sky every page stands under: src/lib/land/night.ts draws it. Nothing that fills the page may be opaque, or it hides this. */
+.night { position: fixed; z-index: -1; top: 0; left: 0; width: 100%; height: 100vh; overflow: hidden; pointer-events: none; }
+.night canvas { image-rendering: pixelated; }
+@media (forced-colors: active) { .night { display: none; } }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
@@ -143,7 +146,7 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(.2em); }
     --accent: #000; --accent-hi: #000; --accent-line: #777; --gold-light: #000; --gold-pale: #000;
   }
   body { font-size: 11pt; }
-  [data-site-nav], .foot, .land, .code-copy { display: none !important; }
+  [data-site-nav], .foot, .land, .night, .code-copy { display: none !important; }
   .opening { display: block !important; min-height: 0 !important; margin: 0 !important; text-align: left !important; }
   .opening__sky { display: block !important; justify-items: start !important; max-width: none !important; padding: 0 !important; }
   .opening h1 { max-width: none !important; margin-bottom: 8pt; font-size: 28pt !important; }
