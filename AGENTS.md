@@ -1,71 +1,90 @@
-# AGENTS.md
+# techdufus.com
 
-## Project
-- Personal site for `techdufus.com`
-- Static Astro build (no Jekyll runtime, no redirect layer)
-- Deploy target: GitHub Pages via `.github/workflows/deploy.yml`
+Matthew's personal site; he writes as TechDufus. Static Astro (TypeScript, Markdown, MDX), no server. A push to `main` deploys it to GitHub Pages. Who it's for and why: `PRODUCT.md`.
 
-## Stack
-- Astro + TypeScript
-- Markdown/MDX content collections (MDX posts can import Astro components, e.g. drawings)
-- Design system: Horizon. One pixel-lit horizon runs through the site; every page is a place along it. Tokens in `src/styles/tokens.css` (the drawings read them too: `--gold` is their pale lime ink), shared classes in `src/styles/global.css`, page styles in the page's own `<style>`
-- Look: one picture per screen, few words, big Bricolage headings, lots of black. NEVER add cards, ruled lists, kickers, badges, side rails or text that explains the design. Pixels are only ever the land's light, never type or controls
-- Motion: ordinary scrolling, always. NEVER pin, morph or scrub anything by scroll position (Matthew's call). A land comes up once when it is first in view, then drifts on its own clock; words beside it lift in through `[data-enter]` (`src/scripts/enter.ts`)
-- The land: `src/components/land/Land.astro` (API in its header comment) over the WebGL engine in `src/lib/land/`; `src/components/Opening.astro` opens an inner page on it. Its peaks come from post dates and `labSpec.changelog`, the lab's lit rack units from `src/data/lab/rack.ts`, all at build time
-- The night: `src/lib/land/night.ts`, one fixed canvas behind every page (`.night` in `src/layouts/BaseLayout.astro`). Grain, faint stars and a few rising sparks, always moving, always barely there (Matthew's call), and thinned out around words and drawings. NEVER give anything page-sized an opaque background: it hides the night
-- Reduced motion holds the land and the night to one frame. Without JS or WebGL there is no night, and still pictures (`public/img/land/`) stand in for the land: `node scripts/land-stills.mjs`. Share cards and icons: `node scripts/share-images.mjs`. Both need the dev server and Chromium
-- Drawing kit ("Drawn to spec"): engineering drawings in pale lime ink generated at build time from typed data. Start with `src/components/drawing/README.md`. Two tiers: full sheets (`Sheet` + views; sheet components in `rack/`, `r730/`, `stack/`, plus `r720xd/`, the frozen archive of the old R720xd sheet) and post-sized figures (`src/components/drawing/figure/`: Flow, Stack, Compare, Lanes, Bars on a `Figure` wrapper that lays itself out for desktop and phone; post-specific ones in `post/`). Clickable parts are numbered and open a card (`PartCard` + `template[data-card]`). Helpers in `src/lib/drawing/`, behaviour in `src/scripts/drawing.ts`, styles in `src/styles/drawing.css` and `src/styles/figure.css` (loaded only where a drawing renders)
-- No React runtime (`react` and `@astrojs/react` are not installed)
+<critical>
+- This repo is public: source, comments, commit messages, this file. NEVER put a private lab value in any of it (see The lab).
+- NEVER claim more than is true today. No invented numbers, customers or testimonials. Can't back it up? Leave it out.
+</critical>
 
-## Local workflow
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Type/content checks: `npm run check`
-- Production build: `npm run build`
-- Bundle budget check: `npm run check:perf` (after a build; per-page HTML/CSS/JS budgets for home, about, blog, docs, contact, lab, projects, two project pages, the drawing pages `/lab/rack/`, `/lab/servers/`, `/lab/r730/`, `/lab/r730-2/`, `/lab/r720xd/`, `/lab/stack/`, the three posts with drawings (R720xd, AI operator, dotfiles), and the lazily fetched sheet views `/lab/rack/views/`, `/lab/r730/views/`, `/lab/r720xd/views/`)
-- Image privacy check: `npm run check:images` (fails if any tracked image has EXIF/XMP location data; strip with `exiftool -all= -overwrite_original <file>`)
+## Commands
 
-## Content locations
-- Blog posts: `src/content/blog/*.md` and `*.mdx`
-  - The post page prints the title from frontmatter. `src/lib/remark-post.mjs` (wired in `astro.config.mjs`) keeps a body from adding a second `<h1>`: a leading `# heading` that repeats the title is dropped, any other leading `# heading` becomes the standfirst, and later ones become `<h2>`. It also turns an image followed by a bold `Figure N - caption` line into a `<figure>` with a caption
-- Writing archive: `src/pages/blog/index.astro` + `src/scripts/writing.ts`. All posts by year; search and tag filters light the matching peaks on the range
-- Setup docs: `src/content/docs/setup.md`
-- Site-wide metadata/copy/nav: `src/data/site.ts`
-  - `featuredProjects`: one tile each on `/projects/`, a page each at `/projects/<id>/`, and the first four are named on home; `featuredRepos` and `earlierWork`: `/projects/`
-  - `labSpec`: sheet index, changelog and desk on `/lab/`
-  - `business`: drafts for a paid side, rendered nowhere
-- Home page: `src/pages/index.astro`. It is about Matthew, not a list of products: one screen (four sides of him, each the way to a tab), then one paragraph and what's new. Keep it to about two screens and NEVER add a section per project
-- Lab data: `src/data/lab/` (`types.ts`; `rack.ts` for the cabinet, its devices and network links; `servers.ts` for the four machines that run things (the R730, the R730-2, the Mac mini, the Pi), gathered from the other files; `server.ts` for the R730 as built; `r730-2.ts` for the second R730 as built; `stack.ts` for the software layers; `snapshots/` for the R720xd as built on 2026-09-28, frozen with its own types: the R720xd post and the archived `/lab/r720xd/` sheet read only this, never edit it). Plain values; every clickable thing carries a `card`. Stack items are `running` or `planned` (planned draws as dashed phantom lines): flip the status as the homelab rebuild lands, and every drawing and page follows
-- Syncing the lab with the homelab repo (`../homelab`): follow `.omp/skills/lab-sync/SKILL.md` (source map, status rules, drawing limits, privacy scan); the last synced homelab commit is the marker on line 1 of `src/data/lab/stack.ts`
-- Lab page: `src/pages/lab.astro` (the cabinet and stack excerpts, the sheet index, changelog, desk); drawing sheets: `src/pages/lab/rack.astro` (Sheet 01), `src/pages/lab/servers.astro` (Sheet 02, the servers), `src/pages/lab/r730.astro` (Sheet 02A, the R730) and `src/pages/lab/r730-2.astro` (Sheet 02B, the R730-2), each opened from its card on Sheet 02, `src/pages/lab/stack.astro` (Sheet 03), with heavy secondary views pre-rendered as partials in `src/pages/lab/*/views.astro` (Sheet 02A's is `src/pages/lab/r730/views.astro`). `src/pages/lab/r720xd.astro` is the frozen archive of the R720xd sheet (stamped SUPERSEDED, off the `/lab/` index, reachable from the post, the changelog and Sheet 02A) on `src/data/lab/snapshots/`; don't change it
-- Projects: `src/pages/projects/index.astro` (every project in sight at once) and `src/pages/projects/[id].astro` (one page each). To add one: an entry in `featuredProjects` with its `scene`, its colour token `--<id>` in `src/styles/tokens.css`, and, if it has more to say than its description, a body in `src/components/projects/` listed in `[id].astro`. A new kind of land is a file in `src/lib/land/scenes/`, listed in `src/lib/land/place.ts` and `scripts/land-stills.mjs`
-- Global layout + metadata tags (fonts are self-hosted from `@fontsource-variable/*`): `src/layouts/BaseLayout.astro`
-- Public icons/manifest: `public/*`
+| Need | Command |
+|---|---|
+| Install | `npm ci` |
+| Dev server | `npm run dev` |
+| Check, build and check the result | `npm run verify` |
+| Types, location data in pictures, private lab values | `npm run check` |
+| Build to `dist/` | `npm run build` |
+| Page weight, after a build | `npm run check:perf` |
+| Every page in a real browser, after a build | `npm run check:pages` |
+| New post | `./scripts/newpost "Title"` |
 
-## Guardrails
-- Keep the site static-first and GitHub Pages compatible.
-- Do not reintroduce legacy Jekyll layouts/includes/collections.
-- Do not add redirect scaffolding unless explicitly requested.
-- Preserve writing tone and content voice already established in `src/data/site.ts` and markdown content.
-- `business.enabled` (`src/data/site.ts`) MUST stay `false`, and its placeholder copy (`[Bracketed]`, `$—`) off every page, until real names and pricing exist.
-- No fake forms: contact and waitlist go through real links (email, socials). Never add a form that pretends to submit or collect data; the only form is the client-side blog filter.
-- Lab data and drawings are public: never publish switch or gateway port positions, IP addresses, subnets, VLAN IDs, VIPs, VM IDs, internal hostnames, MACs, serials or WWNs, bucket names, credentials or 1Password references, firmware versions, or security design (secrets flow, agent autonomy levels). Leave facts off rather than invent them; no citation or provenance clutter on the drawings.
+- CI runs `check`, `build` and `check:perf`. A miss blocks the deploy.
+- `check:perf` weighs only the pages in `PAGES` in `scripts/check-performance.mjs`. New kind of page? Add it.
+- `check` reads private names from `../homelab`. Working in a copy somewhere else? Set `HOMELAB=<path>`, or it skips them.
+- A picture has location data? `exiftool -all= -overwrite_original <file>`.
 
-## Definition of done for changes
-- `npm run check` passes.
-- `npm run build` passes.
-- `npm run check:images` passes (runs in CI before the build).
-- For UI/content-impacting work, verify key routes:
-  - `/`
-  - `/about`
-  - `/blog`
-  - `/blog/<slug>`
-  - `/docs`
-  - `/contact`
-  - `/lab`
-  - `/lab/rack`
-  - `/lab/r730`
-  - `/lab/r720xd`
-  - `/lab/stack`
-  - `/projects`
-  - `/projects/<id>`
+## Design: Horizon
+
+One pixel-lit horizon runs through the site; every page is a place along it.
+
+- One picture per screen, few words, big Bricolage headings, lots of black.
+- NEVER add cards, ruled lists, kickers, badges, side rails, or text that explains the design.
+- Pixels are the land's light, NEVER type or controls.
+- Scrolling is ordinary. NEVER pin, morph or scrub anything by scroll position.
+- A land comes up once, when first in view, then drifts on its own clock. Words beside it lift in through `[data-enter]` (`src/scripts/enter.ts`).
+- The night is one fixed canvas behind every page (`.night` in the layout): grain, faint stars and a few rising sparks, always moving, always barely there (Matthew's call), thinning out around words and drawings. NEVER give anything page-sized an opaque background; it hides the night.
+- Reduced motion holds land and night to one frame. No JS or WebGL → still pictures, no night.
+- Astro components only. NEVER add React, Tailwind, shadcn or another UI runtime.
+- Tokens: `src/styles/tokens.css` (`--gold` is the drawings' pale lime ink). Shared classes: `src/styles/global.css`. The rest: the page's own `<style>`.
+
+## Where things live
+
+| To change | Go to |
+|---|---|
+| Nav, metadata, the lab's sheet index, changelog and desk | `src/data/site.ts` |
+| Home | `src/pages/index.astro`. It's about Matthew: one screen with four sides of him, each the way to a tab, then one paragraph and what's new. About two screens in all. NEVER a section per project |
+| The projects page | `src/pages/projects/index.astro`. Every project in sight at once, a tile each, then `featuredRepos` and `earlierWork` from `src/data/site.ts` |
+| A project | `featuredProjects` in `src/data/site.ts` gives it a tile and a page at `/projects/<id>/` (home names the first four). It needs a `scene`; its colour `--<id>` in `tokens.css`; if it has more to say, a body in `src/components/projects/`, listed in `src/pages/projects/[id].astro` |
+| A post | `src/content/blog/`; MDX can import drawings |
+| The writing archive | `src/pages/blog/index.astro`, `src/scripts/writing.ts`. Every post, by year; search and tags light the matching peaks |
+| The setup page | `src/content/docs/setup.md` |
+| A land | `src/components/land/Land.astro` (API in its header), `src/components/Opening.astro` for the top of an inner page, engine in `src/lib/land/`. A new kind is a file in `src/lib/land/scenes/`, listed in `src/lib/land/place.ts` and `scripts/land-stills.mjs` |
+| The night | `src/lib/land/night.ts` |
+| A drawing | `src/components/drawing/README.md` first |
+| Layout, meta tags, fonts | `src/layouts/BaseLayout.astro`. Fonts are self-hosted, from `@fontsource-variable/*` |
+| Icons, web manifest | `public/` |
+
+- A post's title comes from its frontmatter. `src/lib/remark-post.mjs` (wired in `astro.config.mjs`) drops a leading `# heading` that repeats it, makes any other leading one the standfirst and later ones `<h2>`, and turns an image followed by a bold `Figure N - caption` line into a `<figure>`.
+- The land is built from data, at build time: its peaks are the posts and the lab changelog, its lit rack units come from `src/data/lab/rack.ts`. So a new post, a changelog entry, a change to the units in use or to a scene leaves the stills (`public/img/land/`) and the share cards stale. Start a fresh `npm run dev`, run `node scripts/land-stills.mjs` and `node scripts/share-images.mjs` (both need Chromium; the second also draws the icons), and commit the pictures with the change.
+
+## The lab
+
+- Every lab page, count and drawing follows the typed data in `src/data/lab/`. Syncing it with the homelab repo: `.omp/skills/lab-sync/SKILL.md`.
+- NEVER publish IP addresses, subnets, VLAN or VM IDs, hostnames, MACs, serials, port numbers, bucket names, firmware versions, credentials or how they're kept, security design, remote access, tenants, or known faults.
+- `npm run check:lab` knows shapes and names, not meaning. Read what you wrote.
+- A drawing carries no sources, measurement dates or "as built".
+- The R720xd post, its figures and `/lab/r720xd/` are a record of 2026-09-28. Change them only when Matthew asks for that change.
+
+## Words
+
+- His voice: first person, plain, dry, short. Match `src/data/site.ts` and the posts. No marketing, no em dashes.
+- Posts are signed TechDufus. Only About gives his full name; a few old posts mention it, and stay as they are.
+- `business` in `src/data/site.ts` is a draft. NEVER render it until its names and prices are real.
+- NEVER fake a form. Contact is real links; the only form is the blog filter.
+
+## Tried and dropped
+
+NEVER bring these back without a new reason from Matthew.
+
+- Scroll-driven scenes on home (2026-12-23): he wants normal scrolling.
+- A section per project on home (2026-12-23): it's about him, and the projects outgrew it.
+- Gold on cards, with a scripted site guide (2026-12-23): too busy.
+- "As built" on the drawings (2026-12-24): reads as weird.
+- Jekyll layouts and redirect pages (2026-02): nothing needs them.
+
+## Done
+
+- `npm run verify` passes after your last edit.
+- You looked at every page you changed, at both sizes: `npm run check:pages -- /lab/ --shots <dir>`. Changed something shared, like a token, the layout or the drawing kit? Look at every kind of page.

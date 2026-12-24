@@ -233,8 +233,8 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
   `<template data-card={id}>`), never in the SVG. 1–4 short lines: what it is. No telemetry,
   firmware, serials or dates of measurement.
 - **Stamps.** Only for a status a reader needs, like "SUPERSEDED" on the R720xd archive. The live
-  sheets have none, and nothing says "as built" (the owner's call). `tone`: `'warn'` (red, default),
-  `'ok'` (green) or `'wip'` (amber).
+  sheets have none (the owner's call). `tone`: `'warn'` (red, default), `'ok'` (green) or `'wip'`
+  (amber).
 - **Copy** is the owner's voice: short, plain, first person, a little funny, never salesy.
   Captions are one line.
 
@@ -345,13 +345,15 @@ drawing), `Stamp`, `LineKey`, `ScaleBar`, `URuler`, `DrawingDefs`, `Monogram`, `
   (title, facts, pools, next sheet, and the archive page's look). Sheet 02B reuses the path helpers,
   the R730 board geometry and `Key.astro` from `r730/`; its faces come from `rack/model.ts` and its
   plan from `r730-2/geom.ts`.
-- The R720xd sheet is a frozen archive (stamped SUPERSEDED, off the `/lab` sheet index): the
-  snapshots, `r720xd/`, `post/` and `src/pages/lab/r720xd*` never change. The live R730 sheet
+- The R720xd sheet is an archive: stamped SUPERSEDED, off the `/lab` sheet index, and linked only
+  from its post and Sheet 02A (keep both). The snapshots,
+  `r720xd/`, `src/pages/lab/r720xd*` and the post's figures (`post/{fig.ts,BayMap,Pools,TwoCables}`)
+  change only when the owner asks for that change. The live R730 sheet
   (Sheet 02A) is `src/pages/lab/r730.astro` with its components in `r730/`.
 - `post/SheetLink.astro` (`sheet?: 'server' | 'stack'`, default `'server'`) is the card at the
   end of a post that links a sheet. The stack card reads its title, note and thumbnail from
   `labSpec` and `stack.ts`, and states no Rev (Sheet 03's lives in `StackSheet.astro`). The server card reads
-  only the frozen `data/lab/snapshots/` R720xd, like the R720xd post's figures (`post/{fig.ts,BayMap,Pools,TwoCables}`)
+  only the `data/lab/snapshots/` R720xd, like the R720xd post's figures
   and the archived sheet's drawings in `r720xd/`.
 
 ## Budgets
