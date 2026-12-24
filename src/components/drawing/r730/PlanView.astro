@@ -2,7 +2,7 @@
 /*
   PlanView: the R730 from above with the cover off, front at the bottom: the sixteen carriers in
   their cage, the backplane, the six-fan row, the shroud (phantom), two CPUs with a bank of DIMM
-  sockets either side (24 sockets, 16 fitted), the PERC mini, and the rear row: riser cage over
+  sockets either side (the fitted ones filled in), the PERC mini, and the rear row: riser cage over
   the NDC and PSU 1, PSU 2 with its handle loop. The board is schematic (the standard two-socket
   layout; Dell publishes no coordinates), the rear row follows the rear panel mirrored.
 
@@ -17,6 +17,7 @@
   Balloons are the caller's: planAt(x, y, s) from ./geom maps model points onto the paper.
 */
 import Bit from './Bit.astro';
+import { server } from '../../../data/lab/server';
 import { D, EAR, W, dimmBanks, part, partLabel, planAt, psuOpen } from './geom';
 
 interface Props {
@@ -47,7 +48,7 @@ const list: L[] = [
   { t: 'CPU 2', ...mid(cpus[1]) },
   { t: 'PERC MINI', x: perc.x + (perc.w - 8) / 2, z: perc.z + perc.d / 2, sm: true },
   { t: 'BACKPLANE', x: bp.x + bp.w * 0.74, z: bp.z - 14, sm: true },
-  { t: '24 DIMM SOCKETS · 16 FITTED', x: dimmBox.x + dimmBox.w / 2, z: dimmBox.z - 10, sm: true },
+  { t: `${server.memory.sockets} DIMM SOCKETS · ${server.memory.dimms} FITTED`, x: dimmBox.x + dimmBox.w / 2, z: dimmBox.z - 10, sm: true },
   { t: 'SHROUD', x: 330, z: 200, sm: true },
   ...['riser-1', 'riser-2', 'riser-3'].map((id): L => ({ t: id.replace('-', ' ').toUpperCase(), ...mid(part(id)), sm: true })),
   { t: 'PSU 2', ...mid(psus[1]) },

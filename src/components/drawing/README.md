@@ -287,7 +287,7 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
 | `id`, `dwgNo`, `title`, `desc` | required; `id` unique on the page |
 | `size` | `'A3'` (default, 1260 × 891), `'A4'`, or `{ w, h }` (frameless; `Figure` uses this) |
 | `sheet`, `rev`, `date`, `drawn` (`"TD"`), `checked`, `project`, `scale`, `units` | title block |
-| `revisions` | `{ rev, date, desc, by? }[]`, oldest first |
+| `revisions` | `{ rev, date, desc, by? }[]`, oldest first; the table shows the latest four |
 | `stamp` | `"TEXT"` or `{ text, sub?, x?, y?, tone?: 'warn' \| 'ok' \| 'wip' }` |
 | `interactive` | set it when there are parts or tabs (the SVG becomes `role="group"`) |
 | `hint` | `true` or a string: the cue at the right of the toolbar row |

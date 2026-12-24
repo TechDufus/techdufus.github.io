@@ -25,19 +25,19 @@ const glance = [
   { k: 'GPU', v: r7302.gpu.card.title.replace('Gigabyte ', '') },
   ...(runs.length ? [{ k: 'Runs', v: runs.join(', ') }] : []),
 ];
-const quip = `${cap(words[r7302Derived.drives])} SSDs, ${words[r7302.pools.length]} mirrors, ${words[r7302Derived.baysFree]} empty bays. The GPU is on trial, and riser 3 was evicted to make room.`;
+const quip = `${cap(words[r7302Derived.drives])} SSDs, ${words[r7302.pools.length]} mirrors, ${words[r7302Derived.baysFree]} empty bays. The GPU has a job now, and riser 3 is still evicted.`;
 ---
 
 <BaseLayout
   title="The R730-2 · Sheet 02B"
-  description="Sheet 02B of my homelab drawings: the Dell PowerEdge R730-2 as built, the second Proxmox host. Eight front bays, four SSDs in two ZFS mirrors behind a PERC H730 Mini in HBA mode, two Xeons, 48 GB of RAM and an RTX 3060 on trial. Top, front and rear views, and the bays by number."
+  description="Sheet 02B of my homelab drawings: the Dell PowerEdge R730-2 as built, the second Proxmox host. Eight front bays, four SSDs in two ZFS mirrors behind a PERC H730 Mini in HBA mode, two Xeons, 192 GB of RAM and an RTX 3060 that runs a local LLM. Top, front and rear views, and the bays by number."
   ogImage={siteMetadata.media.labSocialImage}
   ogImageAlt={siteMetadata.media.labSocialImageAlt}
 >
   <div class="pg-server">
     <header class="wrap sheet-top">
       <h1 class="big" id="srv-title">The R730-2</h1>
-      <p class="line">The same chassis as the big R730, racked right under it. It took over from the R430 and kept its RAM and its SSDs. There’s a graphics card in it on trial.</p>
+      <p class="line">The same chassis as the big R730, racked right under it. It took over from the R430 and kept its SSDs. The memory came from the big one, and the graphics card runs a local LLM.</p>
     </header>
 
     <div class="sheet-wide">

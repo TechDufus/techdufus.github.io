@@ -13,7 +13,7 @@
  * The front and rear faces are the cabinet's panel line work (../rack/model.ts), so a zone traced
  * in rack.ts shows on every sheet. Dell publishes no board coordinates, so the inside is
  * schematic and nothing in the plan is dimensioned. What the R730 sheet doesn't settle is left
- * out: which physical sockets hold the four sticks (all 24 sockets are drawn, the fitted ones are
+ * out: which physical sockets hold the six sticks (all 24 sockets are drawn, the fitted ones are
  * only lettered), and where riser 3 would be. The GPU is a schematic footprint on riser 2: its
  * length isn't known.
  */

@@ -532,8 +532,8 @@ type LabDrawing = { no: string; title: string; href: string; note: string; thumb
  * data); this is the words around them, the changelog and the desk.
  */
 export const labSpec: {
-  lastRevised: 'Nov 2026';
-  lastRevisedIso: '2026-11';
+  lastRevised: 'Dec 2026';
+  lastRevisedIso: '2026-12';
   status: 'Rebuilt';
   setupHref: string;
   /** The three drawing sheets. */
@@ -546,8 +546,8 @@ export const labSpec: {
     terminalStack: string[];
   };
 } = {
-  lastRevised: 'Nov 2026',
-  lastRevisedIso: '2026-11',
+  lastRevised: 'Dec 2026',
+  lastRevisedIso: '2026-12',
   status: 'Rebuilt',
   setupHref: '/docs/setup/',
   drawings: {
@@ -579,6 +579,25 @@ export const labSpec: {
     ]
   },
   changelog: [
+    {
+      date: '2026-12-21',
+      title: 'GitHub runner → microVMs',
+      href: '/lab/stack/',
+      note: 'CI runs on two VMs now, one on each server. Every job gets a fresh microVM, and it’s gone when the job is. The Mac mini takes the macOS ones.',
+      cta: 'See the stack'
+    },
+    {
+      date: '2026-11-30',
+      title: 'Desktop VM → the PC on my desk',
+      note: 'I wasn’t using the desktop VM, so it’s gone, and the PC is awake again.'
+    },
+    {
+      date: '2026-11-26',
+      title: 'A local LLM',
+      href: '/lab/r730-2/',
+      note: 'The R730-2’s RTX 3060 has a job: running Inkling 2 Mini, in a VM of its own. Six of the R730’s memory sticks moved over with it.',
+      cta: 'See the sheet'
+    },
     {
       date: '2026-11-12',
       title: 'R430 → R730-2',

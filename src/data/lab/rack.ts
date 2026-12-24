@@ -385,7 +385,7 @@ export const devices: Device[] = [
       title: 'Dell PowerEdge R730',
       kind: 'Server · U13–14',
       lines: [
-        '2 × Xeon E5-2683 v4: 64 threads, 512 GB RAM.',
+        '2 × Xeon E5-2683 v4: 64 threads, 320 GB RAM.',
         'Proxmox VE 9.2 on ZFS, eight drives in 16 bays.',
         'The RAID card does HBA mode itself: no surgery needed.'
       ]
@@ -467,10 +467,10 @@ export const devices: Device[] = [
       title: 'Dell PowerEdge R730-2',
       kind: 'Server · U15–16',
       lines: [
-        '2 × Xeon E5-2680 v3: 48 threads, 48 GB RAM.',
+        '2 × Xeon E5-2680 v3: 48 threads, 192 GB RAM.',
         'Proxmox VE 9.2 on ZFS, four drives in eight bays.',
         'The second Proxmox node, clustered with the R730.',
-        'An RTX 3060 is in it for testing.'
+        'Its RTX 3060 runs a local LLM.'
       ]
     },
     sheetHref: '/lab/servers/'

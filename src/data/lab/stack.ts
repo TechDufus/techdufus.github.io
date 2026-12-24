@@ -1,9 +1,9 @@
-// Synced from homelab @ a136d25 (2026-11-14)
+// Synced from homelab @ 8f30867 (2026-12-24)
 /**
  * Sheet 03 · The stack: what runs where, in three layers. Bootstrap turns the metal into a
  * hypervisor, OpenTofu puts VMs on it, and the cluster runs the rest.
  *
- * `status` is as of 2026-11-14: running means it's in the repo and up; planned means it's in the
+ * `status` is as of 2026-12-24: running means it's in the repo and up; planned means it's in the
  * plan but not built yet. Versions are major.minor.
  */
 import type { StackGroup, StackItem, StackLayer, Status } from './types';
@@ -23,12 +23,12 @@ export const stack: StackLayer[] = [
           {
             id: 'r730',
             name: 'Dell R730',
-            what: 'The main server: 64 threads, 512 GB',
+            what: 'The main server: 64 threads, 320 GB',
             status: 'running',
             card: {
               title: 'Dell PowerEdge R730',
               kind: 'Metal',
-              lines: ['64 threads, 512 GB RAM, eight drives.', 'Its RAID card runs in HBA mode, so every disk goes straight to ZFS.']
+              lines: ['64 threads, 320 GB RAM, eight drives.', 'Its RAID card runs in HBA mode, so every disk goes straight to ZFS.']
             }
           },
           {
@@ -50,12 +50,12 @@ export const stack: StackLayer[] = [
           {
             id: 'r730-2',
             name: 'Dell R730-2',
-            what: 'The second server: 48 threads, 48 GB',
+            what: 'The second server: 48 threads, 192 GB',
             status: 'running',
             card: {
               title: 'Dell PowerEdge R730-2',
               kind: 'Metal',
-              lines: ['48 threads, 48 GB RAM, four drives in two ZFS mirrors.', 'Clustered with the R730. An RTX 3060 is in it, for testing.']
+              lines: ['48 threads, 192 GB RAM, four drives in two ZFS mirrors.', 'Clustered with the R730. Its RTX 3060 runs a local LLM.']
             }
           }
         ]
@@ -183,27 +183,20 @@ export const stack: StackLayer[] = [
         title: 'Standalone VMs',
         items: [
           {
-            id: 'ci-runner',
-            name: 'GitHub runner',
-            what: 'Self-hosted CI runners',
+            id: 'ci-1',
+            name: 'CI node 1',
+            what: 'CI jobs, in microVMs',
             status: 'running',
-            vm: { vcpu: 32, ramGiB: 64, diskGB: 200, pool: 'bulk' },
+            vm: { vcpu: 24, ramGiB: 80, diskGB: 300, pool: 'bulk' },
             card: {
-              title: 'GitHub runner',
+              title: 'CI node 1',
               kind: 'Standalone VM',
-              lines: ['Self-hosted GitHub Actions runners, in their own VM.', '32 vCPU, 64 GiB RAM, 200 GB on bulk.']
-            }
-          },
-          {
-            id: 'omp-cloud',
-            name: 'omp-cloud',
-            what: 'Cloud agents for omp (oh-my-pi)',
-            status: 'running',
-            vm: { vcpu: 16, ramGiB: 48, diskGB: 300, pool: 'bulk' },
-            card: {
-              title: 'omp-cloud',
-              kind: 'Standalone VM',
-              lines: ['Runs omp-cloud: cloud agents for omp (oh-my-pi).', 'Each agent is a microVM inside it.', '16 vCPU, 48 GiB RAM, 300 GB on bulk.']
+              lines: [
+                'Self-hosted CI for GitHub Actions. This node hands out the work.',
+                'Every job gets a fresh microVM, and it’s gone when the job is.',
+                'The Mac mini takes the macOS jobs.',
+                '24 vCPU, 80 GiB RAM, 300 GB on bulk.'
+              ]
             }
           },
           {
@@ -223,15 +216,31 @@ export const stack: StackLayer[] = [
             }
           },
           {
-            id: 'desktop',
-            name: 'Omarchy desktop',
-            what: 'My remote desktop',
+            id: 'local-llm',
+            name: 'Local LLM',
+            what: 'A model on my own GPU',
             status: 'running',
             on: 'r730-2',
             card: {
-              title: 'Omarchy desktop',
+              title: 'Local LLM',
               kind: 'Standalone VM',
-              lines: ['My Omarchy desktop, in a VM: my omp and Tern sessions live here.', '32 vCPU, 28 GiB RAM, 200 GB, on the R730-2.']
+              lines: [
+                'A test box: Inkling 2 Mini, on an RTX 3060 of its own.',
+                'What doesn’t fit on the card runs from RAM.',
+                '12 vCPU, 32 GiB RAM, 120 GB, on the R730-2.'
+              ]
+            }
+          },
+          {
+            id: 'ci-2',
+            name: 'CI node 2',
+            what: 'More CI jobs',
+            status: 'running',
+            on: 'r730-2',
+            card: {
+              title: 'CI node 2',
+              kind: 'Standalone VM',
+              lines: ['The other half of the CI, on the second server.', '16 vCPU, 32 GiB RAM, 200 GB, on the R730-2.']
             }
           }
         ]
@@ -383,6 +392,18 @@ export const stack: StackLayer[] = [
               title: 'Admission policies',
               kind: 'Guardrails',
               lines: ['Built-in Kubernetes rules that turn risky changes away.']
+            }
+          },
+          {
+            id: 'descheduler',
+            name: 'Descheduler',
+            what: 'Evens out the nodes',
+            status: 'running',
+            version: '0.37',
+            card: {
+              title: 'Descheduler 0.37',
+              kind: 'Rebalancing',
+              lines: ['Kubernetes places a pod once, then leaves it there.', 'This moves some off the busy nodes, so all three share the load.']
             }
           }
         ]

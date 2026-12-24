@@ -13,7 +13,7 @@ import CabinetExcerpt from '../components/drawing/rack/CabinetExcerpt.astro';
 import StackExcerpt from '../components/drawing/stack/StackExcerpt.astro';
 import SheetThumb from '../components/drawing/rack/SheetThumb.astro';
 import { fmtDate, linkProps } from '../components/ui/format';
-import { dash, labSpec, ompCloud, siteMetadata } from '../data/site';
+import { dash, labSpec, siteMetadata } from '../data/site';
 import { derived as rack } from '../data/lab/rack';
 import { machines, totals } from '../data/lab/servers';
 
@@ -48,9 +48,8 @@ const ownSheets = machines.flatMap((m) => (m.sheet ? [{ href: m.sheet.href, name
     <section id="stack" class="wrap" aria-labelledby="stack-title">
       <header>
         <h2 class="big" id="stack-title">What runs on it</h2>
-        <p class="line">Two of these you can try yourself.</p>
+        <p class="line">One of these you can try yourself.</p>
         <p class="lab-try">
-          <a class="do" style="--c:var(--omp-cloud)" href={ompCloud.href}>Try omp-cloud</a>
           <a class="do" style="--c:var(--dash)" href={demo}>Open the dash demo</a>
         </p>
       </header>

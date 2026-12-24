@@ -58,7 +58,7 @@ const item = (id: string) => {
 };
 const proxmox = `${item('proxmox').name} ${item('proxmox').version}`;
 
-/** The running VMs on a Proxmox host, as the stack lists them ("3 Talos nodes", "GitHub runner"). */
+/** The running VMs on a Proxmox host, as the stack lists them ("3 Talos nodes", "CI node 1"). */
 const vmsOn = (host: 'r730' | 'r730-2'): string[] =>
   (stack.find((l) => l.id === 'vms')?.groups ?? [])
     .flatMap((g) => g.items)

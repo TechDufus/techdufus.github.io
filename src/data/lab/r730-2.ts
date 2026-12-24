@@ -1,7 +1,7 @@
 /**
  * Sheet 02B · The R730-2, as built: the second Dell PowerEdge R730, which took the R430's place
  * in the Proxmox cluster on 2026-11-12. Eight front bays, four drives in two ZFS mirrors, a PERC
- * H730 Mini in HBA mode, and an RTX 3060 in for testing.
+ * H730 Mini in HBA mode, and an RTX 3060 that runs a local LLM.
  *
  * The box, its panels and where it sits come from ./rack.ts. It is the R730's chassis
  * (./server.ts) with the 8-bay backplane: the bays sit where the 16-bay front has bays 0–7, and
@@ -58,11 +58,8 @@ const cpus: [Cpu, Cpu] = [
   { socket: 'CPU2', model: 'Intel Xeon E5-2680 v3', cores: 12, threads: 24, card: cpuCard('CPU2') }
 ];
 
-/** What is fitted, biggest first: the R430's 2 × 16 GB and the server's own 2 × 8 GB. */
-const sticks = [
-  { gb: 16, count: 2 },
-  { gb: 8, count: 2 }
-];
+/** What is fitted, all of it from the R730. */
+const sticks = [{ gb: 32, count: 6 }];
 const memoryGB = sticks.reduce((sum, s) => sum + s.gb * s.count, 0);
 const fitted = sticks.reduce((sum, s) => sum + s.count, 0);
 const SOCKETS = 24;
@@ -158,7 +155,7 @@ const fansCard: Card = {
 const gpuCard: Card = {
   title: 'Gigabyte RTX 3060 12 GB',
   kind: 'GPU · slot 4',
-  lines: ['In for testing: it passes whole to whichever VM asks for it.', 'Two slots wide, so riser 3 had to come out.', 'Second-hand, from a friend.']
+  lines: ['One VM gets all of it, to run a local LLM.', 'Two slots wide, so riser 3 had to come out.', 'Second-hand, from a friend.']
 };
 
 export const r7302 = {
@@ -168,7 +165,7 @@ export const r7302 = {
     card: {
       title: dev.name,
       kind: 'The second server',
-      lines: ['Two Xeons, 48 GB of RAM and eight 2.5″ bays.', 'The same chassis as the R730, right under it.']
+      lines: ['Two Xeons, 192 GB of RAM and eight 2.5″ bays.', 'The same chassis as the R730, right under it.']
     } satisfies Card
   },
   cpus,
@@ -179,12 +176,12 @@ export const r7302 = {
     sticks,
     dimms: fitted,
     sockets: SOCKETS,
-    /** The sockets the four sticks are in, as Dell letters them: 16 GB in A1 and B1, 8 GB in A2 and B2. */
-    fitted: ['A1', 'A2', 'B1', 'B2'],
+    /** The sockets the six sticks are in, as Dell letters them. */
+    fitted: ['A1', 'A2', 'B1', 'B2', 'B3', 'B4'],
     card: {
       title: `${memoryGB} GB RAM`,
       kind: 'Memory',
-      lines: ['2 × 16 GB and 2 × 8 GB of DDR4.', 'The 16s came from the R430.', 'Four of 24 sockets filled.']
+      lines: ['6 × 32 GB of DDR4, all from the R730.', 'Four are on CPU2, the GPU’s side.', 'Six of 24 sockets filled.']
     } satisfies Card
   },
   controller: { name: 'Dell PERC H730 Mini', mode: 'HBA mode', card: controllerCard },
@@ -222,7 +219,7 @@ export const r7302 = {
       label: 'DIMM sockets',
       count: fitted,
       of: SOCKETS,
-      card: { title: `${fitted} of ${SOCKETS} DIMM sockets`, kind: 'Memory', lines: ['2 × 16 GB and 2 × 8 GB sticks fitted.', `${SOCKETS - fitted} sockets still empty.`] }
+      card: { title: `${fitted} of ${SOCKETS} DIMM sockets`, kind: 'Memory', lines: ['6 × 32 GB sticks fitted.', `${SOCKETS - fitted} sockets still empty.`] }
     },
     { id: 'perc', label: 'PERC H730 Mini', count: 1, card: controllerCard },
     {

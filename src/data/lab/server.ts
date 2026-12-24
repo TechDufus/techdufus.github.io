@@ -60,9 +60,9 @@ const nicsCard: Card = {
 };
 
 const memoryCard: Card = {
-  title: '512 GB RAM',
+  title: '320 GB RAM',
   kind: 'Memory',
-  lines: ['16 × 32 GB of DDR4-2400.', 'Three Talos nodes at 24 GiB each, and plenty of room left.']
+  lines: ['10 × 32 GB of DDR4-2400.', 'It had 16 sticks. Six moved to the R730-2.', 'Three Talos nodes at 24 GiB each, and plenty of room left.']
 };
 
 const s3520Lines = (what: string): Card['lines'] => ['1.6 TB, with power-loss protection.', what];
@@ -214,9 +214,9 @@ const internal: InternalPart[] = [
   {
     id: 'dimms',
     label: 'DIMM sockets',
-    count: 16,
+    count: 10,
     of: 24,
-    card: { title: '16 of 24 DIMM sockets', kind: 'Memory', lines: ['16 × 32 GB sticks fitted.', 'Eight sockets still empty.'] }
+    card: { title: '10 of 24 DIMM sockets', kind: 'Memory', lines: ['10 × 32 GB sticks fitted.', '14 sockets still empty.'] }
   },
   { id: 'perc', label: 'PERC H730P Mini', count: 1, card: controller.card },
   {
@@ -248,12 +248,12 @@ export const server: Server = {
     card: {
       title: 'Dell PowerEdge R730',
       kind: 'The server',
-      lines: ['Two Xeons, 512 GB of RAM and sixteen 2.5″ bays.', 'It took the R720xd’s slot in the rack.']
+      lines: ['Two Xeons, 320 GB of RAM and sixteen 2.5″ bays.', 'It took the R720xd’s slot in the rack.']
     }
   },
   cpus,
   threads: cpus[0].threads + cpus[1].threads,
-  memory: { gb: 512, dimms: 16, dimmGB: 32, sockets: 24, card: memoryCard },
+  memory: { gb: 320, dimms: 10, dimmGB: 32, sockets: 24, card: memoryCard },
   controller,
   bays: {
     front: FRONT_BAYS,

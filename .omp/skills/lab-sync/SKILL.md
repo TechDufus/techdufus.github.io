@@ -28,7 +28,8 @@ homelab; never write to it.
 - Owner decisions on what stays off the site, whatever the homelab says: external-dns, tenants and
   the apps they bring, whose code the runner builds, and anything about who or what else runs on the cluster.
   The owner doesn't want internals shared: keep cards short and generic, and a commit that is only
-  about those is *none*.
+  about those is *none*. The same goes for how he reaches the lab from outside, for public tunnels,
+  and for an app of his own whose repo is still private.
 - Commit locally when verified; ask the owner before pushing or deploying.
 
 ## The lab section: data and who follows it
@@ -48,9 +49,10 @@ Hand-written copy that does **not** follow the data. Re-read it after every sync
 no longer true:
 
 - `src/pages/index.astro`: "One cabinet" on the lab screen. The numbers around it are computed.
-- `src/pages/lab.astro`: the opening's `lead` ("A small data center in my house. …"), "Two of these
-  you can try yourself." (omp-cloud and Dash, coloured and linked by id in `PRODUCTS`,
+- `src/pages/lab.astro`: the opening's `lead` ("A small data center in my house. …"), "One of these
+  you can try yourself." (Dash, coloured and linked by id in `PRODUCTS`,
   `src/components/drawing/stack/StackExcerpt.astro`) and the page `description`.
+- `src/components/projects/OmpCloud.astro` and `Dash.astro`: anything about running it in the lab.
 - `src/pages/lab/rack.astro`: "What’s plugged into what" (what hangs off the gateway; one speed,
   the R730's link's, stands for both servers, the Mac mini and the Pi) and the page `description`.
 - `src/pages/lab/servers.astro`: the line under the title ("Four machines do the work. Two Dells run
@@ -72,9 +74,9 @@ no longer true:
   VMs are on the R730-2, "an apps storey of running apps"). Sheet 02's is built from `servers.ts`.
 - `server.ts` cards that mention the stack: `memory.card` ("three Talos nodes at 24 GiB each"),
   the `fast` drives' cards ("the Talos nodes included").
-- Cards that name the second host: `stack.ts` `zfs`, `proxmox`, `rpi`, `r730-2`, `robomp` and
-  `desktop`; `rack.ts` `r730-2` and `udm-pro` (what is wired to the gateway; NEVER a port number or
-  position).
+- Cards that name the second host: `stack.ts` `zfs`, `proxmox`, `rpi`, `r730-2`, `robomp`,
+  `local-llm` and `ci-2`; `rack.ts` `r730-2` and `udm-pro` (what is wired to the gateway; NEVER a
+  port number or position).
 - The numbers written out in `servers.ts` for the Mac mini and the Pi, and in `r730-2.ts` for the
   R730-2 (they repeat what `rack.ts` and `stack.ts` cards say: change them together).
 - The `stack.ts` header comment ("`status` is as of YYYY-MM-DD").
@@ -85,7 +87,7 @@ no longer true:
 |---|---|
 | `infra/tofu/talos.tf` `locals` (`talos_version`, `kubernetes_version`, `nodes`) and `proxmox_virtual_environment_vm.talos` (`cpu.cores`, `memory.dedicated` MiB ÷ 1024, `disk.size` GB, `datastore_id` → pool) | `talos-nodes`: `version`, `count`, `vm`, the card's size and "Talos X.Y, running Kubernetes X.Y" line |
 | `talos/schematic.yaml` | the Talos card's Image Factory line (extension names only) |
-| other `infra/tofu/*.tf` VM resources (general-purpose VMs are open work in `docs/architecture.md` "Not built") | `standalone` group items (`ci-runner`, `robomp` and any later VM): status, size |
+| other `infra/tofu/*.tf` VM resources (general-purpose VMs are open work in `docs/architecture.md` "Not built") | `standalone` group items (`ci-1`, `robomp` and any later VM): status, size |
 | `kubernetes/flux/platform.yaml` (one Flux `Kustomization` per component) + `kubernetes/platform/<x>/` (HelmRelease/OCIRepository/manifests) | `platform` items: running, `version` |
 | `kubernetes/flux/*.yaml` Kustomizations with `path: ./kubernetes/apps/<app>` + `kubernetes/apps/<app>/` | the `apps` group |
 | `hosts/proxmox/playbook.yml` task names | the `host-config` card (snapshots, SMART, ZFS events, ntfy, node exporter) and any new plant-room item in the `host` group |
@@ -100,7 +102,7 @@ no longer true:
 | `mise.toml` | cross-check only: `talosctl`/`kubectl` should match the tofu `talos_version`/`kubernetes_version`. The site prints no CLI versions |
 | `git -C ../homelab log` | changelog dates and what changed |
 | `docs/architecture.md` Proxmox host ("Proxmox VE 9.2"), the inventory header | `proxmox.version` |
-| `inventory/devices.yaml` (`model`, `os`) | `servers.ts` and the `rack.ts` cards: the R730-2's, the Mac mini's and the Pi's model, memory, storage and OS family. Never its addresses, host names, VM ids, firmware or licence levels; nothing about what the Pi runs beyond "control node" and "tie-breaker", or whose jobs the Mac runs. Device ids and names on the site are not the homelab's host names (the Mac mini is `mini`, the second R730 is `r730-2` / "R730-2", the desktop VM is `desktop` / "Omarchy desktop"). The R430 is a powered-off spare off the cabinet: it isn't drawn |
+| `inventory/devices.yaml` (`model`, `os`) | `servers.ts` and the `rack.ts` cards: the R730-2's, the Mac mini's and the Pi's model, memory, storage and OS family. Never its addresses, host names, VM ids, firmware or licence levels; nothing about what the Pi runs beyond "control node" and "tie-breaker", or whose jobs the Mac runs. Device ids and names on the site are not the homelab's host names (the Mac mini is `mini`, the second R730 is `r730-2` / "R730-2", the VM with the GPU is `local-llm` / "Local LLM", the CI VMs are `ci-1` and `ci-2` / "CI node 1" and "CI node 2"). The R430 is a powered-off spare off the cabinet: it isn't drawn |
 
 One site item per thing a reader would recognise. A Kustomization that only supports another one
 folds into that item's card; a new capability that isn't part of an existing item gets its own.
@@ -113,6 +115,7 @@ Today's folds:
 | `metrics-server` | `metrics-server` (incl. the kubelet serving-cert approver) |
 | `cilium` | `cilium`, `gateway-api-crds`, `gateway` (Cilium's Gateway API serves it) |
 | `cert-manager` | `cert-manager`, `cert-manager-issuers` |
+| `ci-1`, `ci-2` | the CI cluster's two VMs, its dashboard in the cluster and its webhook path (never named); the Mac mini takes the macOS jobs |
 
 If a new piece doesn't fit this table and the right call isn't obvious, ask the owner once, then
 add the answer here.
@@ -249,11 +252,11 @@ telemetry, dates of measurement, firmware or serials. For planned things the dra
 
 Running needs its tofu resource and `docs/architecture.md` describing it; sizes come from the
 resource, never an estimate. The pavilion letters the name over lines of 9 characters and `what`
-over lines of 12, and holds two lines of each at most: keep both short (`ci-runner` and
-`omp-cloud` are the examples). It draws as a pavilion beside the cluster on the VM floor; see the
+over lines of 12, and holds two lines of each at most: keep both short (`ci-1` and `local-llm`
+are the examples). It draws as a pavilion beside the cluster on the VM floor; see the
 capacity limit below. A VM that runs on the R730-2 takes `on: 'r730-2'` and no `vm` (`VmSize.pool`
 names the R730's pools only; its size goes in the card): it draws on the R730-2's building instead
-(`robomp` and `desktop` today), which holds four, stacked.
+(`robomp`, `local-llm` and `ci-2` today), which holds four, stacked.
 
 ### Change the Talos node count or size (`talos-nodes`)
 
@@ -335,14 +338,14 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   and the control node's hut on top (stacked as in the cabinet), then the R730-2's building (x 1084
   to 1196: basement, a Proxmox storey lettered HOST 2, and its VM pavilions stacked one above the
   other on top, robomp lowest). The R730-2's basement letters `r730-2.item.what` after its colon
-  ("48 threads, 48 GB"), wrapped at 13 characters. It has no footing: the footings are the R730's
+  ("48 threads, 192 GB"), wrapped at 13 characters. It has no footing: the footings are the R730's
   pools, drawn to size. A third host, or a fifth VM on the R730-2, needs a redraw.
 - `ClusterView.astro` and `StackSheet.astro` also draw `proxmox`, `cilium`, `zfs` and
   `proxmox-csi` by id, and the group ids `cluster`, `standalone`, `platform`, `apps` are fixed.
   The cluster group's first item is the Talos item and must have `count` and `vm`.
 - **The VM floor** runs from x 268 to 932: the tower takes `count × 136`, then each standalone VM
   on the R730 is a 112-wide pavilion with an 8 gap (`PW`, `PG` in `SectionView.astro`). With 3
-  nodes it holds **two** (the GitHub runner and omp-cloud today); a third throws "too many
+  nodes it holds **two** (one today, `ci-1`); a third throws "too many
   standalone VMs for the VM floor". 2 nodes → 3 VMs, 4 nodes → none. The R730-2 holds **four**,
   stacked (`on: 'r730-2'`; a fifth throws).
 - **The cluster plan** fits **3 nodes** (200-wide rooms, 50 apart, inside an 800-wide host). A
@@ -351,15 +354,15 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   disks 1 and 2.
 - **The platform and apps grids** are 4 columns (`COLS = 4`), 50 units per row, growing upward.
   Grade (`G`) is derived: 550, or lower when the tower needs it, so that the roof never sits above
-  y 75 (the view starts at y 40 and the width dimension sits 22 above the roof). Today 10 platform
-  fixtures fill 3 rows (two free slots, so a 12th still fits) and the 8 apps fill two, which puts
+  y 75 (the view starts at y 40 and the width dimension sits 22 above the roof). Today 11 platform
+  fixtures fill 3 rows (one free slot, so a 12th still fits) and the 8 apps fill two, which puts
   grade at 565 and the footing dimensions 15 above the title block (its top is y 706, from x 850
   right). **One more row of either kind (a 13th platform item or a 9th app) is too many**: grade
   would drop 50 and the `bulk` footing would run under the title block. Nothing throws: look at
   the sheet, and redraw `SectionView.astro` (more columns, or shorter storeys) before adding it.
 - Particles: ≤ 8 per instance, ≤ 12 per drawing (README). The section uses 8 and the plan 5.
 - The `/lab/` excerpt (`StackExcerpt.astro`) is a plain picture: three plates, a box per thing, no
-  numbers, nothing clickable but the omp-cloud and Dash names. A layer with more than 8 boxes sets
+  numbers, nothing clickable but the Dash name. A layer with more than 8 boxes sets
   them 7 across; past 21 they start a fourth row and shrink, so look at the plate.
 
 **Sheet 01** (`src/components/drawing/rack/`):
@@ -396,7 +399,7 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   U17–22.
 - The free runs (U3–7, U11–12) are hatched and lettered on the front and side elevations. The
   schedule in the right column has 14 rows in tight rows (`.rk-list--tight` in
-  `src/styles/schedule.css`) and the stamp sits just under it (`y: 668`): another device needs
+  `src/styles/schedule.css`) and the stamp sits just under it (`y: 660`): another device needs
   the stamp moved, and there is no room left for a 15th row without shrinking the lettering.
 - `SheetThumb.astro` draws the cabinet thumb from a fixed id list (it draws `r730` and `r730-2`
   from their front zones, and the servers thumb too: the R730, the R730-2, the Mac mini and the
@@ -432,8 +435,8 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   a zone changed in `rack.ts` changes this sheet too. The plan reuses Sheet 02A's R730 board from
   `r730/geom.ts` (it throws if the two chassis' sizes or fan counts ever differ), with eight cage
   walls, riser 3 absent and a schematic GPU footprint on riser 2 (not dimensioned). Which
-  physical sockets hold the four sticks isn't drawn: all 24 are outlined and the memory block
-  letters A1 A2 B1 B2.
+  physical sockets hold the six sticks isn't drawn: all 24 are outlined and the memory block
+  letters A1 A2 B1 B2 B3 B4.
 - Bays are 0–7 left to right, the cells of zone `bays-0-7`. A drive's `bay` picks the carrier
   tinted in its pool's colour on the front and in Detail B (`.pool-data` lives in
   `src/styles/server-sheet.css`, not `drawing.css`, which the frozen post shares). `r730-2.ts`
@@ -480,11 +483,13 @@ drawing pages (`/lab/`, `/lab/rack/`, `/lab/servers/`, `/lab/r730/`, `/lab/r730-
 |---|---|---|
 | 01 · The cabinet | `src/components/drawing/rack/CabinetSheet.astro` (`rev`, `date`, `revisions`) | same file: `AS BUILT`, tone `ok` |
 | 02 · The servers | `src/components/drawing/servers/ServersSheet.astro` (`rev`, `date`, `revisions`) | same file: `AS BUILT`, tone `ok` |
-| 02A · The R730 | `src/pages/lab/r730.astro` (`rev`, `date`, `revisions`: A and B are the R720xd's history, C is "Redrawn for the R730"). Each REV adds a row to the block at the top right; Detail B and the history tab's table sit just under it (`B.y` in `OrthoViews.astro`, `TY` in `HistoryView.astro`) | `STAMP` in `src/components/drawing/r730/geom.ts`: `AS BUILT`, sub "R730 · 2026-10-02", tone `ok` |
+| 02A · The R730 | `src/pages/lab/r730.astro` (`rev`, `date`, `revisions`: A and B are the R720xd's history, C is "Redrawn for the R730"). Detail B and the history tab's table sit just under the block (`B.y` in `OrthoViews.astro`, `TY` in `HistoryView.astro`) | `STAMP` in `src/components/drawing/r730/geom.ts`: `AS BUILT`, sub "R730 · 2026-10-02", tone `ok` |
 | 02B · The R730-2 | `src/components/drawing/r730-2/R7302Sheet.astro` (`rev`, `date`, `revisions`: A is the R430's first issue, B is "Redrawn for the R730-2") | `STAMP` in `src/components/drawing/r730-2/geom.ts`: `AS BUILT`, sub "R730-2 · 2026-11-12", tone `ok` |
 | 02 · The server (R720xd archive, frozen) | `src/pages/lab/r720xd.astro` (stays REV B) | `STAMP` in `src/components/drawing/r720xd/geom.ts`: `SUPERSEDED`, sub "2026-10-02 · BY THE R730", tone `warn` |
-| 03 · The stack | `src/components/drawing/stack/StackSheet.astro` (`rev`, `date`, `revisions`; the stamp sits under the revision block, so a longer block needs its `y` moved) | same file: `AS BUILT`, tone `ok` |
+| 03 · The stack | `src/components/drawing/stack/StackSheet.astro` (`rev`, `date`, `revisions`; the stamp sits bottom left, the one corner free in both views) | same file: `AS BUILT`, tone `ok` |
 
+- The table shows the latest four revisions (`Sheet.astro`), so it stops growing at four rows; keep
+  each description to a line or two. The list in the source keeps them all.
 - Material drawing change (something drawn appears, disappears, moves, changes size or count, or
   goes dashed ↔ solid) → a new REV: next letter, the sync date, a short description ("Headlamp,
   cert-manager"), appended to `revisions` (oldest first), with `rev` and `date` set to match. Card
@@ -612,7 +617,7 @@ and 390 wide:
 
 - `/`: the lab screen's units, machines and cores match the data.
 - `/lab/`: the title's units, and the tallest rack lit on the same ones; the cabinet and the names
-  beside it; a box and a name for every stack item, omp-cloud and Dash in their colours and linked;
+  beside it; a box and a name for every stack item, Dash in its colour and linked;
   the new changelog entry first, and pointing at it lights its peak on the range above.
 - `/lab/rack/`, `/lab/servers/`, `/lab/r730/`, `/lab/r730-2/`, `/lab/stack/`: every changed part is
   there, solid or dashed as intended, with the right balloon, and the words under the drawing agree.

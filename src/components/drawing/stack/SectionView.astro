@@ -289,7 +289,7 @@ const up = (s: string) => s.toUpperCase();
         {title.map((l, i) => <text class="txt-label" x={x + 12} y={top + 24 + i * 14}>{l}</text>)}
         {lines.map((l, i) => <text class="txt-note" x={x + 12} y={top + 44 + (title.length - 1) * 14 + i * 14}>{up(l)}</text>)}
       </Part>
-      <Balloon at={[x + PW - 16, top + 16]} n={t.n} part={t.id} r={9} />
+      <Balloon at={[x + PW - 12, top + 13]} n={t.n} part={t.id} r={9} />
     </Fragment>
   ))}
 

@@ -158,7 +158,7 @@ const wrap = (text: string, w: number): string[] => {
 const sticks = r7302.memory.sticks.map((k) => `${k.count} × ${k.gb} GB`).join(' + ');
 const blocks = [
   { id: 'perc', x: colX + 16, head: r7302.controller.name.replace('Dell ', ''), lines: [r7302.controller.mode.toUpperCase(), 'EVERY DISK GOES', 'STRAIGHT TO ZFS'], w: 170 },
-  { id: 'dimms', x: colX + 190, head: `${r7302.memory.gb} GB RAM`, lines: [sticks, `SOCKETS ${r7302.memory.fitted.join(' ')}`, `${r7302.memory.sockets - r7302.memory.dimms} OF ${r7302.memory.sockets} EMPTY`], w: 190 },
+  { id: 'dimms', x: colX + 190, head: `${r7302.memory.gb} GB RAM`, lines: [sticks, `IN ${r7302.memory.fitted.join(' ')}`, `${r7302.memory.sockets - r7302.memory.dimms} OF ${r7302.memory.sockets} EMPTY`], w: 190 },
 ];
 
 const cards: [string, Card][] = [
@@ -181,12 +181,13 @@ const desc =
   title="The R730-2"
   desc={desc}
   sheet={[2, 3]}
-  rev="B"
-  date="2026-11-18"
+  rev="C"
+  date="2026-12-24"
   checked="TD"
   revisions={[
     { rev: 'A', date: '2026-11-10', desc: 'First issue (the R430)' },
     { rev: 'B', date: '2026-11-18', desc: 'Redrawn for the R730-2' },
+    { rev: 'C', date: '2026-12-24', desc: 'Six sticks from the R730' },
   ]}
   stamp={{ ...STAMP, x: 1046, y: 650 }}
   interactive

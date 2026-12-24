@@ -32,7 +32,7 @@
     project     default "HOMELAB"
     sheet       [n, of] (default [1, 1]);  scale  default "AS NOTED";  units  default "mm"
     rev date drawn checked   title block fields (drawn default "TD", checked default "—")
-    revisions   { rev, date, desc, by? }[] (oldest first)
+    revisions   { rev, date, desc, by? }[] (oldest first; the table shows the latest four)
     stamp       "PRELIMINARY" or { text, sub?, x?, y?, tone?: 'warn' | 'ok' | 'wip' } (Stamp.astro)
     interactive true when the drawing has parts or view tabs (SVG role="group"; else "img")
     hint        the cue in the toolbar row: true → "Hover or tap anything numbered.", or a string
@@ -93,7 +93,9 @@ const place = (b: Box, withH: boolean): string =>
   `--x:${f((b.x / W) * 100)}%;--y:${f((b.y / H) * 100)}%;--w:${f((b.w / W) * 100)}%` + (withH ? `;--h:${f((b.h / H) * 100)}%` : '');
 
 // Frame furniture (framed sheets only)
-const revH = revisions.length ? 44 + revisions.length * 20 : 0;
+// older revisions drop off the table, so it never grows into the drawing under it
+const latest = revisions.slice(-4);
+const revH = latest.length ? 44 + latest.length * 20 : 0;
 const revBox: Box = { ...L.revTable, h: revH };
 const asideY = L.frame.y + (revH ? revH + 26 : 18);
 const asideBox: Box = { ...L.aside, y: asideY, h: L.titleBlock.y - asideY - 18 };
@@ -210,7 +212,7 @@ const skip = interactive && hasToolbar;
           <caption>Revisions</caption>
           <thead><tr><th scope="col">Rev</th><th scope="col">Description</th><th scope="col">Date</th><th scope="col">By</th></tr></thead>
           <tbody>
-            {revisions.map((r) => (
+            {latest.map((r) => (
               <tr><td>{r.rev}</td><td>{r.desc}</td><td>{r.date}</td><td>{r.by ?? drawn}</td></tr>
             ))}
           </tbody>

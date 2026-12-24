@@ -265,20 +265,23 @@ const cpuBoxes = (): [Box2, Box2] => {
   return [mk(c1), mk(c2)];
 };
 
-/** All DIMM sockets (24), CPU1's first; `fitted` follows the population rule (the first two of each three-socket channel). */
+/** All DIMM sockets (24), CPU1's first; `fitted` follows the population rule (every channel gets a stick before any gets another). */
 export type Socket = Box2 & { fitted: boolean };
 export function dimmSockets(): Socket[] {
   const { sockets, dimms } = server.memory;
   const perChannel = sockets / 8; // 4 channels per CPU, 2 CPUs
-  const fit = dimms / 8;
-  if (!Number.isInteger(perChannel) || !Number.isInteger(fit)) throw new Error('r730 geom: DIMM population does not divide into channels');
+  const perCpu = dimms / 2;
+  if (!Number.isInteger(perChannel) || !Number.isInteger(perCpu)) throw new Error('r730 geom: DIMM population does not divide between the CPUs');
   const per = sockets / 4; // sockets per bank
   const out: Socket[] = [];
   for (const c of cpuBoxes()) {
     const z = c.z + c.d / 2 - TOP.dimmLen / 2;
-    for (const x0 of [c.x - BANK_GAP - BANK_W, c.x + c.w + BANK_GAP]) {
-      for (let i = 0; i < per; i++) out.push({ x: x0 + i * PITCH, z, w: STICK, d: TOP.dimmLen, fitted: i % perChannel < fit });
-    }
+    [c.x - BANK_GAP - BANK_W, c.x + c.w + BANK_GAP].forEach((x0, bank) => {
+      for (let i = 0; i < per; i++) {
+        const channel = (bank * per + i - (i % perChannel)) / perChannel;
+        out.push({ x: x0 + i * PITCH, z, w: STICK, d: TOP.dimmLen, fitted: (i % perChannel) * 4 + channel < perCpu });
+      }
+    });
   }
   return out;
 }
