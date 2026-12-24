@@ -6,9 +6,9 @@
   (R730Cards); the top cover is named but quiet. Board positions are schematic
   (geom.ts).
 
-  The static drawing IS the exploded state (fallback, reduced motion, print). With scroll-driven
-  animations, each part's inner g.xp starts at its assembled offset (--ax, --ay, paper px) and
-  comes apart as the sheet scrolls into view; the page supplies that CSS (see r730.astro).
+  The static drawing IS the exploded state (reduced motion, print). Otherwise, as its tab opens,
+  each part's inner g.xp starts at its assembled offset (--ax, --ay, paper px) and
+  comes apart once; the page supplies that CSS (see r730.astro).
   Needs <R730Defs id={dwg} /> in the same SVG.
 
   <ExplodedView dwg="lab02" />

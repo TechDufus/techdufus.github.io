@@ -141,18 +141,15 @@ const spares = server.drives.filter((d) => !d.pool);
 </BaseLayout>
 
 <style is:global>
-  /* exploded view: faint shroud; the static drawing is the exploded state */
+  /* exploded view: faint shroud */
   .pg-server .xp-see :is(.face-top, .face-front, .face-side) { fill-opacity: .35; }
   .pg-server .xp-wire .ln-med { stroke: var(--dwg-rule); }
-  /* The drawing's box (outside its pan scroller) drives it: assembled when the page opens, apart
-     as the drawing rises, balloons in before it's fully on screen, so the sheet at rest is always
-     the whole picture. */
-  @supports (animation-timeline: view()) {
-    @media screen and (prefers-reduced-motion: no-preference) {
-      .pg-server .dwg__view { view-timeline: --srv-xp block; }
-      .pg-server .xp { animation: srv-xp linear both; animation-timeline: --srv-xp; animation-range: cover 25% cover 42%; }
-      .pg-server .xp-lbl { animation: srv-fade linear both; animation-timeline: --srv-xp; animation-range: cover 40% cover 46%; }
-    }
+  /* Opening the tab plots the server whole, then it comes apart once and stays apart: the static
+     drawing (reduced motion, print) is the exploded state. [data-active] is the open tab: without it
+     the animation runs while the drawing is still hidden. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .pg-server [data-active] .xp { animation: srv-xp 1.2s var(--ease-io) .8s both; }
+    .pg-server [data-active] .xp-lbl { animation: srv-fade .5s ease 1.8s both; }
   }
   @keyframes srv-xp { from { transform: translate(var(--ax, 0px), var(--ay, 0px)); } }
   @keyframes srv-fade { from { opacity: 0; } }
