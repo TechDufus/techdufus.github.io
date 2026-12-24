@@ -15,6 +15,8 @@ category: tech
 ---
 # Trying to automate Talos Linux deployment with Terraform
 
+**Update:** this setup is gone. The old lab ended up on k3s, and in September 2026 I [rebuilt it for an AI operator](/blog/i-rebuilt-my-homelab-for-an-ai-operator/): Talos again, built with OpenTofu this time.
+
 So I heard about Talos Linux from the interwebs and figured I'd give it a shot in my homelab. Something about an immutable OS just for Kubernetes? Sure, why not.
 
 My goal: get a Talos cluster running on Proxmox using only Terraform. No manual clicking around, I'm too lazy. Should be simple enough, just like my neovim config. (which I use btw)
@@ -66,7 +68,7 @@ variable "talos_version" {
   default     = "1.7.6"  # Latest 1.7.x for nocloud support
 }
 ```
-*[View in repo](https://github.com/TechDufus/home.io/blob/main/terraform/proxmox/modules/talos-template/variables.tf#L21-L25)*
+*[View in repo](https://github.com/TechDufus/home.io/blob/b741e02a0d1dbe4a035919832909283bf13445c1/terraform/proxmox/modules/talos-template/variables.tf#L21-L25)*
 
 There's probably a better way with newer versions. Haven't found it.
 
@@ -84,7 +86,7 @@ module "talos_template" {
   vm_storage_pool = "local-lvm"  # Adjust for your Proxmox storage
 }
 ```
-*[View template module](https://github.com/TechDufus/home.io/tree/main/terraform/proxmox/modules/talos-template)*
+*[View template module](https://github.com/TechDufus/home.io/tree/b741e02a0d1dbe4a035919832909283bf13445c1/terraform/proxmox/modules/talos-template)*
 
 The node module clones from the template:
 
@@ -108,7 +110,7 @@ module "control_plane" {
   machine_config      = data.talos_machine_configuration.control_plane.machine_configuration
 }
 ```
-*[View node module](https://github.com/TechDufus/home.io/tree/main/terraform/proxmox/modules/talos-node)*
+*[View node module](https://github.com/TechDufus/home.io/tree/b741e02a0d1dbe4a035919832909283bf13445c1/terraform/proxmox/modules/talos-node)*
 
 Works reliably enough.
 
@@ -128,7 +130,7 @@ xz -d "/tmp/talos-${var.talos_version}-nocloud-amd64.raw.xz"
 rsync -avz --progress "/tmp/talos-${var.talos_version}-nocloud-amd64.raw" \
   root@${var.proxmox_node}:/tmp/
 ```
-*[View full upload logic](https://github.com/TechDufus/home.io/blob/main/terraform/proxmox/modules/talos-template/main.tf#L58-L127)*
+*[View full upload logic](https://github.com/TechDufus/home.io/blob/b741e02a0d1dbe4a035919832909283bf13445c1/terraform/proxmox/modules/talos-template/main.tf#L58-L128)*
 
 Not pretty but it works.
 
@@ -155,7 +157,7 @@ resource "null_resource" "kubeconfig_merge" {
   }
 }
 ```
-*[View full kubeconfig merge logic](https://github.com/TechDufus/home.io/blob/main/terraform/proxmox/environments/dev/main.tf#L295-L388)*
+*[View full kubeconfig merge logic](https://github.com/TechDufus/home.io/blob/b741e02a0d1dbe4a035919832909283bf13445c1/terraform/proxmox/environments/dev/main.tf#L295-L380)*
 
 That backup step? Added after I nuked my kubeconfig. Don't skip it.
 
@@ -183,7 +185,7 @@ cpu_type = "x86-64-v2-AES"
 # Disable memory ballooning
 balloon = 0
 ```
-*[View performance configs](https://github.com/TechDufus/home.io/blob/main/terraform/proxmox/modules/talos-template/main.tf#L112-L116)*
+*[View performance configs](https://github.com/TechDufus/home.io/blob/b741e02a0d1dbe4a035919832909283bf13445c1/terraform/proxmox/modules/talos-template/main.tf#L112-L115)*
 
 The memory ballooning thing: Proxmox tries to be clever about memory but it can mess with Kubernetes.
 
@@ -227,7 +229,7 @@ Docs that actually helped:
 - [Talos Linux Documentation](https://www.talos.dev/docs/) - Pretty good once you get the basics
 - [Proxmox Provider Docs](https://registry.terraform.io/providers/bpg/proxmox/latest/docs) - Essential
 - [Talos Provider Docs](https://registry.terraform.io/providers/siderolabs/talos/latest/docs) - Sparse but necessary
-- [Complete Terraform Code](https://github.com/TechDufus/home.io/tree/main/terraform/proxmox) - The full working implementation
+- [Complete Terraform Code](https://github.com/TechDufus/home.io/tree/b741e02a0d1dbe4a035919832909283bf13445c1/terraform/proxmox) - The full working implementation
 
 If you build something similar, let me know what worked. Still figuring this out.
 

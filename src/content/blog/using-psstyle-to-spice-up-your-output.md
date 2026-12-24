@@ -2,7 +2,7 @@
 title: Using $PSStyle to Spice up your Output
 description: >-
   After looking into this a bit, I found a simple and easy to understand
-  implimentation of to help create cool output.
+  implementation of $PSStyle to help create cool output.
 pubDate: '2022-04-22'
 tags:
   - powershell
@@ -12,7 +12,7 @@ category: tech
 # Creating fancy PowerShell output has never been easier with PowerShell v7.2.
 With PowerShell v7.2, an automatic variable called `$PSStyle` has been added to the PowerShell environment. This variable is a collection of styles that can be applied to the output of PowerShell commands. Accompanied by a feature called PSAnsiRendering, this allows us to easily inject colors, styles, and other formatting into our output.
 
-After looking into this a bit, I found a simple and easy to understand implimentation of `$PSStyle` to help create cool output.
+After looking into this a bit, I found a simple and easy to understand implementation of `$PSStyle` to help create cool output.
 
 This post will not be a deep dive into the `$PSStyle` object, but instead will simply show off how I was able to use it to create a nice looking output without a lot of clutter in my code.
 
@@ -61,7 +61,7 @@ Write-Host "${YELLOW}This text is yellow, but as soon as I ${RESET}reset it, it 
 ![](/img/posts/psstyle_output_reset_example.png)
 **Figure 2: PSStyle Reset Example**
 
-This isn't all that complicated, but it's a good idea to keep in mind that you can use the `$PSStyle` object to create any kind of output you want. What if I want to show some emoji's or symbols? What if I want to write a custom progress indicator? These are all things I lean on when I write output, and I can use `$PSStyle` to do it.
+This isn't all that complicated, but it's a good idea to keep in mind that you can use the `$PSStyle` object to create any kind of output you want. What if I want to show some emojis or symbols? What if I want to write a custom progress indicator? These are all things I lean on when I write output, and I can use `$PSStyle` to do it.
 
 ## Symbols
 

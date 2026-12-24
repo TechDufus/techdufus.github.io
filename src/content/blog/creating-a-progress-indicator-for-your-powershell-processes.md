@@ -20,7 +20,7 @@ This is very simple, but at any point in your script, if you would like some sim
 
 ## The Setup
 
-This section builds on my [previous post](https://matthewjdegarmo.com/powershell/2022/04/22/using-psstyle-to-spice-up-your-output.html), where we are able to leverage the `$PSStyle` object to create a nice looking output. We will use this to define this progress indicator, turning it green (or any other color you'd like.)
+This section builds on my [previous post](/blog/using-psstyle-to-spice-up-your-output/), where we are able to leverage the `$PSStyle` object to create a nice looking output. We will use this to define this progress indicator, turning it green (or any other color you'd like.)
 
 First, we have to define these symbols, in a similar manner to how we did it in the previous post.
 
@@ -55,7 +55,7 @@ Function Write-Spinner() {
 }
 ```
 
-This function will write out the `SPINNER` variable, one character at a time, waiting 65 milliseconds after each character. Notice the `` `b`b `` syntax. This is used to write these symbols 'in place' on the console. This is essnetially typing a `backspace` and then typing the symbol. Instead of displaying the characters side by side (as shown in **Figure 2**), we are displaying them in a 'spiral' pattern.
+This function will write out the `SPINNER` variable, one character at a time, waiting 65 milliseconds after each character. Notice the `` `b`b `` syntax. This is used to write these symbols 'in place' on the console. This is essentially typing a `backspace` and then typing the symbol. Instead of displaying the characters side by side (as shown in **Figure 2**), we are displaying them in a 'spiral' pattern.
 
 ![](/img/posts/spinner_chars.png)
 **Figure 2 - Spinner Characters**
@@ -64,7 +64,7 @@ Now if we call the `Write-Spinner` function, we will see a single rotation of ou
 
 # Usage
 
-Now that we have the groundwork laid for this, here is a simple implimentation of how you might use this.
+Now that we have the groundwork laid for this, here is a simple implementation of how you might use this.
 
 Let's say you have a script that, for some reason, needs to wait for a human to create a certain file before it can continue. We would display a message letting the human know, and then use this indicator to show the script is still running.
 
@@ -110,7 +110,7 @@ The above code would look like this, spinning until the file exists.
 
 I like this effect, where the spinner gets replaced with a check mark. 
 
-Similarly, there's wizzardry we can do to replace this with a warning symbol. Let's say the human sent an interrupt signal, like pressing `CTRL + C` to close the script early. That might look something like this.
+Similarly, there's wizardry we can do to replace this with a warning symbol. Let's say the human sent an interrupt signal, like pressing `CTRL + C` to close the script early. That might look something like this.
 
 ```powershell
 $script:GREEN      = "$($PSStyle.Foreground.Green)"
@@ -159,11 +159,11 @@ Try {
 
 When we press `CTRL + C` during the `Do` loop, we immediately exit the `Try {}` block and head to the `Finally {}` block. Because of this, we never set the `$script:FileExists` variable to `$true`, and the `Write-Host` at the end of the `Finally {}` block will display the warning symbol, and the final warning message.
 
-Note, the ``Write-Host "`b`b${WARNING}"`` line in the `Finally {}` block is able to write this symbol on the same line becase the `Write-Spinner` function writes each line with the `-NoNewline` flag. So any line we write next will be on the same line as the original waiting message.
+Note, the ``Write-Host "`b`b${WARNING}"`` line in the `Finally {}` block is able to write this symbol on the same line because the `Write-Spinner` function writes each line with the `-NoNewline` flag. So any line we write next will be on the same line as the original waiting message.
 
 # BONUS
 
-I hope everything up to this point has made sense so far. But I wanted bring up a situation I ran into recently with this spinner and offer my solution.
+I hope everything up to this point has made sense so far. But I wanted to bring up a situation I ran into recently with this spinner and offer my solution.
 
 `The problem:` What if the `Until ()` condition takes a long time to evaluate?
 
@@ -180,7 +180,7 @@ I'm not going to deep dive into jobs right now, but what you can do when you cre
 
 In your scenario where your `Until ()` condition takes a long time to evaluate, you can use the `Get-Job` command to check the status of the job. If the job is still running, then the spinner will continue to run. If the job is complete, then the spinner will stop. Checking the status of a job is probably **much** faster than whatever condition you are checking for is.
 
-[Here is an example of this](https://gist.github.com/matthewjdegarmo/c4b5dc80f83afdb9861ff0bea0ec18e7). To keep things simple I'm using `Start-Sleep` to simulate a check that takes 1 second to evaluate.
+[Here is an example of this](https://gist.github.com/TechDufus/c4b5dc80f83afdb9861ff0bea0ec18e7). To keep things simple I'm using `Start-Sleep` to simulate a check that takes 1 second to evaluate.
 
 ![](/img/posts/progress_indicator_jobless.gif)
 **Figure 6 - Jobless Progress Indicator**
@@ -192,6 +192,6 @@ Now we see the same slow check, but it's thrown into a job instead.
 
 ## Farewell
 
-And there you have it. I hope you enjoyed this post and see the value in adding something like this to your scripts where it makes sense. Functionally, it doesn't really add any value, it's all asthetic. But if your scripts don't look cool, is it really a good script? 😎
+And there you have it. I hope you enjoyed this post and see the value in adding something like this to your scripts where it makes sense. Functionally, it doesn't really add any value, it's all aesthetic. But if your scripts don't look cool, is it really a good script? 😎
 
 Thanks for tuning in! If you have any questions or comments, feel free to reach out to me on Twitter or GitHub.

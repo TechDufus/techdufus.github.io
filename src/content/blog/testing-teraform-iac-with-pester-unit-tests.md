@@ -26,7 +26,7 @@ For anyone who hasn't been exposed to the term 'Infrastructure as Code' (IaC), t
 
 Terraform is an engine that consumes configuration files written in HashiCorp Configuration Language (HCL) to create infrastructure. Though, HCL by itself is not enough, you also need to choose a provider. A provider is basically a translator that interprets the HCL config against the target platform of the provider.
 
-For example, If you want to use Terraform to manage infrastructure in Azure, you would use the AzureRM provider. This allows you to write your HCL config, and the AzureRM provider knows how to translate that to all the azure-specific resources. The same applies to AWS, VMWare, etc.. Anywhere there's a provider written, you'll be able to keep your HCL syntax, and the provider takes care of the nuances of that platform.
+For example, If you want to use Terraform to manage infrastructure in Azure, you would use the AzureRM provider. This allows you to write your HCL config, and the AzureRM provider knows how to translate that to all the azure-specific resources. The same applies to AWS, VMware, etc.. Anywhere there's a provider written, you'll be able to keep your HCL syntax, and the provider takes care of the nuances of that platform.
 
 ANYWAY, recently I've been using terraform to create entire Azure environments, including all of the networking, VPN connections to our on-prem datacenters, and all of this for each of our environments, (dev, test, prod, etc.)
 
@@ -36,7 +36,7 @@ With all of this infrastructure  living inside of config files, we can easily ge
 
 The idea of writing unit / integration tests for your infrastructure is an idea that may be hard to grasp at first, but once you see the value, it will be hard to go back. 😊
 
-Having testing in place should inherently provide confidence in the changes that you make. Instead of making and change and hoping things will work out, or having to guess and blindly confirm after the fact if things are working, you can proactively catch issues by writing effective and thorough tests ahead of time.
+Having testing in place should inherently provide confidence in the changes that you make. Instead of making a change and hoping things will work out, or having to guess and blindly confirm after the fact if things are working, you can proactively catch issues by writing effective and thorough tests ahead of time.
 
 Would you rather have a test tell you something is broken, or your end users? I thought so..
 
@@ -60,7 +60,7 @@ Let's define these one at a time.
 
 ### Terraform Provider
 
-The following code will go into your `main.ft` file. I will make some references to variables, which we will define later in our `variables.tf` file.
+The following code will go into your `main.tf` file. I will make some references to variables, which we will define later in our `variables.tf` file.
 
 We first need to tell terraform what providers are required, and then define what version of that provider we want to use.
 

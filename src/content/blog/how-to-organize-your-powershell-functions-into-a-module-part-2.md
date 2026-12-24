@@ -12,7 +12,7 @@ category: tech
 ---
 ## In this post, we will be diving into a more advanced way of creating and structuring our PowerShell modules.
 
-If you haven't yet, please head over and check out my [How to organize your powershell functions into a module - Part 1](https://matthewjdegarmo.com/powershell/2020/07/28/how-to-organize-your-powershell-functions-into-a-module-part-1.html) post where we look into the bare necessities of creating a PowerShell module. The example module, public functions, and private functions used in this Part 2 post will be the example **MyADUtils** module we used in the Part 1 post.
+If you haven't yet, please head over and check out my [How to organize your powershell functions into a module - Part 1](/blog/how-to-organize-your-powershell-functions-into-a-module-part-1/) post where we look into the bare necessities of creating a PowerShell module. The example module, public functions, and private functions used in this Part 2 post will be the example **MyADUtils** module we used in the Part 1 post.
 
 Before we get into the details, I want to make this statement; There is no "best" way to create a module...
 
@@ -25,7 +25,7 @@ So, let us begin.
 We will be discussing the following topics:
 - Dot-sourcing
 - Public vs Private folder structure
-- Basic Maintinance
+- Basic Maintenance
 - License Information
 
 
@@ -102,7 +102,7 @@ Once we have this in place, we will be able to run `Import-Module` for this modu
 ![](/img/posts/module_privatefunction_notdefined.jpg)
 **Figure 7 - Importing a Dot-Sourcing Module**
 
-Horray! We are successfully able to import and use our functions! Instead of having to crack open the **.psm1** file and find where the function is defined to make any changes, we can simply locate the public **.ps1** file and make our changes there. For only three functions, this is a bit overkill, but imaging we have 60 different functions, each in their own files, some are public, some are private, others are pester tests, class definitions, format files, etc. You can see how having a structure like this makes it so easy to have a bird's eye view of what is going on, and when you need to change, or add anything, you know exactly where to go.
+Hooray! We are successfully able to import and use our functions! Instead of having to crack open the **.psm1** file and find where the function is defined to make any changes, we can simply locate the public **.ps1** file and make our changes there. For only three functions, this is a bit overkill, but imagine we have 60 different functions, each in their own files, some are public, some are private, others are pester tests, class definitions, format files, etc. You can see how having a structure like this makes it so easy to have a bird's eye view of what is going on, and when you need to change, or add anything, you know exactly where to go.
 
 BUT, notice the error in **Figure 7** when we call `FirstADUtilsFunction`, There is no function `HelperFunction` defined. Let's take care of this by creating a Private file for this function.
 
@@ -149,20 +149,20 @@ Now `FirstADUtilsFunction` is able to call the private function `HelperFunction`
 
 Whew! That was a lot, and I hope you have a better idea of how useful having an organized module structure like this can be helpful.
 
-## Basic Maintinance
+## Basic Maintenance
 
-So at this point, we have recreated the same module functionality that we ended the [Part 1](https://matthewjdegarmo.com/powershell/2020/07/28/how-to-organize-your-powershell-functions-into-a-module-part-1.html) post with. Now we need to discuss some maintinance items.
+So at this point, we have recreated the same module functionality that we ended the [Part 1](/blog/how-to-organize-your-powershell-functions-into-a-module-part-1/) post with. Now we need to discuss some maintenance items.
 
 Notice how when we added the **HelperFunction.ps1** file, we didn't have to do anything else, it was immediately accessible for our public functions to reference (since we have the Private `ForEach-Object` loop in our **.psm1** file). But what about if we want to add another Public function?
 
 We still need to create the **.ps1** file in the Public folder, and define the function inside, but there is one more step we will need to do to have this function usable from the user's session. Do you know what that is?
 
-We will need to declare in the Manifest **.psd1** file that we want to export that function! Let's crack open the **MyADUtils.psd1** file and find the **FunctionToExport** section, and add your new function name, making sure you keep it an array and comma-seperated.
+We will need to declare in the Manifest **.psd1** file that we want to export that function! Let's crack open the **MyADUtils.psd1** file and find the **FunctionToExport** section, and add your new function name, making sure you keep it an array and comma-separated.
 
 ![](/img/posts/module_maintinance_addingafunctionexport.jpg)
-**Figure 11 - Adding a Pubic Function to the Manifest**
+**Figure 11 - Adding a Public Function to the Manifest**
 
-And that's it! Save the Manifest **.psd1** file and viola, that function will be available to use!
+And that's it! Save the Manifest **.psd1** file and voila, that function will be available to use!
 
 ## License Information
 
@@ -176,11 +176,11 @@ Basically everyone in the PowerShell community are rock stars, and provide their
 
 ## You did it...
 
-If you've made it this far, you are a real trooper. I hope the information I've shared helps inspire you into learning more and digging deeper into PowerShell and what it has to offer. Perhaps you can even research some topics I meantioned but didn't explain like Pester and Argument Auto-Completion.
+If you've made it this far, you are a real trooper. I hope the information I've shared helps inspire you into learning more and digging deeper into PowerShell and what it has to offer. Perhaps you can even research some topics I mentioned but didn't explain like Pester and Argument Auto-Completion.
 
-I recently attended the [Chicago Powershell Conference](https://www.chicagopowershell.com/) which was a fantastic event! During one of the sessions, Jeff Hicks gave a presentation **Building a Better Module Structure** which was fantactic, and very well-timed as I was putting this Part 2 post together. It helped reinforce that I was in-line with other's **best practices** for module development.
+I recently attended the [Chicago Powershell Conference](https://web.archive.org/web/20200722030556/https://www.chicagopowershell.com/) which was a fantastic event! During one of the sessions, Jeff Hicks gave a presentation **Building a Better Module Structure** which was fantastic, and very well-timed as I was putting this Part 2 post together. It helped reinforce that I was in-line with others' **best practices** for module development.
 
-Towards the end of his presentation, he dropped a gold nugget on us. He created several functions that will automatically build out a base module structure for you, including the License, changelog, and any other folders you need! I have taken his code from [Make-Module.ps1](https://gist.github.com/jdhitsolutions/6d26c983a13efae93363e0f9a9e2996b) and added a bit of my own, including some of the dynamic path creation used in this post, and some other things. Plus I have yet to make a GitHub Gist, so this is a great excuse to do that! I have posted my slightly adapted version of Jeff Hick's code here. [matthewjdegarmo's New-ModuelBase.ps1](https://gist.github.com/matthewjdegarmo/c316b3a39efe1963dc04e927a60de517)
+Towards the end of his presentation, he dropped a gold nugget on us. He created several functions that will automatically build out a base module structure for you, including the License, changelog, and any other folders you need! I have taken his code from [Make-Module.ps1](https://gist.github.com/jdhitsolutions/6d26c983a13efae93363e0f9a9e2996b) and added a bit of my own, including some of the dynamic path creation used in this post, and some other things. Plus I have yet to make a GitHub Gist, so this is a great excuse to do that! I have posted my slightly adapted version of Jeff Hick's code here. [matthewjdegarmo's New-ModuelBase.ps1](https://gist.github.com/TechDufus/c316b3a39efe1963dc04e927a60de517)
 
 ---
 

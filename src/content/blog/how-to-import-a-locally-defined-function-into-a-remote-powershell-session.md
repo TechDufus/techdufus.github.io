@@ -24,9 +24,9 @@ y { color: Yellow}
 
 I wanted this function to provide colorized output even when running commands in a remote PowerShell session. The issue is that this function lives on my machine and not the remote machine.
 
-I could manually define the definition of the `Write-Status` command inside of each `Invoke-Command` ScriptBlock I was running, but I knew there had to be a better way, expecially since I wanted to run a large code-block and not just a single command at a time.
+I could manually define the definition of the `Write-Status` command inside of each `Invoke-Command` ScriptBlock I was running, but I knew there had to be a better way, especially since I wanted to run a large code-block and not just a single command at a time.
 
-I came across [this solution](https://duffney.io/run-local-functions-remotely-in-powershell/) provided by [Josh Duffney](https://twitter.com/joshduffney), but it provided a way to run a single command at a time, when I needed to inject my function into a whole code-block remotely.
+I came across [this solution](https://web.archive.org/web/20200805224018/https://duffney.io/run-local-functions-remotely-in-powershell/) provided by [Josh Duffney](https://twitter.com/joshduffney), but it provided a way to run a single command at a time, when I needed to inject my function into a whole code-block remotely.
 
 ## Here is my solution for this.
 
@@ -100,7 +100,7 @@ With this solution, I'm able to use my local function in a remote session withou
 
 ## That's all for this one. If you have any questions that I can answer in future posts, or any comments, please reach out!
 
-Here's my basic `Write-Status` cmdlet I'm refering to in this post.
+Here's my basic `Write-Status` cmdlet I'm referring to in this post.
 
 ```powershell
 Function Write-Status() {
@@ -147,7 +147,7 @@ Function Write-Status() {
 }
 ```
 
-**Another quick note**: This does **NOT** work with compiled cmdlets or compiled modules. For example. If you run the following command `(Get-Command Get-ADUser).Definition`, a command from the `ActiveDirectory` module, you do not get the actual code definition back. That is because this module is most likely written in C# and the compiled into a .dll file.
+**Another quick note**: This does **NOT** work with compiled cmdlets or compiled modules. For example. If you run the following command `(Get-Command Get-ADUser).Definition`, a command from the `ActiveDirectory` module, you do not get the actual code definition back. That is because this module is most likely written in C# and then compiled into a .dll file.
 
 BUT when you want to load a module that comes as a .psm1, or has .ps1 files dot-sourced that actually contain the PowerShell definition, this will work.
 

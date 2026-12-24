@@ -11,7 +11,7 @@ category: tech
 ---
 # When scripting authenticated tasks, it's very important to make sure that you are handling credentials properly and not storing plain text passwords in your scripts or modules.
 
-In my new position as a DevOps Engineer, I find myself scripting more and more authenticated tasks. Data gathering from a firewall, ordering signed web certificates against an API, etc... These tasks, amoung many others, require passwords and API keys to get the job done.
+In my new position as a DevOps Engineer, I find myself scripting more and more authenticated tasks. Data gathering from a firewall, ordering signed web certificates against an API, etc... These tasks, among many others, require passwords and API keys to get the job done.
 
 So I write modules and tools that are used by others internally to do these same tasks, so my solution needed to solve this problem for all users using my tools, with their unique credentials, using the same source code. Currently the SecretsManagement module for PowerShell is still in preview so I'm not interested in scripting with those tools until there is a GA release.
 
@@ -30,11 +30,11 @@ Let's tackle these one by one, and finally show off some code. 😊
 
 I thought it would be a good idea to create a private function to handle the retrieving from the user, storing, and retrieving from storage when needed, all in the same function.
 
-Let's invent an overly simplified example and say that we have an Administrator account (**ADMIN-matthewjdegarmo**), that is seperate from a non-admin standard account (**matthewjdegarmo**) in a domain. You want to be able to run scripted tasks that run using the admin credentials, without having to do a **run as** or log in with the admin account. Here we go.
+Let's invent an overly simplified example and say that we have an Administrator account (**ADMIN-matthewjdegarmo**), that is separate from a non-admin standard account (**matthewjdegarmo**) in a domain. You want to be able to run scripted tasks that run using the admin credentials, without having to do a **run as** or log in with the admin account. Here we go.
 
 ## How to store PowerShell Encrypted Credentials
 
-In the context of a module, you are able to create Public and Private functions. (For more information on this, see [How to Organize your PowerShell Functions Into a Module - Part 2](https://matthewjdegarmo.com/powershell/2020/08/03/how-to-organize-your-powershell-functions-into-a-module-part-2.html))
+In the context of a module, you are able to create Public and Private functions. (For more information on this, see [How to Organize your PowerShell Functions Into a Module - Part 2](/blog/how-to-organize-your-powershell-functions-into-a-module-part-2/))
 
 Let's create a Private function called `Get-MyAdminCredential`.
 
@@ -94,7 +94,7 @@ $Credential | Export-Clixml -Path $SomePathWeDecidedOn
 
 ## Where to Store PowerShell Encrypted Credentials
 
-This is a problem that has many solutions. I picked a location that I knew would exist on all of my teammates computers.
+This is a problem that has many solutions. I picked a location that I knew would exist on all of my teammates' computers.
 
 `C:\Users\Public`
 
@@ -216,7 +216,7 @@ If this was our first time calling this `Unlock-Account` cmdlet, we would be pro
 
 The second time we call this cmdlet, `$Credential` would automatically be filled with the encrypted admin credentials and automatically used.
 
-Basically, we are done. Our goal was to securly script an authenticated action, and we have done that. But for this specific AD example, I wanted to offer a bonus feature, free of charge. 🤑🤑🤑
+Basically, we are done. Our goal was to securely script an authenticated action, and we have done that. But for this specific AD example, I wanted to offer a bonus feature, free of charge. 🤑🤑🤑
 
 ## Bonus Code
 
@@ -245,7 +245,7 @@ Function Get-MyAdminCredential() {
         If (-Not(Test-Path $CredFile)) {
             $CredentialParams = @{
                 Message  = "Enter Admin Credentials:"
-                Username = "$($Username.ToLower())"
+                Username = "ADMIN-$($Username.ToLower())"
                 Title    = "Admin Credentials"
             }
             # I'm cool, so I'll use some splatting here.

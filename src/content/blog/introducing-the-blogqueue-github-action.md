@@ -12,7 +12,7 @@ category: tech
 
 Well, that's been me for the past while.. So I thought I'd write some PowerShell to help with that!
 
-I've created a new GitHub Action called [BlogQueue](https://github.com/marketplace/actions/blog-queue-workflow) that will compliment my attention span.
+I've created a new GitHub Action called [BlogQueue](https://github.com/marketplace/actions/blog-queue-workflow) that will complement my attention span.
 
 You see, I go through seasons of focus. What I mean is, I can knock out a good blog post in an hour or so, but there was no incentive for me to continue that focus on a 2nd post. I would finish up a post, publish it to my blog immediately, and that was it until the next time I found that sharp focus to blog.
 
@@ -57,7 +57,7 @@ Now all I need to do is write posts, and make sure they are stored in the folder
 
 ## The Goal
 
-The goal is to assist and motivate me to post more. Anything I can do to automate away any work, no matter how small, is a step forward. Instead of me having to keep track of writing and publishing each individual post. I can simply write posts and store them in this folder. Anyone who subscribes to my blog's [RSS Feed](https://matthewjdegarmo.com/feed.xml) will be notified of new posts, on a schedule, while I'm working away on other fun projects.
+The goal is to assist and motivate me to post more. Anything I can do to automate away any work, no matter how small, is a step forward. Instead of me having to keep track of writing and publishing each individual post. I can simply write posts and store them in this folder. Anyone who subscribes to my blog's [RSS Feed](/feed.xml) will be notified of new posts, on a schedule, while I'm working away on other fun projects.
 
 ## Thank You
 

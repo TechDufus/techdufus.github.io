@@ -64,7 +64,7 @@ $IPs = Merge-CIDRIpRanges -CIDRAddresses (Get-AWSPublicIpAddressRange -Region ca
 $IPs -Join ',' | Set-Clipboard
 ```
 
-This will combine the list of ranges into a single string, separated by commas, and then copy it to you clipboard, ready to `Ctrl + V`.
+This will combine the list of ranges into a single string, separated by commas, and then copy it to your clipboard, ready to `Ctrl + V`.
 
 ### How is this filtering
 

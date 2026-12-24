@@ -7,7 +7,7 @@ tags:
   - function
 category: tech
 ---
-# If you've read my previous posts ([Module Creation - Part 1](https://matthewjdegarmo.com/powershell/2020/07/28/how-to-organize-your-powershell-functions-into-a-module-part-1.html), [Module Creation - Part 2](https://matthewjdegarmo.com/powershell/2020/08/03/how-to-organize-your-powershell-functions-into-a-module-part-2.html)), then you know how to organize functions to create your own PowerShell module, but how do we go about making our own functions in the first place?
+# If you've read my previous posts ([Module Creation - Part 1](/blog/how-to-organize-your-powershell-functions-into-a-module-part-1/), [Module Creation - Part 2](/blog/how-to-organize-your-powershell-functions-into-a-module-part-2/)), then you know how to organize functions to create your own PowerShell module, but how do we go about making our own functions in the first place?
 
 That is what I want to discuss in this post. We will go into some of the basics of creating functions, as well as some other basics of parameter creation, and even making your function an **Advanced Function**, which are things that took me a good while to wrap my head around, so I think the earlier you are exposed to them in your PowerShell journey the better!
 
@@ -19,7 +19,7 @@ We will discuss:
 + The difference between a function and a script.
 + How to create a function.
 + How to create parameters for your function.
-+ Pro's of making your function an **Advanced Function**.
++ Pros of making your function an **Advanced Function**.
 
 ## What is the difference between a function and a script?
 
@@ -44,7 +44,7 @@ function New-Folder {
 }
 ```
 
-Great! We have a function! All we have to do to call this function is type out it's name. If you tried this out, you'll notice that it doesn't do anything. That's because there is no code defined behind this function. Let's add the above PowerShell code to create a folder.
+Great! We have a function! All we have to do to call this function is type out its name. If you tried this out, you'll notice that it doesn't do anything. That's because there is no code defined behind this function. Let's add the above PowerShell code to create a folder.
 
 ```powershell
 function New-Folder {
@@ -68,7 +68,7 @@ Answer: It will create a folder called `FolderName` every time. Wouldn't it be n
 
 ## How to create parameters for your function
 
-We want to be able to manipulate how this function operates by supplying information that it knows how to receive and use. Inside of the function, we can define how many parameters we want the function to be able to recieve, their names, and a whole host of other information depending on your needs.
+We want to be able to manipulate how this function operates by supplying information that it knows how to receive and use. Inside of the function, we can define how many parameters we want the function to be able to receive, their names, and a whole host of other information depending on your needs.
 
 Here is how we create a parameter for this function.
 
@@ -122,7 +122,7 @@ Now if you try to call `New-Folder` as-is, you will be prompted to enter a value
 
 If you enter a value the function will use it, if you just press enter without specifying the value you will get an error since the function now knows **not** to proceed without that value.
 
-Since this is the only parameter defined, we can ommit listing the parameter `-FolderName` and just provide it's value. PowerShell assumes we are providing a value for this one parameter, but just to be sure, let's add another piece of metadata to our parameter like this.
+Since this is the only parameter defined, we can omit listing the parameter `-FolderName` and just provide its value. PowerShell assumes we are providing a value for this one parameter, but just to be sure, let's add another piece of metadata to our parameter like this.
 
 ```powershell
 function New-Folder {
@@ -134,7 +134,7 @@ function New-Folder {
 }
 ```
 
-We can add multiple pieces of information to the `[Parameter()]` section as long as we seperate them with commas. I've added `Position=0` which tells PowerShell, "If the parameter is not named, assume the first value is for this parameter".
+We can add multiple pieces of information to the `[Parameter()]` section as long as we separate them with commas. I've added `Position=0` which tells PowerShell, "If the parameter is not named, assume the first value is for this parameter".
 
 Whether we add `Position=0` or not, we can use the following command.
 
@@ -142,7 +142,7 @@ Whether we add `Position=0` or not, we can use the following command.
 New-Folder SomeOtherName
 ```
 
-## Pro's to making your function an **Advanced Function**
+## Pros to making your function an **Advanced Function**
 
 Congratulations! You now have a working function, that takes input to help customize how it is used! You rock. But we can go one step further and turn our function into an **Advanced Function**. An advanced function can utilize many built-in parameters that PowerShell automatically adds to your function, such as Debug, ErrorAction, ErrorVariable, InformationAction, InformationVariable, OutVariable, OutBuffer, PipelineVariable, Verbose, WarningAction, and WarningVariable.
 

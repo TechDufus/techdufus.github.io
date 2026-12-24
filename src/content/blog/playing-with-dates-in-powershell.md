@@ -52,7 +52,7 @@ We can quick test this. All of the following will return True:
 (Get-Date).AddMonths(-6) -lt (Get-Date).AddMonths(-4) # 6 months ago is less than 4 months ago
 ```
 
-To make this easier to read, you would probably assign these date values to a variable with a name that cooresponds to it's value, like `$Yesterday`, `$Tomorrow`, `$NextYear`, etc.
+To make this easier to read, you would probably assign these date values to a variable with a name that corresponds to its value, like `$Yesterday`, `$Tomorrow`, `$NextYear`, etc.
 
 ## Date Formatting
 

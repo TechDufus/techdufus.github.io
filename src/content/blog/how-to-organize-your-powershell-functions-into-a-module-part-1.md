@@ -13,7 +13,7 @@ Writing functions is a blast. Having a problem, spending time to come up with yo
 
 After a while, it's time to take your PowerShell game to the next level. Taking your separate functions and scripts and gather and organize them into a single module, making your code much easier to manage and distribute. Not to mention that you immediately become a professional upon making your first module, everyone knows that!
 
-Okay, let's get down to business. A PowerShell module is simply a collection of similar functions, with some metadata thrown in. There are many different camps on the 'correct' way to build a module, and each one has it's pros and cons, as well as added complexity. We will start with the most basic and build from there.
+Okay, let's get down to business. A PowerShell module is simply a collection of similar functions, with some metadata thrown in. There are many different camps on the 'correct' way to build a module, and each one has its pros and cons, as well as added complexity. We will start with the most basic and build from there.
 
 ## Module Bare Necessities
 
@@ -45,7 +45,7 @@ Then we save the file and can now import this module manually like this: `Import
 
 Notice after we import, we can use the functions that are exported successfully! Also, we are **not** able to use the functions in the module that aren't exported, like `FourthADUtilsFunction`.
 
-Even though the non-exported functions are not exported to be used in your current PowerShell session, they can however reference each other within the module itself. Let's say you write a function, and it's only purpose is to assist another function within your module, but you don't necessarily want the user to be able to use that function. We can do something like this.
+Even though the non-exported functions are not exported to be used in your current PowerShell session, they can however reference each other within the module itself. Let's say you write a function, and its only purpose is to assist another function within your module, but you don't necessarily want the user to be able to use that function. We can do something like this.
 
 ![](/img/posts/myadutils_usingprivatefunction_screenshot.png)
 **Figure 5 - Using a Private Function**
@@ -85,7 +85,7 @@ This will create a module manifest for you with the provided information. Notice
 
 My goal is to build a module that can justifiably use every value in the manifest. For example: Now that I am able to post my code on Github publicly, I can now include the `-ProjectURI` property and link it to my Github repository. And as you create modules that are more complex, you will be able to use more and more of these metadata.
 
-## Let's wrap this all up and but a bow on it!
+## Let's wrap this all up and put a bow on it!
 
 There's one more thing we need to do to wrap all of this up in a bow. Both the module and the manifest need to be in a folder that is named after the module.
 
