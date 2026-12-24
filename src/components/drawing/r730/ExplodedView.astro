@@ -1,6 +1,6 @@
 ---
 /*
-  ExplodedView: the R730 as built, taken apart: isometric (front-right), parts lifted straight up
+  ExplodedView: the R730 taken apart: isometric (front-right), parts lifted straight up
   out of the chassis (fan row, backplane, CPUs, the DIMM sticks, PERC mini, risers), the drives
   pulled out of their bays and the PSUs out the back. Every balloon is a kit <Part> with a card
   (R730Cards); the top cover is named but quiet. Board positions are schematic
@@ -17,11 +17,10 @@ import View from '../View.astro';
 import Part from '../Part.astro';
 import Balloon from '../Balloon.astro';
 import Leader from '../Leader.astro';
-import Stamp from '../Stamp.astro';
 import { isometric, join, type IsoBoxInput, type Pt } from '../../../lib/drawing/projection';
 import { server } from '../../../data/lab/server';
 import {
-  BAY_H, BAY_Y0, D, EAR, EAR_D, FANS, H, HANDLES, NUM, STAMP, W, WE, O, R, Vl,
+  BAY_H, BAY_Y0, D, EAR, EAR_D, FANS, H, HANDLES, NUM, W, WE, O, R, Vl,
   bayP, bayX, dimmSockets, driveClass, frontDrives, isoBox, n, part, partLabel, spareKind,
 } from './geom';
 
@@ -185,5 +184,4 @@ const order = [parts[0], 'chassis', ...parts.slice(1), 'drives'] as (XPart | 'ch
     ))}
     <Balloon at={[860, 740]} n={NUM.server} to={iso.pt(WE - EAR, H * 0.4, D * 0.45)} part="server" />
   </g>
-  <Stamp x={1046} y={650} {...STAMP} />
 </View>

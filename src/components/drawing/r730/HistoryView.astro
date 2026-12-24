@@ -14,12 +14,11 @@
 */
 import View from '../View.astro';
 import Balloon from '../Balloon.astro';
-import Stamp from '../Stamp.astro';
 import BayStrip from './BayStrip.astro';
 import { server as old } from '../../../data/lab/snapshots/server-2026-09-28';
 import type { DriveId, PoolId } from '../../../data/lab/types';
 import {
-  BAY_H, BAY_Y0, H, NUM, R, STAMP, WE, bayP, bayX, frontDrives, n, driveShort, fitLetter, spareKind,
+  BAY_H, BAY_Y0, H, NUM, R, WE, bayP, bayX, frontDrives, n, driveShort, fitLetter, spareKind,
 } from './geom';
 
 interface Props {
@@ -88,7 +87,7 @@ const TY = 222; // the table's first row: clear of the sheet's revision block ab
 
 <View dwg={dwg} name="history" active={active} x={39} y={39} w={1182} h={813}>
   <!-- ================= R720xd (simplified) ================= -->
-  <View x={50} y={130} w={780} h={220} title="R720XD" scale="AS LAST BUILT · 2026-10-01" labelAt={[165, 140]}>
+  <View x={50} y={130} w={780} h={220} title="R720XD" scale="UNTIL 2026-10-01" labelAt={[165, 140]}>
     <path class="face-front" d={R(X, OLD_Y, S * WE, S * H)} />
     <path class="ln-obj" d={R(X, OLD_Y, S * WE, S * H)} />
     <path class="ln-thin" d={ears.map((z) => `M${n(X + S * (z.x0 === 0 ? z.x1 : z.x0) * WE)} ${n(OLD_Y)}v${n(S * H)}`).join('')} />
@@ -123,7 +122,7 @@ const TY = 222; // the table's first row: clear of the sheet's revision block ab
   ))}
 
   <!-- ================= R730 ================= -->
-  <View x={50} y={400} w={780} h={300} title="R730" scale="AS BUILT · 2026-10-02" labelAt={[165, 630]}>
+  <View x={50} y={400} w={780} h={300} title="R730" scale="SINCE 2026-10-02" labelAt={[165, 630]}>
     <BayStrip dwg={dwg} x={X} y={NEW_Y} s={S} nums="in" letter />
     {frontDrives.map((d) => <Balloon at={[newMid(d.bay), 586]} n={NUM[d.id]} to={[newMid(d.bay), newBottom - 4]} part={d.id} />)}
     <g class="sem-new">
@@ -157,5 +156,4 @@ const TY = 222; // the table's first row: clear of the sheet's revision block ab
     <text class="txt-label" x="60" y="708">THE ARCHIVED R720XD SHEET →</text>
     <path class="dwg-hit" d={R(52, 692, 270, 24)} />
   </a>
-  <Stamp x={1046} y={650} {...STAMP} />
 </View>

@@ -1,5 +1,5 @@
 /**
- * Sheet 02A · The R730, as built: the Dell PowerEdge R730 that replaced the R720xd (2026-10-02).
+ * Sheet 02A · The R730: the Dell PowerEdge R730 that replaced the R720xd (2026-10-02).
  * Sixteen front bays, eight drives, a PERC H730P Mini in HBA mode.
  *
  * The R720xd as it was on 2026-09-28 is frozen in ./snapshots/ for the post and the archive sheet;

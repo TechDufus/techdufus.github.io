@@ -123,7 +123,6 @@ against each other. Narrow turns the rows into side-by-side columns flowing down
 
 ```mdx
 <CompareFigure id="fig-swap" title="The swap" caption="Same disks. Fewer layers between them and ZFS."
-  stamp={{ text: 'AS BUILT', tone: 'ok' }}
   rows={[
     { label: 'Before', note: 'hardware RAID', nodes: [
       { id: 'd7', label: 'Seven disks' }, { id: 'perc', label: 'PERC H710P', tone: 'removed' }, { id: 'pve8', label: 'Proxmox 8.4' } ] },
@@ -233,8 +232,9 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
 - **Cards via templates.** A clickable thing's words live in a `<PartCard>` (a
   `<template data-card={id}>`), never in the SVG. 1–4 short lines: what it is. No telemetry,
   firmware, serials or dates of measurement.
-- **Stamps.** `tone: 'warn'` (red, default) is for "PRELIMINARY", `'ok'` (green) for "AS BUILT",
-  and `'wip'` (amber) for "IN PROGRESS".
+- **Stamps.** Only for a status a reader needs, like "SUPERSEDED" on the R720xd archive. The live
+  sheets have none, and nothing says "as built" (the owner's call). `tone`: `'warn'` (red, default),
+  `'ok'` (green) or `'wip'` (amber).
 - **Copy** is the owner's voice: short, plain, first person, a little funny, never salesy.
   Captions are one line.
 
@@ -273,8 +273,7 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
 ```astro
 <Sheet id="lab03" dwgNo="TD-LAB-03" title="The stack" sheet={[3, 3]} rev="A" date="2026-09-29"
        desc="…one or two sentences…" interactive hint checked="TD"
-       revisions={[{ rev: 'A', date: '2026-09-29', desc: 'First issue' }]}
-       stamp={{ text: 'IN PROGRESS', tone: 'wip' }}>
+       revisions={[{ rev: 'A', date: '2026-09-29', desc: 'First issue' }]}>
   <Fragment slot="toolbar"><ViewTabs dwg="lab03" active="iso" views={[…]} /></Fragment>
   …SVG in paper units: View, Part, Balloon, Dim, Leader, Particles…
   <Fragment slot="cards">…PartCard…</Fragment>

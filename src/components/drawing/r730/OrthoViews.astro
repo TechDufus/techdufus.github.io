@@ -1,6 +1,6 @@
 ---
 /*
-  OrthoViews: Sheet 02A's ORTHOGRAPHIC tab, as built: the TOP VIEW (cover off) above the FRONT,
+  OrthoViews: Sheet 02A's ORTHOGRAPHIC tab: the TOP VIEW (cover off) above the FRONT,
   the REAR beside it, DETAIL B (the populated front bays, big enough to click and to letter)
   and the ZFS POOLS tree (each pool, its hot spare, and any spares that sit in no pool). Detail B
   comes first in the DOM: a balloon click opens its card beside the first part with that id, and
@@ -15,12 +15,11 @@ import Dim from '../Dim.astro';
 import Part from '../Part.astro';
 import Balloon from '../Balloon.astro';
 import Particles from '../Particles.astro';
-import Stamp from '../Stamp.astro';
 import BayStrip from './BayStrip.astro';
 import PlanView from './PlanView.astro';
 import { atScale, join } from '../../../lib/drawing/projection';
 import {
-  BEZEL, D, EAR, EAR_D, FANS, H, HANDLES, NUM, OVERALL, RISERS, STAMP, W, WE,
+  BEZEL, D, EAR, EAR_D, FANS, H, HANDLES, NUM, OVERALL, RISERS, W, WE,
   P, R, bayP, bayX, driveClass, driveShort, frontDrives, n, part, partLabel, place, planAt, pools, psuOpen, rj, rz, spareKind,
 } from './geom';
 
@@ -233,6 +232,4 @@ const wrap = (text: string, w: number): string[] => {
     </g>
     <Balloon at={[rr((psu1.x + psu1.w + psu2r.x) / 2, 0)[0], 764]} n={NUM.psus} to={rr((psu1.x + psu1.w + psu2r.x) / 2, psu1.y + psu1.h - 4)} part="psus" />
   </View>
-
-  <Stamp x={1046} y={650} {...STAMP} />
 </View>

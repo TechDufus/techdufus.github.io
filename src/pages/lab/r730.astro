@@ -40,7 +40,7 @@ const spares = server.drives.filter((d) => !d.pool);
 
 <BaseLayout
   title="The R730 · Sheet 02A"
-  description="Sheet 02A of my homelab drawings: the Dell PowerEdge R730 as built on 2026-10-02. Sixteen front bays, eight drives in three ZFS pools with a hot spare, and a PERC H730P Mini in HBA mode. Top, front and rear views, an exploded view, and how the drives moved over from the R720xd."
+  description="Sheet 02A of my homelab drawings: the Dell PowerEdge R730. Sixteen front bays, eight drives in three ZFS pools with a hot spare, and a PERC H730P Mini in HBA mode. Top, front and rear views, an exploded view, and how the drives moved over from the R720xd."
   ogImage={siteMetadata.media.labSocialImage}
   ogImageAlt={siteMetadata.media.labSocialImageAlt}
 >
@@ -55,14 +55,14 @@ const spares = server.drives.filter((d) => !d.pool);
         id={DWG}
         dwgNo="TD-LAB-02A"
         title="The R730"
-        desc="Dell PowerEdge R730 as built. Orthographic tab: top view with the cover off, front elevation, rear elevation, detail B of front bays 0 to 7 with the eight drives (a hot spare in bay 0), and the three ZFS pools. Exploded tab: the server taken apart, with the drives pulled out. R720xd to R730 tab: where each drive came from in the R720xd and where it sits now, with the four new SSDs."
+        desc="Dell PowerEdge R730. Orthographic tab: top view with the cover off, front elevation, rear elevation, detail B of front bays 0 to 7 with the eight drives (a hot spare in bay 0), and the three ZFS pools. Exploded tab: the server taken apart, with the drives pulled out. R720xd to R730 tab: where each drive came from in the R720xd and where it sits now, with the four new SSDs."
         sheet={[2, 3]}
         rev="E"
         date="2026-12-24"
         checked="TD"
         revisions={[
           { rev: 'A', date: '2026-09-28', desc: 'First issue' },
-          { rev: 'B', date: '2026-09-29', desc: 'As built' },
+          { rev: 'B', date: '2026-09-29', desc: 'Second issue' },
           { rev: 'C', date: '2026-10-03', desc: 'Redrawn for the R730' },
           { rev: 'D', date: '2026-11-10', desc: 'Two spares to the R430' },
           { rev: 'E', date: '2026-12-24', desc: 'Six sticks to the R730-2' },

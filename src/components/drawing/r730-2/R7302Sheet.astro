@@ -1,6 +1,6 @@
 ---
 /*
-  TD-LAB-02B · The R730-2, as built. One orthographic sheet: the TOP VIEW with the cover off above
+  TD-LAB-02B · The R730-2. One orthographic sheet: the TOP VIEW with the cover off above
   the FRONT, the REAR beside it, DETAIL B (the eight bays with their chassis numbers and the four
   drives), and the two ZFS pools, the controller and the memory as lettered blocks. Every number
   comes from src/data/lab/r730-2.ts; the faces are the cabinet's panel line work and the inside
@@ -20,7 +20,7 @@ import PartCard from '../PartCard.astro';
 import Key from '../r730/Key.astro';
 import { atScale, join } from '../../../lib/drawing/projection';
 import { P, R, n, place, planAt } from '../r730/geom';
-import { D, EAR, EAR_D, FRONT, H, NUM, REAR, REAR_OX, STAMP, W, WE, bayRect, bays, dimmBanks, drives, driveShort, part, planPaths, pools, psuBoxes, rz } from './geom';
+import { D, EAR, EAR_D, FRONT, H, NUM, REAR, REAR_OX, W, WE, bayRect, bays, dimmBanks, drives, driveShort, part, planPaths, pools, psuBoxes, rz } from './geom';
 import { r7302, r7302DriveAt } from '../../../data/lab/r730-2';
 import type { Card } from '../../../data/lab/types';
 
@@ -170,7 +170,7 @@ const cards: [string, Card][] = [
 
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 const desc =
-  `Dell PowerEdge R730-2 as built, the R730's chassis with eight front bays. Top view with the cover off: the eight-bay drive cage and backplane, a row of ${words[r7302.fans.count]} fans, two CPUs with ${r7302.memory.sockets} DIMM sockets (${r7302.memory.dimms} fitted), the PERC mini, riser 1, riser 2 with an RTX 3060 in slot ${r7302.gpu.slot}, and two power supplies at the rear; riser 3 is out. ` +
+  `Dell PowerEdge R730-2, the R730's chassis with eight front bays. Top view with the cover off: the eight-bay drive cage and backplane, a row of ${words[r7302.fans.count]} fans, two CPUs with ${r7302.memory.sockets} DIMM sockets (${r7302.memory.dimms} fitted), the PERC mini, riser 1, riser 2 with an RTX 3060 in slot ${r7302.gpu.slot}, and two power supplies at the rear; riser 3 is out. ` +
   `Front and rear elevations. Detail B: the eight front bays with their numbers, ${r7302.drives.map((d) => `a ${d.card.title} in bay ${d.bay}`).join(', ')}, bays ${r7302.drives.length} to ${r7302.bays.front - 1} empty. ` +
   `${words[pools.length][0].toUpperCase()}${words[pools.length].slice(1)} ZFS pools, each a mirror of ${words[pools[0].copies]} drives: ${pools.map((p) => `${p.id} on bays ${p.bays.join(' and ')}`).join(', ')}, behind a ${r7302.controller.name} in ${r7302.controller.mode}. Each numbered part opens a card.`;
 ---
@@ -189,7 +189,6 @@ const desc =
     { rev: 'B', date: '2026-11-18', desc: 'Redrawn for the R730-2' },
     { rev: 'C', date: '2026-12-24', desc: 'Six sticks from the R730' },
   ]}
-  stamp={{ ...STAMP, x: 1046, y: 650 }}
   interactive
   hint
 >

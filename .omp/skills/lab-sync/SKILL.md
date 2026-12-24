@@ -40,11 +40,11 @@ homelab; never write to it.
 | `src/data/lab/stack.ts` | Sheet 03: three layers → groups → items, each `running` or `planned`, with a `card`. Line 1 is the sync marker. | Sheet 03 (`src/components/drawing/stack/*` via `model.ts`) on `/lab/stack/` and the "Layer by layer" list under it; "What runs on it" on `/lab/` (`stack/StackExcerpt.astro`: a box and a name per item, each layer's `title` and `purpose`); the stack thumb on `/lab/` (`rack/SheetThumb.astro`) and on the Sheet 03 card at the end of the AI operator post (`post/SheetLink.astro`); the VMs and the Proxmox version on Sheet 02 |
 | `src/data/lab/rack.ts` | Sheet 01: the cabinet, devices (top-down U), shelves, links, the `/lab/` role list | Sheet 01 on `/lab/rack/` and its lazy views `/lab/rack/views/`; the cabinet excerpt on `/lab/` and the names beside it (`devicesByRole`); "11U used, 13U waiting for a bad idea" (`derived.uUsed`, `derived.uFree`) on `/lab/`, `/lab/rack/` and the home page's lab screen; the lit units of the tallest rack in the `racks` land (`uMap`, through `src/lib/land/data.ts`) on `/lab/` and the home page; the link speeds in the words under Sheet 01; the cabinet thumb; the fronts, names and positions on Sheet 02 |
 | `src/data/lab/servers.ts` | Sheet 02: the four machines that run things (`r730`, `r730-2`, `mini`, `rpi-4b`): job, CPU, cores, threads, memory, storage, OS, what runs on it. The R730's numbers come from `server.ts`, the R730-2's from `r730-2.ts`, the Proxmox version and the VMs on each host from `stack.ts` (a VM is on the R730 unless it has `on: 'r730-2'`), names and positions from `rack.ts`; the Mac mini's and the Pi's numbers are written here | Sheet 02 on `/lab/servers/` (drawing, schedule, cards, the four in words under it); the machine, core and memory line on `/lab/` (`totals`); the machine and core line on the home page's lab screen (`machines`); the links to 02A and 02B on `/lab/` (`sheet`). The servers thumb reads `rack.ts` |
-| `src/data/lab/server.ts` | Sheet 02A: the R730 as built (16 front bays, drives, pools, the PERC H730P Mini in HBA mode, risers, NICs, internal parts) | Sheet 02A on `/lab/r730/` and its lazy views `/lab/r730/views/`; the R730's row on Sheet 02; the kit excerpt `r730/R730Excerpt.astro` (not placed on any page); pools, threads, memory, controller and drive count on Sheet 03; the core and memory totals on `/lab/` and the home page, through `servers.ts` |
-| `src/data/lab/r730-2.ts` | Sheet 02B: the second R730 as built, "R730-2" on the site (8 front bays numbered 0–7 left to right in the `bays-0-7` zone, four drives, two pools, the PERC H730 Mini in HBA mode, CPUs, the DIMMs and their sockets, the GPU, NICs and the uplink from `rack.ts` `links`, PSUs, internal parts) | Sheet 02B on `/lab/r730-2/` (drawing, cards, the facts, the pools); the R730-2's CPU, threads, memory and storage on Sheet 02; the same totals, through `servers.ts` |
+| `src/data/lab/server.ts` | Sheet 02A: the R730 (16 front bays, drives, pools, the PERC H730P Mini in HBA mode, risers, NICs, internal parts) | Sheet 02A on `/lab/r730/` and its lazy views `/lab/r730/views/`; the R730's row on Sheet 02; the kit excerpt `r730/R730Excerpt.astro` (not placed on any page); pools, threads, memory, controller and drive count on Sheet 03; the core and memory totals on `/lab/` and the home page, through `servers.ts` |
+| `src/data/lab/r730-2.ts` | Sheet 02B: the second R730, "R730-2" on the site (8 front bays numbered 0–7 left to right in the `bays-0-7` zone, four drives, two pools, the PERC H730 Mini in HBA mode, CPUs, the DIMMs and their sockets, the GPU, NICs and the uplink from `rack.ts` `links`, PSUs, internal parts) | Sheet 02B on `/lab/r730-2/` (drawing, cards, the facts, the pools); the R730-2's CPU, threads, memory and storage on Sheet 02; the same totals, through `servers.ts` |
 | `src/data/lab/snapshots/` | The R720xd as built on 2026-09-28, **frozen** (its own `server-…` and `types-…`) | Nothing live: only the post `src/content/blog/from-hardware-raid-to-zfs.mdx` (its figures in `src/components/drawing/post/{fig.ts,BayMap,Pools,TwoCables,SheetLink}.astro`, the MDX's own `import { server }`) and the archive `/lab/r720xd/` (+ `/lab/r720xd/views/`, `src/components/drawing/r720xd/`). Never edit it |
 | `src/data/lab/types.ts` | Unions and shapes (`DeviceId`, `DriveId`, `PoolId`, `CardLines`, `Status`) | type-checks all of the above |
-| `labSpec` in `src/data/site.ts` | `lastRevised`/`lastRevisedIso`, `status`, `drawings.sheets` (title, link, `note`, `thumb`, `state`), `changelog`, the desk (`workstation`) | `/lab/`: "Drawn to spec" (`drawings.sheets`), "How it got here" (`changelog`), the page `description` (`lastRevised`). The Sheet 03 card in the AI operator post (its title and `note`). Every `range` land: a peak per changelog day (`src/lib/land/data.ts`). Nothing renders `status`, `lastRevisedIso`, `state` or a changelog `cta`; keep the first three true anyway |
+| `labSpec` in `src/data/site.ts` | `lastRevised`/`lastRevisedIso`, `status`, `drawings.sheets` (title, link, `note`, `thumb`), `changelog`, the desk (`workstation`) | `/lab/`: "Drawn to spec" (`drawings.sheets`), "How it got here" (`changelog`), the page `description` (`lastRevised`). The Sheet 03 card in the AI operator post (its title and `note`). Every `range` land: a peak per changelog day (`src/lib/land/data.ts`). Nothing renders `status`, `lastRevisedIso`, `state` or a changelog `cta`; keep the first three true anyway |
 
 Hand-written copy that does **not** follow the data. Re-read it after every sync and fix what's
 no longer true:
@@ -269,7 +269,7 @@ per node) follow. Check the limits below first.
 
 ### Hardware (`server.ts`, `rack.ts`, `types.ts`)
 
-`server.ts` is the R730 as built. Never edit `src/data/lab/snapshots/` (the frozen R720xd, see
+`server.ts` is the R730. Never edit `src/data/lab/snapshots/` (the frozen R720xd, see
 "The frozen R720xd archive"). The chassis geometry (`dims`, `panels`, `internal`) comes from Dell's
 manuals and is never guessed; `internal` lists only parts the manuals state, in order, with no
 coordinates.
@@ -400,8 +400,7 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
   U17–22.
 - The free runs (U3–7, U11–12) are hatched and lettered on the front and side elevations. The
   schedule in the right column has 14 rows in tight rows (`.rk-list--tight` in
-  `src/styles/schedule.css`) and the stamp sits just under it (`y: 660`): another device needs
-  the stamp moved, and there is no room left for a 15th row without shrinking the lettering.
+  `src/styles/schedule.css`) and room for one or two more above the title block.
 - `SheetThumb.astro` draws the cabinet thumb from a fixed id list (it draws `r730` and `r730-2`
   from their front zones, and the servers thumb too: the R730, the R730-2, the Mac mini and the
   Pi); `FrontView`, `RearView`, `SideView`, `IsoView`, `IsoStack` and `CabinetExcerpt` use ids
@@ -430,8 +429,8 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
 `src/pages/lab/r730-2.astro`; no lazy views, no tabs):
 
 - `R7302Sheet.astro` is the whole sheet: top view, front, rear, Detail B (the bays) and the
-  lettered blocks (the two pools, controller, memory). `geom.ts` holds the geometry, the balloon
-  order (`NUM`) and the `STAMP`.
+  lettered blocks (the two pools, controller, memory). `geom.ts` holds the geometry and the balloon
+  order (`NUM`).
 - The faces are the cabinet's panel line work (`frontPanel`/`rearPanel` in `rack/model.ts`), so
   a zone changed in `rack.ts` changes this sheet too. The plan reuses Sheet 02A's R730 board from
   `r730/geom.ts` (it throws if the two chassis' sizes or fan counts ever differ), with eight cage
@@ -449,8 +448,8 @@ Live data (`server.ts`, `types.ts`, `rack.ts`) can't reach it, but shared code c
 **Sheet 02A · the R730** (`src/components/drawing/r730/`, data `server.ts`; page
 `src/pages/lab/r730.astro`, lazy views `src/pages/lab/r730/views.astro`):
 
-- `geom.ts` holds the geometry (built from `server.dims` and `server.panels`), the balloon order
-  (`NUM`) and the `STAMP`; `page.ts` loads the lazy views; `R730Defs.astro`, `R730Cards.astro`
+- `geom.ts` holds the geometry (built from `server.dims` and `server.panels`) and the balloon order
+  (`NUM`); `page.ts` loads the lazy views; `R730Defs.astro`, `R730Cards.astro`
   (the cards: they must stay on the page so the lazy views' parts are clickable) and `Key.astro`
   (the legend) are page furniture.
 - Tabs: Orthographic, Exploded and "R720xd → R730" (`HistoryView.astro`, the swap). The views are
@@ -478,16 +477,16 @@ drawing pages (`/lab/`, `/lab/rack/`, `/lab/servers/`, `/lab/r730/`, `/lab/r730-
 14; every page CSS ≤ 90 / 24, JS ≤ 64 / 24. Sheets 01 and 03 are the heaviest, at about 65 KB raw;
 `/lab/` is near 50.
 
-## Revisions and stamps
+## Revisions
 
-| Sheet | Revision table, REV, date | Stamp |
-|---|---|---|
-| 01 · The cabinet | `src/components/drawing/rack/CabinetSheet.astro` (`rev`, `date`, `revisions`) | same file: `AS BUILT`, tone `ok` |
-| 02 · The servers | `src/components/drawing/servers/ServersSheet.astro` (`rev`, `date`, `revisions`) | same file: `AS BUILT`, tone `ok` |
-| 02A · The R730 | `src/pages/lab/r730.astro` (`rev`, `date`, `revisions`: A and B are the R720xd's history, C is "Redrawn for the R730"). Detail B and the history tab's table sit just under the block (`B.y` in `OrthoViews.astro`, `TY` in `HistoryView.astro`) | `STAMP` in `src/components/drawing/r730/geom.ts`: `AS BUILT`, sub "R730 · 2026-10-02", tone `ok` |
-| 02B · The R730-2 | `src/components/drawing/r730-2/R7302Sheet.astro` (`rev`, `date`, `revisions`: A is the R430's first issue, B is "Redrawn for the R730-2") | `STAMP` in `src/components/drawing/r730-2/geom.ts`: `AS BUILT`, sub "R730-2 · 2026-11-12", tone `ok` |
-| 02 · The server (R720xd archive, frozen) | `src/pages/lab/r720xd.astro` (stays REV B) | `STAMP` in `src/components/drawing/r720xd/geom.ts`: `SUPERSEDED`, sub "2026-10-02 · BY THE R730", tone `warn` |
-| 03 · The stack | `src/components/drawing/stack/StackSheet.astro` (`rev`, `date`, `revisions`; the stamp sits bottom left, the one corner free in both views) | same file: `AS BUILT`, tone `ok` |
+| Sheet | Revision table, REV, date |
+|---|---|
+| 01 · The cabinet | `src/components/drawing/rack/CabinetSheet.astro` (`rev`, `date`, `revisions`) |
+| 02 · The servers | `src/components/drawing/servers/ServersSheet.astro` (`rev`, `date`, `revisions`) |
+| 02A · The R730 | `src/pages/lab/r730.astro` (`rev`, `date`, `revisions`: A and B are the R720xd's history, C is "Redrawn for the R730"). Detail B and the history tab's table sit just under the block (`B.y` in `OrthoViews.astro`, `TY` in `HistoryView.astro`) |
+| 02B · The R730-2 | `src/components/drawing/r730-2/R7302Sheet.astro` (`rev`, `date`, `revisions`: A is the R430's first issue, B is "Redrawn for the R730-2") |
+| 02 · The server (R720xd archive, frozen) | `src/pages/lab/r720xd.astro` (stays REV B, stamped SUPERSEDED) |
+| 03 · The stack | `src/components/drawing/stack/StackSheet.astro` (`rev`, `date`, `revisions`) |
 
 - The table shows the latest four revisions (`Sheet.astro`), so it stops growing at four rows; keep
   each description to a line or two. The list in the source keeps them all.
@@ -498,10 +497,10 @@ drawing pages (`/lab/`, `/lab/rack/`, `/lab/servers/`, `/lab/r730/`, `/lab/r730-
 - Fold the change into the latest REV (no new letter) only when that REV is dated today and isn't
   published yet: `git cat-file -e origin/main:<sheet file>` fails, or `git show
   origin/main:<sheet file>` doesn't carry that REV. Otherwise add a letter.
-- Sheet 03 is `AS BUILT` (and `labSpec.drawings.sheets[2].state` is `'As built'`) while nothing
-  in `stack.ts` is planned. A planned item turns it back to `IN PROGRESS`, tone `wip`, and
-  `'In progress'`, with its own REV; the line key's "Planned" entry, "(planned)" after the name on
-  `/lab/stack/` and `/lab/`, and the dashed boxes come back by themselves.
+- The live sheets carry no stamp. NEVER put "as built" back, as a stamp or in words (the owner
+  finds it weird); the archive keeps its own.
+- A planned item in `stack.ts` gets Sheet 03 a REV; the line key's "Planned" entry, "(planned)"
+  after the name on `/lab/stack/` and `/lab/`, and the dashed boxes come back by themselves.
 - Post figures carry their own FIG strips: leave them.
 
 ## Changelog and copy

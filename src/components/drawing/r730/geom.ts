@@ -426,9 +426,6 @@ export const driveLetter = (d: Drive): string => driveShort(d) + (d.role === 'sp
 export const fitLetter = (d: Drive, avail: number): string =>
   [driveLetter(d), driveShort(d)].find((t) => monoWidth(t, 9, 0.06) <= avail) ?? driveTag(d);
 
-/** Sheet 02A's stamp: as built since the R730 took the slot. Each view sets it down where it has room (Stamp.astro). */
-export const STAMP = { text: 'AS BUILT', sub: 'R730 · 2026-10-02', tone: 'ok' as const };
-
 /* ------------------------------------------------------------------ balloon numbers */
 /**
  * One numbering for the whole sheet: a part keeps its number in every view it appears in, and

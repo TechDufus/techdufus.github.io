@@ -1,5 +1,5 @@
 /**
- * Sheet 02B · The R730-2, as built: the second Dell PowerEdge R730, which took the R430's place
+ * Sheet 02B · The R730-2: the second Dell PowerEdge R730, which took the R430's place
  * in the Proxmox cluster on 2026-11-12. Eight front bays, four drives in two ZFS mirrors, a PERC
  * H730 Mini in HBA mode, and an RTX 3060 that runs a local LLM.
  *

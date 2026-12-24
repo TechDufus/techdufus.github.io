@@ -120,6 +120,3 @@ export function planPaths() {
 export const NUM: Record<string, number> = Object.fromEntries(
   [...drives.map((d) => d.id), ...pools.map((p) => p.id), 'server', ...r7302.internal.map((p) => p.id)].map((id, i) => [id, i + 1]),
 );
-
-/** Sheet 02B's stamp: as built since the R730-2 joined the cluster. */
-export const STAMP = { text: 'AS BUILT', sub: 'R730-2 · 2026-11-12', tone: 'ok' as const };

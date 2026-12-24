@@ -525,7 +525,7 @@ export const homeOperatingStyle = ['If I repeat something twice, I script it on 
 type LabSpecRow = { k: string; v: string; href?: string; note?: string };
 
 /** A drawing card on /lab/: `thumb` picks the SheetThumb. */
-type LabDrawing = { no: string; title: string; href: string; note: string; thumb: 'cabinet' | 'servers' | 'stack'; state: 'As built' | 'In progress' };
+type LabDrawing = { no: string; title: string; href: string; note: string; thumb: 'cabinet' | 'servers' | 'stack' };
 
 /**
  * The /lab/ page copy. The hardware and the stack themselves live in src/data/lab/ (the drawings'
@@ -557,24 +557,21 @@ export const labSpec: {
         title: 'The cabinet',
         href: '/lab/rack/',
         note: 'The 24U, top to bottom: a shelf of small stuff, the NAS, the gateway, the two servers, the spares.',
-        thumb: 'cabinet',
-        state: 'As built'
+        thumb: 'cabinet'
       },
       {
         no: 'TD-LAB-02',
         title: 'The servers',
         href: '/lab/servers/',
         note: 'The four machines that do the work, at one scale, and what each one runs.',
-        thumb: 'servers',
-        state: 'As built'
+        thumb: 'servers'
       },
       {
         no: 'TD-LAB-03',
         title: 'The stack',
         href: '/lab/stack/',
         note: 'What runs on the metal, in three layers. Nothing dashed.',
-        thumb: 'stack',
-        state: 'As built'
+        thumb: 'stack'
       }
     ]
   },
