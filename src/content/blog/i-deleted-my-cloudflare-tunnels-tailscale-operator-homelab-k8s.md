@@ -16,7 +16,7 @@ created: '2026-02-18'
 ---
 # I Deleted My Cloudflare Tunnels: Tailscale Operator for Homelab K8s
 
-**Update:** I don't run this anymore. I [rebuilt the lab](/blog/i-rebuilt-my-homelab-for-an-ai-operator/) in September 2026 without Tailscale. Apps get their own DNS records now, and Cilium serves them over HTTPS.
+**Update:** I don't run the Tailscale operator anymore. I [rebuilt the lab](/blog/i-rebuilt-my-homelab-for-an-ai-operator/) in September 2026, and Cilium serves my apps over HTTPS now.
 
 I am a tinkerer, not a full-time access policy manager.
 

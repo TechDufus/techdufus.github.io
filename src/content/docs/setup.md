@@ -4,7 +4,7 @@ description: My current workstation + homelab setup, in one place.
 ---
 <h2 id="setup-overview">Setup Overview</h2>
 
-What I run every day: an Omarchy laptop, a CachyOS desktop, a MacBook and an Omarchy desktop in a VM in my lab.
+What I run every day: an Omarchy desktop, an Omarchy laptop and a MacBook.
 
 - Workstation automation lives in [`dotfiles`](https://github.com/techdufus/dotfiles).
 - The homelab is on the [lab page](/lab/), drawn to spec. Its repo is private for now.
@@ -16,7 +16,7 @@ What I run every day: an Omarchy laptop, a CachyOS desktop, a MacBook and an Oma
 
 #### Desktop
 
-A custom build running CachyOS. My everyday desktop lives in a VM [in the lab](/lab/) now, so this one gets to sleep.
+A custom build running Omarchy.
 
 | Component | Item |
 | -- | -- |
