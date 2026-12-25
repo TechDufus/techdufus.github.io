@@ -1,7 +1,12 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import Land from './land/Land.astro';
 import { primaryNavigation, siteMetadata, socialLinks } from '../data/site';
 
+/** The page's colours. */
+type Props = Pick<ComponentProps<typeof Land>, 'theme'>;
+
+const { theme } = Astro.props;
 const links = [
   ...socialLinks.filter((link) => link.href.startsWith('http')),
   { label: 'RSS', href: '/feed.xml' },
@@ -11,7 +16,7 @@ const links = [
 ---
 
 <footer class="foot">
-  <Land scene="dawn" />
+  <Land scene="planet" flat {theme} />
   <div class="wrap">
     <p>Want to talk? Email’s the fastest way to reach me.</p>
     <a class="foot__mail" href={`mailto:${siteMetadata.email}`}>{siteMetadata.email}</a>

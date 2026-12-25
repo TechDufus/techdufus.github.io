@@ -77,14 +77,15 @@ async function draw(card) {
   const { day } = await load('lib/land/shape');
   const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: (({ uMap, uHeight }) => uMap.map((span) => (span.device ? '1' : '0').repeat(uHeight(span.u))).join(''))(await import(/* @vite-ignore */ '/src/data/lab/rack.ts')) };
   const inks = [...document.querySelectorAll('[data-stream]')].map((name) => name.dataset.stream.split(' '));
-  // A post's card stands on the same peak as the post.
+  // A post's card stands on the same peak as the post, in the same colours.
   const row = (cells) => `<li>${cells.map((cell) => `<span>${cell}</span>`).join('')}</li>`;
 
+  const post = { scene: 'range', theme: 'violet', orb: 'rise' };
   const cards = {
-    home: () => ({ scene: 'range', land: 510, words: '<h1>TechDufus</h1>' }),
-    lab: () => ({ scene: 'racks', land: 630, words: '<h1>The lab</h1>' }),
+    home: () => ({ scene: 'planet', land: 510, words: '<h1>TechDufus</h1>' }),
+    lab: () => ({ scene: 'racks', theme: 'tide', orb: 'edge', land: 630, words: '<h1>The lab</h1>' }),
     storage: () => ({
-      scene: 'range', view: [day('2026-09-29')], land: 400,
+      ...post, view: [day('2026-09-29')], land: 400,
       words: `<h2>The storage path,<br>before and after</h2><ul class="path">
         ${row(['Before', 'Seven disks', 'PERC H710P Mini', 'Virtual disks', 'Proxmox VE 8.4'])}
         ${row(['After', 'Six disks', 'HBA330', 'ZFS', 'Proxmox VE 9.2'])}</ul>`
@@ -92,7 +93,7 @@ async function draw(card) {
     operator: async () => {
       const { lanes, stages } = (await load('components/drawing/post/operator/data')).whoDidWhat;
       return {
-        scene: 'range', view: [day('2026-09-30')], land: 360,
+        ...post, view: [day('2026-09-30')], land: 360,
         words: `<h2>I Rebuilt My Homelab<br>for an AI Operator</h2><ul class="lanes">
           ${row(['', ...stages.map(({ stage }) => stage)])}
           ${lanes.map(({ id, label }) => row([label, ...stages.map((stage) => '<i></i>'.repeat(stage[id].length))])).join('')}</ul>`
@@ -101,13 +102,14 @@ async function draw(card) {
     dotfiles: async () => {
       const { question, modes } = (await load('components/drawing/post/dotfiles/data')).whoWrites;
       return {
-        scene: 'range', view: [day('2026-10-11')], land: 240,
+        ...post, view: [day('2026-10-11')], land: 240,
         words: `<h2>I Rebuilt My Dotfiles for<br>the Agent That Writes Them</h2><p>${question.label}</p><ul class="modes">
           ${modes.map(({ when, label }) => row([when, label])).join('')}</ul>`
       };
     }
   };
-  const { scene, view, land, words } = await cards[card]();
+  const { scene, theme = 'ember', orb, view, land, words } = await cards[card]();
+  document.documentElement.dataset.theme = theme;
 
   document.body.innerHTML = `<style>
     astro-dev-toolbar { display: none; }
@@ -134,7 +136,7 @@ async function draw(card) {
   await Promise.all(['800 88px', '700 40px', '650 32px'].map((font) => document.fonts.load(`${font} "Bricolage Grotesque Variable"`)));
 
   const box = document.querySelector('.card');
-  const painter = new Painter({ scene: (await load(`lib/land/scenes/${scene}`))[scene], view }, data, () => {});
+  const painter = new Painter({ scene: (await load(`lib/land/scenes/${scene}`))[scene], theme, orb, view }, data, () => {});
   painter.fit(1200, land);
   const top = 630 - land;
   // The light gives way to small words. The name is big enough to stand in it.
@@ -142,7 +144,7 @@ async function draw(card) {
   let extra;
   if (card === 'home') {
     const { POINTS, POUR, pourUniforms } = await load('lib/land/pour');
-    const ends = [[0.1, 0.4], [0.33, 0.47], [0.83, 0.47], [0.95, 0.36]].map(([x, y], i) => ({ x: painter.W * x, y: painter.H * y, inks: inks[i] }));
+    const ends = [[0.07, 0.42], [0.27, 0.5], [0.73, 0.5], [0.93, 0.42]].map(([x, y], i) => ({ x: painter.W * x, y: painter.H * y, inks: inks[i], words: [-1, -1, -1, -1] }));
     extra = { program: program(POUR, POINTS), count: painter.W * 22, set: pourUniforms(painter, ends, [1, 1, 1, 1], 1) };
   }
   painter.paint({ time: 20, dt: 0, quiet, extra });

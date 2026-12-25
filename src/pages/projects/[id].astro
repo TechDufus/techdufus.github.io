@@ -12,6 +12,7 @@ import Start from '../../components/ui/Start.astro';
 import { linkProps } from '../../components/ui/format';
 import { featuredProjects } from '../../data/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LAND_THEMES } from '../../lib/land/themes';
 import '../../styles/project.css';
 
 export const getStaticPaths = () => featuredProjects.map((project) => ({ params: { id: project.id }, props: { project } }));
@@ -22,7 +23,7 @@ const Body = bodies[project.id];
 const others = featuredProjects.filter(({ id }) => id !== project.id);
 ---
 
-<BaseLayout title={project.name} description={project.description}>
+<BaseLayout title={project.name} description={project.description} theme={LAND_THEMES[project.scene]}>
   <article style={`--c:var(--${project.id})`}>
     <div class="sky">
       <Land scene={project.scene} />

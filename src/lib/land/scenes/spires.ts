@@ -10,8 +10,6 @@ const SETS = [
 
 /** ompcraft: crystal spires, and three pieces that broke free. */
 export const spires: Scene = {
-  ink: '#050705 #130b1d #2a1045 #6a2cae #a24cf0 #ffd23f #fff0b8',
-
   shape({ W, H, tall, put }) {
     SETS.forEach((set, l) => {
       for (let x = 0; x < W; x++) {
@@ -48,5 +46,20 @@ export const spires: Scene = {
       if (abs(z.x) > reach || rnd(c, 71) > up * 3.) continue;
       r = 0; v = -z.y < 1.6 * m ? 5.6 : z.x > reach - 1.5 * m ? (t < .4 ? 5. : 3.) : z.x > wide * .1 ? 4. - t * 1.4 : 2.5 - t;
       v *= mix(k, 1., .85);
+    }`,
+
+  // Crystals all round it, each with a lit side and a dark one.
+  ball: `
+    float turn = atan(q.y, q.x);
+    for (int i = 0; i < 17; i++) {
+      float fi = float(i), a = fi * .3696 + .16 * (rnd(ivec2(i, 0), 73) - .5), off = turn - a;
+      off -= 6.28318 * floor(off / 6.28318 + .5);
+      float wide = R * (.075 + .05 * rnd(ivec2(i, 1), 74)), high = R * (.14 + .34 * pow(rnd(ivec2(i, 2), 75), 1.5)) * smoothstep(.1, 1., wake);
+      float lean = off * far / wide, t = -e / high;
+      if (abs(lean) > 1. || t < -.6 || abs(lean) > 1.15 * (1. - max(0., t))) continue;
+      float bright = lean < -.1 ? 4.5 : 2.5;
+      v = abs(abs(lean) - (1. - max(0., t))) < .22 && t > 0. ? 5.01 : abs(lean + .1) < .14 ? 5.01 : bright;
+      if (dot(q, vec2(.45, .89)) < -.2 * R) v = min(v, 3.5);
+      body = true;
     }`
 };

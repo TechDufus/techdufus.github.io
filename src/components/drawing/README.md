@@ -1,7 +1,7 @@
 # Drawing kit
 
-Engineering drawings for the lab pages and posts, in pale lime lines on black (the `gold` in the
-token and class names is that ink). Everything is built at compile time in
+Engineering drawings for the lab pages and posts, in the page's own colour on black: cyan in the lab,
+gold in the posts (the `gold` in the token and class names is that ink). Everything is built at compile time in
 Astro; the browser only gets SVG, a little CSS and one small script.
 
 | Piece | Path |

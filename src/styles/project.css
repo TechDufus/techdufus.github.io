@@ -1,5 +1,5 @@
 /* A project's own page: src/pages/projects/[id].astro and the bodies in src/components/projects/. */
-.sky h1, .steps, .reads, .others a {
+.sky h1, .steps, .others a {
   font-family: var(--font-display);
   font-weight: 800;
   font-variation-settings: 'opsz' 96;
@@ -33,7 +33,7 @@
 .ground > * {
   grid-column: 2;
 }
-.ground > p:not(.line, .reads) {
+.ground > p:not(.line) {
   font-size: 1.1875rem;
   line-height: 1.65;
   color: var(--ink-2);
@@ -55,7 +55,6 @@
 }
 
 .ground > .steps,
-.ground > .reads,
 .ground > img {
   grid-column: 1 / -1;
   justify-self: center;
@@ -86,20 +85,6 @@
 }
 html:not(.js) .ask button {
   display: none;
-}
-
-.reads {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 0.4em;
-  margin-bottom: 20px;
-  font-size: clamp(2.5rem, 7vw, 6.25rem);
-  line-height: 0.98;
-  color: var(--c);
-}
-.reads b {
-  font-weight: inherit;
 }
 
 .ground img {

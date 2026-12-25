@@ -32,6 +32,7 @@ const ownSheets = machines.flatMap((m) => (m.sheet ? [{ href: m.sheet.href, name
   <div class="pg-lab" id="top">
     <Opening
       scene="racks"
+      orb="edge"
       titleId="lab-title"
       title={`${rack.uUsed}U used, ${rack.uFree}U waiting for a bad idea.`}
       lead="A small data center in my house. I own it. An AI agent operates it."
@@ -73,7 +74,7 @@ const ownSheets = machines.flatMap((m) => (m.sheet ? [{ href: m.sheet.href, name
 
     <section id="changelog" aria-labelledby="log-title">
       <div class="lab-range">
-        <Land scene="range" />
+        <Land scene="planet" />
         <h2 class="big" id="log-title">How it got here</h2>
       </div>
       <ol class="wrap lab-log">

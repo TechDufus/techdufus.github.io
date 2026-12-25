@@ -58,7 +58,7 @@ const product = tags.map((tag) => PRODUCTS.find((p) => p.tags.includes(tag))).fi
 >
   <article class="post" aria-labelledby="post-title" itemscope itemtype="https://schema.org/BlogPosting">
     <meta itemprop="headline" content={meta.title} />
-    <Opening scene="range" focus={isoDate(meta.date)} title={meta.title} titleId="post-title">
+    <Opening scene="range" orb="rise" focus={isoDate(meta.date)} title={meta.title} titleId="post-title">
       <div class="facts">
         <p>
           <span class="by" itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="/about/" rel="author" itemprop="url"><span itemprop="name">{author}</span></a></span>

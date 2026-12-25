@@ -1,13 +1,10 @@
 import { hash, unit, type Scene } from '../shape';
-import { range } from './range';
 
 /** Rack units are smaller the further away a row stands. The shader does the same sum. */
 const FAR = [0.38, 0.5, 0.66, 0.8];
 
 /** The lab: rows of racks, and his own cabinet the tallest, with its real units lit. */
 export const racks: Scene = {
-  ink: range.ink,
-
   shape({ W, H, tall, put }, { units }) {
     // extra = rack * 10000 + cells from its left side * 100 + cells from its right side
     const rack = (l: number, id: number, x0: number, w: number, top: number) => {

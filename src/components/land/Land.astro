@@ -7,31 +7,41 @@
  * light pours from the range's summit to every [data-stream="#ink #ink"] there.
  * To light single days on the whole range:
  *   document.dispatchEvent(new CustomEvent('land:light', { detail: ['2026-10-11'] })), null to reset.
+ * It wears the page's colours (src/lib/land/themes.ts), except a project's own land.
  */
 import { landData } from '../../lib/land/data';
-import { day } from '../../lib/land/shape';
+import { day, type Orb } from '../../lib/land/shape';
+import { LAND_THEMES, themeOf, type Theme } from '../../lib/land/themes';
 
 interface Props {
-  scene: 'range' | 'clouds' | 'aurora' | 'spires' | 'dunes' | 'racks' | 'dawn' | 'flat';
+  /** `planet` is a curved horizon with his work on it as peaks, or bare with `flat`. */
+  scene: 'range' | 'planet' | 'racks' | 'clouds' | 'aurora' | 'spires' | 'dunes';
+  flat?: boolean;
   /** ISO date of a post: the range close up, that post's peak lit in the middle. Two dates, older first, stand at a quarter and three quarters. */
   focus?: string | [string, string];
+  /** A planet in its sky, or under it. */
+  orb?: Orb;
   /** First light behind the land. */
   dawn?: boolean;
+  theme?: Theme;
   /** Its own still picture, by name in public/img/land/, where the scene's would not do. */
   still?: string;
 }
 
-const { scene, focus, dawn = false, still: own } = Astro.props;
+const { scene, flat = false, focus, orb, dawn = false, theme = LAND_THEMES[scene] ?? themeOf(Astro.url.pathname), still: own } = Astro.props;
 const data = await landData();
 const near = focus ? [focus].flat().map(day) : undefined;
-const quiet = scene === 'dawn' || scene === 'flat';
 const place = {
-  scene: quiet ? 'range' : scene,
-  view: scene === 'dawn' ? 'low' : scene === 'flat' ? 'flat' : near,
-  dawn: scene === 'dawn' ? 0.75 : dawn ? 0.8 : undefined,
-  data: { days: scene === 'range' ? data.days : [], units: scene === 'racks' ? data.units : '' }
+  scene,
+  theme,
+  view: flat ? 'flat' : near,
+  orb,
+  dawn: dawn ? 0.8 : undefined,
+  data: { days: (scene === 'range' || scene === 'planet') && !flat ? data.days : [], units: scene === 'racks' ? data.units : '' }
 };
-const still = `/img/land/${own ?? (near ? (near.length > 1 ? 'pair' : 'focus') : dawn && scene === 'range' ? 'range-dawn' : scene)}`;
+/* scripts/land-stills.mjs draws one for every name the pages ask for. */
+const name = own ?? [scene, flat && 'flat', near && (near.length > 1 ? 'pair' : 'focus'), orb, dawn && 'dawn', !LAND_THEMES[scene] && theme].filter(Boolean).join('-');
+const still = `/img/land/${name}`;
 ---
 
 <div class="land" aria-hidden="true" data-place={JSON.stringify(place)} style={`--still:url(${still}.webp);--still-tall:url(${still}-tall.webp)`}>

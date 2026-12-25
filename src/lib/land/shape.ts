@@ -8,8 +8,26 @@ export type LandData = {
   units: string;
 };
 
-/** Where to stand on the range: all of it, two quiet stretches, or close up on one to three lit days, oldest first. */
-export type View = 'whole' | 'low' | 'flat' | number[];
+/** Where to stand: all of it, the bare ground, or on the range close up on one to three lit days, oldest first. */
+export type View = 'whole' | 'flat' | number[];
+
+/**
+ * Planets in the sky: the middle, as shares of the width and height; the radius, of the height; how deep its
+ * light goes, of the radius; and the most the radius may be of the width. The second is for a picture that is
+ * not much wider than it is high.
+ */
+export const ORBS: Record<Orb, [wide: Place, tall: Place]> = {
+  /** Rising behind the land, its top half up. */
+  rise: [[0.5, 0.03, 0.44, 0.26], [0.5, 0.08, 0.33, 0.28]],
+  /** Clear of the ground, off to one side of the summit. */
+  aside: [[0.25, 0.32, 0.27, 0.3], [0.24, 0.31, 0.16, 0.32]],
+  /** Large, half out of the picture on the left, and behind what stands there. */
+  edge: [[0.02, 0.54, 0.34, 0.3, 0.152], [0.2, 0.34, 0.2, 0.32]],
+  /** Small and whole, instead of the land: what the scene is seen from far away. */
+  ball: [[0.5, 0.36, 0.26, 0.34, 0.33], [0.5, 0.36, 0.24, 0.34, 0.33]]
+};
+type Place = [x: number, y: number, radius: number, light: number, most?: number];
+export type Orb = 'rise' | 'aside' | 'edge' | 'ball';
 
 export type Frame = {
   W: number;
@@ -21,8 +39,6 @@ export type Frame = {
 };
 
 export type Scene = {
-  /** Seven inks, from the night to the hottest light. */
-  ink: string;
   shape: (frame: Frame, data: LandData, view: View) => void;
   /** GLSL: light on the ground, into `v`. */
   ground: string;
@@ -34,6 +50,11 @@ export type Scene = {
   front?: string;
   /** GLSL functions the parts above use. */
   glsl?: string;
+  /**
+   * GLSL: the whole place as a small planet, on top of its plain globe. `q` is the way from its middle, `R` its
+   * radius, `e` how far inside its edge, `face` the light on it; sets `v`, and `body` where there is something.
+   */
+  ball?: string;
   /** GLSL: sideways drift of the four ridges, a vec4 in cells. */
   drift?: string;
 };

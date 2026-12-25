@@ -33,7 +33,7 @@
 .fg .fg-h{fill:var(--gold-light);font-weight:500}
 .fg .txt-label{letter-spacing:.06em}
 
-/* tones: default is the kit's lime ink; new/removed are the kit's sem-* */
+/* tones: default is the kit's ink; new/removed are the kit's sem-* */
 .fg-keep{--dwg-obj:var(--ink-2);--flow:var(--ink-2)}
 .fg-keep .txt-label{fill:var(--ink)}
 .fg-planned{--dwg-obj:var(--gold);--flow:var(--muted)}

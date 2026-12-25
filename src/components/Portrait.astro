@@ -1,0 +1,39 @@
+---
+/**
+ * Matthew, hung in the sky of an opening like a planet: <Portrait slot="beside" /> in an <Opening>.
+ * The photo is a plain photo. Only its edge is pixels, drawn over it by src/lib/land/rim.ts.
+ */
+---
+
+<div class="portrait" data-rim>
+  <div class="portrait__photo"><img src="/img/profile/techdufus.webp" alt="Matthew DeGarmo" width="1122" height="1122" fetchpriority="high" /></div>
+  <div class="portrait__still"></div>
+</div>
+
+<script>
+  import { onScreen } from '../lib/land/place';
+  import { encircle } from '../lib/land/rim';
+
+  document.querySelectorAll<HTMLElement>('[data-rim]').forEach((box) => onScreen(box, () => encircle(box)));
+</script>
+
+<style>
+  .portrait { position: absolute; left: 26%; top: 59%; height: 37%; max-height: 37vw; aspect-ratio: 1; translate: -50% -50%; }
+  /* A little of the photo's own backdrop over his head, so his hair stands clear of the edge. */
+  .portrait__photo { height: 100%; border-radius: 50%; overflow: hidden; background: #393633; }
+  .portrait img { width: 100%; height: 100%; translate: 0 3.5%; }
+  /* The night comes in a little at the edge, where the pixels are. */
+  .portrait__photo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, transparent 72%, rgb(6 5 6 / .5)); }
+  .portrait :global(canvas) { position: absolute; z-index: 1; image-rendering: pixelated; pointer-events: none; }
+  .portrait__still { display: none; position: absolute; z-index: 1; inset: -30%; background: url(/img/land/rim-sand.webp) 50% / 100% 100%; image-rendering: pixelated; pointer-events: none; }
+  .land--still :global(canvas) { display: none; }
+  :global(html:not(.js)) .portrait__still, .land--still .portrait__still { display: block; }
+  @media (max-width: 700px) {
+    .portrait { left: 27%; top: 62%; height: 28%; max-height: 44vw; }
+  }
+  /* On paper there is no sky: a plain round photo under the words. Its shade would print as a white disc. */
+  @media print {
+    .portrait { position: relative; left: 0; top: 0; translate: none; height: 40mm; max-height: none; margin-block: 14pt; }
+    .portrait :global(canvas), .portrait__still, .portrait__photo::after { display: none !important; }
+  }
+</style>

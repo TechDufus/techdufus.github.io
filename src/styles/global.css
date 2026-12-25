@@ -4,7 +4,7 @@
 
    .wrap      centred page column, 1160px       .read   680px reading column
    .big       section heading                   .line   one large sentence under a heading
-   .do        pill button, colour from --c      .go     text link, lime from --c
+   .do        pill button, colour from --c      .go     text link, colour from --c
    .rows      list of large linked rows, separated by space only
    .link .arrow .h1 .lede .eyebrow .tok-*       kept for the drawing sheets
    .code-block .code-copy                       code with a copy button
@@ -138,14 +138,16 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(.2em); }
 
 /* On paper: the words, black on white. */
 @media print {
-  :root {
+  :root:root {
     color-scheme: light;
     --bg: #fff; --bg-deep: #fff; --surface: #f4f4f4; --surface-2: #f4f4f4; --surface-lit: #f4f4f4;
     --ink: #000; --ink-2: #1a1a1a; --ink-hi: #000; --muted: #444; --faint: #555;
     --line: #ccc; --line-2: #bbb; --line-3: #999; --line-ink: #999;
     --accent: #000; --accent-hi: #000; --accent-line: #777; --gold-light: #000; --gold-pale: #000;
+    --omp-cloud: #000; --dash: #000; --ompcraft: #000; --yahwai: #000; --dwg-steel-ink: #000;
   }
   body { font-size: 11pt; }
+  .do { background: none; color: #000; } /* printers leave backgrounds out */
   [data-site-nav], .foot, .land, .night, .code-copy { display: none !important; }
   .opening { display: block !important; min-height: 0 !important; margin: 0 !important; text-align: left !important; }
   .opening__sky { display: block !important; justify-items: start !important; max-width: none !important; padding: 0 !important; }

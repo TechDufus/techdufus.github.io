@@ -3,15 +3,21 @@ import { linkProps } from '../ui/format';
 import { dash } from '../../data/site';
 ---
 
-<p class="reads">
-  <b>Proxmox</b> <b>Kubernetes</b> <b>Flux</b> <b>hardware</b> <b>storage</b> <b>alerts</b> <b>service status</b>
-</p>
+<img
+  src="/img/projects/dash.webp"
+  alt="dash’s overview: counts for alerts, nodes, VMs, power and heat, a map from two servers to their VMs and apps, and a list of what needs attention."
+  width="1600"
+  height="1000"
+  loading="lazy"
+  decoding="async"
+/>
 <p class="line">The whole lab on one screen, worst problems first.</p>
 <p>
-  It’s one Go binary with a live web UI. Run it with Docker, on a Linux host, or in Kubernetes with the Helm
-  chart. It writes in three places only, each off until you turn it on. Mine runs in the cluster
-  <a href="/lab/stack/">in my lab</a>. It’s open source, MIT.
+  It reads Proxmox, Kubernetes, Flux, hardware, storage, alerts and service status. It’s one Go binary with a live web
+  UI. Run it with Docker, on a Linux host, or in Kubernetes with the Helm chart. It writes in three places only, each off
+  until you turn it on.
 </p>
+<p>The picture is the recorded demo. Mine runs in the cluster <a href="/lab/stack/">in my lab</a>. It’s open source, MIT.</p>
 <p class="ways">
   <a class="go" {...linkProps(dash.href)}>Take the tour</a>
   <a class="go" {...linkProps(dash.more.href)}>{dash.more.label}</a>

@@ -21,6 +21,15 @@ function axis(days: number[], tall: boolean) {
   };
 }
 
+/** How high his work stands at each column, 0 to 1. */
+export function summits(W: number, tall: boolean, days: number[]): number[] {
+  const { day, end } = axis(days, tall);
+  const total = (d: number) => days.reduce((s, e) => s + bump(d - e, 10, 54), 0);
+  const heights = Array.from({ length: W }, (_, x) => Math.max(...[0.17, 0.5, 0.83].map((s) => total(day((x + s) / W)))));
+  const max = Math.max(...heights);
+  return heights.map((h, x) => (h / max) * (1 - smooth((x / W - end) / 0.1)));
+}
+
 /** Where each day's work stands on screen, 0 to 1, and which places are lit. */
 function stand(days: number[], lit: number[]) {
   if (lit.length === 1) {
@@ -47,27 +56,11 @@ export function spotlight(W: number, tall: boolean, data: LandData, lit: number[
 }
 
 export const range: Scene = {
-  ink: '#050705 #0d150c #10291b #1d6140 #5cb548 #d2fa5a #f1f8dc',
-
   shape({ W, H, tall, put }, { days }, view: View) {
-    if (view === 'flat' || view === 'low') {
-      const low = view === 'low';
+    if (typeof view === 'string') {
+      const { day, end } = axis(days, tall), heights = summits(W, tall, days);
       for (let x = 0; x < W; x++) {
-        const n = (x / W) * (tall ? 0.6 : 1);
-        put(x, 0, H * (low ? 0.2 + 0.13 * rough(n * 5, 300) + 0.05 * Math.abs(x / W - 0.5) : 0.135 + 0.012 * rough(n * 3, 320)));
-        put(x, 1, H * (low ? 0.155 + 0.12 * rough(n * 6, 304) : 0.115 + 0.008 * rough(n * 4, 324)), 0.7);
-        put(x, 2, H * (low ? 0.115 + 0.07 * rough(n * 4, 308) : 0.09 + 0.006 * rough(n * 5, 328)), low ? 0.8 : 1);
-        put(x, 3, H * (low ? 0.05 + 0.05 * rough(n * 5, 312) : 0.03), 0.5);
-      }
-      return;
-    }
-    if (view === 'whole') {
-      const { day, end } = axis(days, tall);
-      const total = (d: number) => days.reduce((s, e) => s + bump(d - e, 10, 54), 0);
-      const heights = Array.from({ length: W }, (_, x) => Math.max(...[0.17, 0.5, 0.83].map((s) => total(day((x + s) / W)))));
-      const max = Math.max(...heights);
-      for (let x = 0; x < W; x++) {
-        const n = x / W, d = day(n), h = (heights[x] / max) * (1 - smooth((n - end) / 0.1)), edge = smooth((n - end - 0.02) / 0.3);
+        const n = x / W, d = day(n), h = heights[x], edge = smooth((n - end - 0.02) / 0.3);
         const far = days.reduce((s, e) => s + Math.exp(-(((d - e) / 150) ** 2)), 0);
         put(x, 0, H * (0.13 + Math.min(0.24, (0.2 * far) / 12) * (1 - edge) + 0.13 * edge + 0.09 * rough(n * 7, 3)));
         put(x, 1, H * (0.1 + 0.16 * smooth((n - 0.5) / 0.25) * (1 - smooth((n - 0.8) / 0.3)) + 0.12 * rough(n * 9, 9)));

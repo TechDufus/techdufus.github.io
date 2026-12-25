@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Opens every built page in a headless browser, desktop and phone, and fails on what a visitor would
-// trip over: script errors, files that don't load, links to nowhere, sideways scrolling.
+// trip over: script errors, files that don't load, links to nowhere, sideways scrolling, a land with no
+// still picture to stand in for it.
 // Run it after `npm run build`. Name some pages to check only those; --shots <dir> keeps a picture of
 // each, with reduced motion so everything has settled.
 //
@@ -46,15 +47,17 @@ async function worker() {
     await browser.send('Emulation.setDeviceMetricsOverride', { width: screen.width, height: screen.height, deviceScaleFactor: 1, mobile: false });
     await browser.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: screen.motion }] });
     await browser.open(site + page);
-    const { wide, links } = await browser.run(async () => {
+    const { wide, links, stills } = await browser.run(async () => {
       await new Promise((done) => setTimeout(done, 400)); // what loads after the page
       const root = document.documentElement;
       return {
         wide: root.scrollWidth - root.clientWidth,
-        links: Array.from(document.links).filter((a) => a.origin === location.origin).map((a) => a.pathname + a.hash)
+        links: Array.from(document.links).filter((a) => a.origin === location.origin).map((a) => a.pathname + a.hash),
+        stills: Array.from(document.querySelectorAll('.land[data-place]')).flatMap(({ style }) => ['--still', '--still-tall'].map((name) => style.getPropertyValue(name).replace(/^url\(["']?|["']?\)$/g, '')))
       };
     });
     errors.forEach(report);
+    for (const still of new Set(stills)) if (!target(still)) report(`has no ${still}: run scripts/land-stills.mjs`);
     if (wide > 0) report(`scrolls sideways by ${wide}px`);
     for (const link of new Set(links)) {
       const [pathname, id] = link.split('#').map(decodeURIComponent);

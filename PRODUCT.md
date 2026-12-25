@@ -34,7 +34,7 @@ Static Astro site on GitHub Pages. No server, no accounts, no live lab data. Vis
 ## Brand Commitments
 
 - The name TechDufus and his first-person voice: plain, dry, honest about mistakes.
-- The Horizon design: one pixel-lit skyline through the whole site, green for his own work, each product in its own land and colours. He picked it on 2026-12-23 after rejecting anything busier.
+- The Horizon design: pixel-lit lands and planets through the whole site. Each page has the colours of its word on Home, and each product its own planet and land. He picked the pixel look on 2026-12-23 after rejecting anything busier, and asked for more colours and planets on 2026-12-24, with pass.omp.sh as the reference for both.
 - Simplicity he admires: the stencil.so sites. One picture, few words, lots of black.
 - References he named: sero-ai.dev (0xSero) and mia-ai.net (Mia). They set the bar for offering products beside the work, not the look.
 

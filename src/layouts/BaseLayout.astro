@@ -3,6 +3,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import { siteMetadata } from '../data/site';
+import { themeOf, type Theme } from '../lib/land/themes';
 import '../styles/global.css';
 
 interface Props {
@@ -19,6 +20,8 @@ interface Props {
   modifiedTime?: string;
   /** false on a page that already ends the way the footer does. */
   footer?: boolean;
+  /** The page's colours, where its address doesn't say. */
+  theme?: Theme;
 }
 
 const {
@@ -33,7 +36,8 @@ const {
   twitterCard = 'summary_large_image',
   publishedTime,
   modifiedTime,
-  footer = true
+  footer = true,
+  theme = themeOf(Astro.url.pathname)
 } = Astro.props;
 
 const resolveAbsolute = (value: string): string =>
@@ -47,7 +51,7 @@ const socialImage = resolveAbsolute(ogImage ?? siteMetadata.media.defaultSocialI
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -91,7 +95,7 @@ const socialImage = resolveAbsolute(ogImage ?? siteMetadata.media.defaultSocialI
     <main id="main">
       <slot />
     </main>
-    {footer && <Footer />}
+    {footer && <Footer {theme} />}
     <script>
       import '../scripts/site';
     </script>

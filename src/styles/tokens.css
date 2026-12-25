@@ -1,30 +1,34 @@
-/* Horizon: one night, one light. The drawing kit reads these names too. */
+/* Horizon: one night, and a colour for each side of him. The drawing kit reads these names too. */
 :root {
   color-scheme: dark;
 
-  --bg: #050705;
-  --bg-deep: #020302;
-  --surface: #0b100a;
-  --surface-2: #11180f;
-  --surface-lit: #1a2416;
+  /* A page's colour, and the one it is lit against, which tints everything quiet. The layout sets
+     data-theme; the lands wear the same themes in src/lib/land/themes.ts. */
+  --accent: #ff9560;
+  --tint: #e98852;
 
-  --ink: #edf3e4;
-  --ink-2: #c5cfbb;
-  --ink-hi: #fbfff4;
-  --muted: #98a48f;
-  --faint: #7d8975;
-  --line-ink: #41533a;
-  --line: #1c251a;
-  --line-2: #2b3827;
-  --line-3: #41533a;
+  --bg: #060506;
+  --bg-deep: #030203;
+  --surface: color-mix(in srgb, var(--tint) 5%, #0a090b);
+  --surface-2: color-mix(in srgb, var(--tint) 7%, #100e11);
+  --surface-lit: color-mix(in srgb, var(--tint) 11%, #171418);
 
-  /* The lit side of the range. The drawings call it gold; it is their ink. */
-  --accent: #d2fa5a;
-  --accent-hi: #eaffa0;
-  --accent-line: #6f8a2c;
+  --ink: color-mix(in srgb, var(--tint) 4%, #f5f3f1);
+  --ink-2: color-mix(in srgb, var(--tint) 10%, #cdc9c6);
+  --ink-hi: #fffefc;
+  --muted: color-mix(in srgb, var(--tint) 16%, #a19c99);
+  --faint: color-mix(in srgb, var(--tint) 14%, #8a8582);
+  --line-ink: color-mix(in srgb, var(--tint) 30%, #393438);
+  --line: color-mix(in srgb, var(--tint) 10%, #1b181b);
+  --line-2: color-mix(in srgb, var(--tint) 18%, #262226);
+  --line-3: var(--line-ink);
+
+  /* The drawings call it gold; it is their ink. */
+  --accent-hi: color-mix(in srgb, var(--accent) 55%, #fff);
+  --accent-line: color-mix(in srgb, var(--accent) 50%, #17131a);
   --gold: var(--accent);
-  --gold-light: #e2ff8c;
-  --gold-pale: #f3ffd0;
+  --gold-light: color-mix(in srgb, var(--accent) 80%, #fff);
+  --gold-pale: color-mix(in srgb, var(--accent) 35%, #fff);
   --gold-line: var(--accent-line);
 
   --ok: #7ee08a;
@@ -54,3 +58,8 @@
   --t-1: 0.16s;
   --t-2: 0.32s;
 }
+[data-theme='bloom'] { --accent: var(--omp-cloud); --tint: var(--omp-cloud-2); }
+[data-theme='tide'] { --accent: var(--dash); --tint: var(--dash-2); }
+[data-theme='violet'] { --accent: var(--ompcraft); --tint: var(--ompcraft-2); }
+[data-theme='sand'] { --accent: var(--yahwai); --tint: #f08a35; }
+[data-theme='grove'] { --accent: #d2fa5a; --tint: #5cb548; }

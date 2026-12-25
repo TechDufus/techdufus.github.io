@@ -8,7 +8,7 @@ const pathname = Astro.url.pathname.replace(/\/?$/, '/');
   <a class="skip" href="#main">Skip to content</a>
   <nav class="wrap" aria-label="Primary">
     <a class="nav__name" href="/" aria-label="TechDufus, home">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#1d6140" d="M0 15l4-6 3 6z" /><path fill="var(--accent)" d="M4 15L10 1l6 14z" /></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--accent-line)" d="M0 15l4-6 3 6z" /><path fill="var(--accent)" d="M4 15L10 1l6 14z" /></svg>
       TechDufus
     </a>
     {primaryNavigation.map(({ label, href }) => <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}

@@ -19,16 +19,16 @@ export const siteMetadata = {
     favicon32: '/favicon-32x32.png',
     appleTouchIcon: '/apple-touch-icon.png',
     manifestPath: '/site.webmanifest',
-    themeColor: '#050705',
+    themeColor: '#060506',
     defaultSocialImage: '/img/social-default.png',
     defaultSocialImageAlt:
-      'TechDufus in large letters over a dark pixel mountain range. Four streams of light, pink, blue, yellow and amber, pour from its brightest peak.',
+      'TechDufus in large letters over an orange pixel planet with a hot pink edge. Four streams of light, pink, blue, yellow and amber, pour from its highest peak.',
     defaultSocialImageWidth: 1200,
     defaultSocialImageHeight: 630,
     /** The /lab pages' card, the same size as the default. scripts/share-images.mjs draws both. */
     labSocialImage: '/img/social-lab.png',
     labSocialImageAlt:
-      '“The lab” in large letters over a dark pixel city of server racks. The tallest is my cabinet, with every unit in use lit green.'
+      '“The lab” in large letters over a dark pixel city of server racks, a blue planet behind it. The tallest is my cabinet, with every unit in use lit.'
   }
 };
 
@@ -290,15 +290,6 @@ export const aboutCopy = {
     "I'm Matthew DeGarmo, but most people online know me as TechDufus. I started in PowerShell, worked my way through DevOps, full-stack and platform engineering, and now I build with AI and teach others to."
 };
 
-export const aboutHowIOperate = {
-  items: [
-    { title: 'Reproducible by default', detail: 'If Terraform can rebuild it from a fresh box, I trust it.' },
-    { title: 'Automate early', detail: 'One-off steps drift fast.' },
-    { title: 'Fast, with guardrails', detail: 'Risky changes still get review and a rollback plan.' },
-    { title: 'Write it down', detail: 'If it only lives in someone’s head, it’s a risk.' }
-  ]
-};
-
 /** GitHub values as of Sep 25, 2026 (design/pro-data.js), used when the build can't reach the API. */
 export type RepoFallback = {
   description: string | null;
@@ -464,7 +455,7 @@ export const ompcraft: FeaturedProject = {
     label: 'Copy the install command',
     command: 'curl -fsSL https://raw.githubusercontent.com/TechDufus/ompcraft/main/install.sh | sh'
   },
-  needs: 'Needs World of Warcraft: Forever, and Stencil Tern running omp',
+  needs: 'Needs Linux, World of Warcraft: Forever, and Stencil Tern running omp',
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/ompcraft' }
 };
 
@@ -520,8 +511,6 @@ export const earlierWork: EarlierWork[] = [
     post: { label: 'Read the post', href: '/blog/introducing-the-blogqueue-github-action/' }
   }
 ];
-
-export const homeOperatingStyle = ['If I repeat something twice, I script it on the third pass.'];
 
 type LabSpecRow = { k: string; v: string; href?: string; note?: string };
 

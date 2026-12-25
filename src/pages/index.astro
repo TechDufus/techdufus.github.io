@@ -1,10 +1,10 @@
 ---
 /**
  * Home: who I am, on one screen, then a few words and what's new. The light that pours from the
- * range goes to the four sides of me, and each is the way to its page.
+ * planet's highest peak goes to the four sides of me. Each is the way to its page, in that page's colour.
  */
 import Land from '../components/land/Land.astro';
-import { fmtDate, linkProps } from '../components/ui/format';
+import { linkProps } from '../components/ui/format';
 import { machines } from '../data/lab/servers';
 import { dash, featuredProjects, homeCopy, siteMetadata } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -15,57 +15,65 @@ const cores = machines.reduce((sum, machine) => sum + machine.cores, 0);
 const best = posts.find(({ href }) => href.includes('i-rebuilt-my-homelab-for-an-ai-operator'))!;
 const latest = posts.find((post) => post !== best)!;
 
-/* x and y are the middle and the top of the words; tall is a phone. light: the stream's colour, then the one it is lit against. */
+/* x and y are the middle and the top of the words; a phone sets them two by two. light: the stream's colour, then the one it is lit against. */
 const sides = [
-  { name: 'AI engineer', note: `${featuredProjects.length} things I’ve built`, href: '/projects/', light: '#ff6ec4 #1fb5bd', at: ['16%', '56svh'], tall: ['29%', '37svh'] },
-  { name: 'homelabber', note: `${machines.length} machines, ${cores} cores`, href: '/lab/', light: '#48dcff #3a62ff', at: ['40%', '47svh'], tall: ['23%', '53svh'] },
-  { name: 'nerd', note: `${posts.length} posts since ${posts.at(-1)!.date.getUTCFullYear()}`, href: '/blog/', light: '#ffd23f #a24cf0', at: ['80%', '46svh'], tall: ['66%', '36svh'] },
-  { name: 'human', note: 'real name Matthew', href: '/about/', light: '#ffbe6b #ffe3ac', at: ['91%', '61svh'], tall: ['83%', '45svh'] }
+  { name: 'AI engineer', note: `${featuredProjects.length} things I’ve built`, href: '/projects/', light: '#ff6ec4 #1fb5bd', x: '15%', y: '57svh' },
+  { name: 'homelabber', note: `${machines.length} machines, ${cores} cores`, href: '/lab/', light: '#48dcff #3a62ff', x: '34%', y: '47svh' },
+  { name: 'nerd', note: `${posts.length} posts since ${posts.at(-1)!.date.getUTCFullYear()}`, href: '/blog/', light: '#ffd23f #a24cf0', x: '66%', y: '47svh' },
+  { name: 'human', note: siteMetadata.fullName, href: '/about/', light: '#ffbe6b #ffe3ac', x: '85%', y: '57svh' }
 ];
 const [first, ...rest] = featuredProjects.slice(0, 4);
 ---
 
 <BaseLayout title={siteMetadata.jobTitle} description={homeCopy.metaDescription}>
   <section id="top">
-    <Land scene="range" still="home" />
-    <h1>I’m TechDufus.</h1>
-    <p>{siteMetadata.jobTitle}. I build with AI agents.</p>
-    <ul>
-      {
-        sides.map(({ name, note, href, light, at, tall }) => (
-          <li style={`--c:${light.split(' ')[0]};--x:${at[0]};--y:${at[1]};--tall-x:${tall[0]};--tall-y:${tall[1]}`}>
-            <a href={href} data-stream={light}>
-              <strong>{name}</strong>
-              <span>{note}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <Land scene="planet" still="home" />
+    <div class="sky">
+      <h1>I’m TechDufus.</h1>
+      <p>{siteMetadata.jobTitle}. I build with AI agents.</p>
+      <ul>
+        {
+          sides.map(({ name, note, href, light, x, y }) => (
+            <li style={`--c:${light.split(' ')[0]};--x:${x};--y:${y}`}>
+              <a href={href} data-stream={light}>
+                <strong>{name}</strong>
+                <span>{note}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
   <section id="now" class="wrap" data-enter>
     <p class="me">
-      An AI agent runs <a href="/lab/">the lab in my house</a>. I stopped being the operator. I build tools like
+      By day I lead a team and teach people to use AI well. An AI agent runs
+      <a href="/lab/" style="--c:var(--dash)">the lab in my house</a>. I didn’t stop being the engineer. I stopped being the
+      operator. I build tools like
       <a href={`/projects/${first.id}/`} style={`--c:var(--${first.id})`}>{first.name}</a>{
         rest.map(({ id, name }, i) => (
           <Fragment>{i === rest.length - 1 ? ' and ' : ', '}<a href={`/projects/${id}/`} style={`--c:var(--${id})`}>{name}</a></Fragment>
         ))
-      }, and I write down <a href="/blog/">what actually worked</a>.
+      }, and I write down <a href="/blog/" style="--c:var(--ompcraft)">what actually worked</a>.
     </p>
     <ul class="new">
       <li>
         <span>Start here</span>
-        <a href={best.href}>{best.title}</a>
+        <a href={best.href} style="--c:var(--ompcraft)">{best.title}</a>
       </li>
       <li>
-        <span>Newest post, {fmtDate(latest.date)}</span>
-        <a href={latest.href}>{latest.title}</a>
+        <span>From the day job</span>
+        <a href="/about/#proof" style="--c:var(--yahwai)">The infra behind a 100TB query test</a>
+      </li>
+      <li>
+        <span>Newest post</span>
+        <a href={latest.href} style="--c:var(--ompcraft)">{latest.title}</a>
       </li>
       {'href' in dash.start && (
         <li>
           <span>Try one in your browser</span>
-          <a {...linkProps(dash.start.href)}>The dash demo</a>
+          <a {...linkProps(dash.start.href)} style="--c:var(--dash)">The dash demo</a>
         </li>
       )}
     </ul>
@@ -77,9 +85,10 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
 </BaseLayout>
 
 <style>
-  #top { position: relative; isolation: isolate; min-height: max(100svh, 560px); margin-top: calc(-1 * var(--nav-h)); padding: max(10svh, var(--nav-h) + 8px) var(--gutter) 0; text-align: center; }
+  #top { position: relative; isolation: isolate; min-height: max(100svh, 560px); margin-top: calc(-1 * var(--nav-h)); text-align: center; }
   /* This still has the streams in it, and they have to end at the words. */
   #top :global(.land__still) { background-size: 100% 100%; }
+  .sky { padding: max(10svh, var(--nav-h) + 8px) var(--gutter) 0; }
   h1 { font: 800 min(9vw, 13svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
   #top p { margin-top: clamp(10px, 1.6svh, 18px); color: var(--ink-2); font: 600 clamp(1.125rem, 1.75vw, 2rem)/1.25 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
 
@@ -90,18 +99,26 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
   #top a:hover strong { color: var(--ink); }
 
   #now { padding-top: clamp(72px, 13svh, 150px); }
-  .me { max-width: 22em; font: 700 clamp(1.75rem, 1.1rem + 2.7vw, 3.5rem)/1.12 var(--font-display); letter-spacing: -.035em; text-wrap: pretty; }
-  .me a { color: var(--c, var(--accent)); }
+  .me { max-width: 23em; font: 700 clamp(1.625rem, 1.1rem + 2.2vw, 3rem)/1.14 var(--font-display); letter-spacing: -.035em; text-wrap: pretty; }
+  .me a, .new a { color: var(--c); }
   .me a:hover, .new a:hover { color: var(--ink); }
-  .new { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 28px clamp(28px, 5vw, 80px); margin-top: clamp(44px, 7svh, 76px); }
+  .new { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 28px clamp(28px, 4vw, 56px); margin-top: clamp(44px, 7svh, 76px); }
   .new span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 1rem; }
-  .new a { color: var(--accent); font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -.025em; }
+  .new a { font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
 
-  @media (max-width: 700px) {
-    h1 { font-size: min(18.5vw, 11.5svh); }
-    #top li { left: var(--tall-x); top: var(--tall-y); }
-    #top a { padding: 9px 6px; }
-    #top strong { font-size: min(7.4vw, 32px); }
-    #top span { display: none; }
+  @media (max-width: 1000px) {
+    #top li:nth-child(2) { left: 26%; }
+    #top li:nth-child(3) { left: 74%; }
   }
+  /* Two by two over the summit, with a way up between them for the light. The screen grows if the words need it. */
+  @media (max-width: 700px) {
+    #top { display: grid; grid-template-rows: 54fr 46fr; }
+    h1 { font-size: min(18.5vw, 11.5svh); }
+    #top ul { display: grid; grid-template: auto auto / 1fr 1fr; grid-auto-flow: column; gap: 32px 40px; max-width: 27rem; margin: 24px auto 0; }
+    #top li { position: static; transform: none; }
+    #top a { padding: 8px 0; }
+    #top strong { font-size: min(7vw, 32px); }
+    #top span { margin-top: 5px; font-size: .875rem; }
+  }
+  @media print { #top strong { color: inherit; } }
 </style>

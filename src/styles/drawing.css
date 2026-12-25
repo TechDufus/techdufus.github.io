@@ -1,11 +1,13 @@
 /* ==========================================================================
-   drawing.css · the drawing kit: pale lime lines on black. Loaded via components/drawing/Sheet.astro; the contract
+   drawing.css · the drawing kit: lines in the page's colour on black. Loaded via components/drawing/Sheet.astro; the contract
    (classes, tokens, data attributes) is in components/drawing/README.md. ≤ 24 KB, so compact.
    Paper units = viewBox (3 = 1 printed mm); strokes are non-scaling px; --dwg-k keeps
    lettering at paper size inside scaled (iso) groups. pathLength="1" lines get pen-plotted.
    ========================================================================== */
 
 :root{--dwg-steel-ink:#8fc3d1}
+/* Beside cyan ink, steel would be grey. */
+[data-theme='tide']{--dwg-steel-ink:#c3a0ff}
 .dwg{
   --dwg-paper:var(--bg);--dwg-paper-2:var(--bg-deep);--dwg-obj:var(--gold-light);
   --dwg-hid:color-mix(in srgb,var(--gold) 70%,transparent);--dwg-ctr:color-mix(in srgb,var(--ink) 40%,transparent);

@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Opening from '../components/Opening.astro';
-import { aboutCopy, aboutHowIOperate, homeOperatingStyle, siteMetadata, yahwai } from '../data/site';
+import Portrait from '../components/Portrait.astro';
+import { aboutCopy, siteMetadata, yahwai } from '../data/site';
 
 const ext = { target: '_blank', rel: 'noopener' };
 ---
@@ -12,7 +13,9 @@ const ext = { target: '_blank', rel: 'noopener' };
     dawn
     title="Hello, I’m TechDufus."
     lead={`I’m ${siteMetadata.fullName}, a platform engineer and team lead. You can call me Dufus.`}
-  />
+  >
+    <Portrait slot="beside" />
+  </Opening>
 
   <section id="short" class="wrap" aria-label="The short version">
     <dl>
@@ -38,6 +41,25 @@ const ext = { target: '_blank', rel: 'noopener' };
     </dl>
   </section>
 
+  <section id="proof" class="read">
+    <h2 class="big">Proof.</h2>
+    <p>
+      Raft, a government contractor,
+      <a href="https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/" {...ext}>wrote up an experiment</a>
+      on its data platform: queries over 100TB of streamed test data, answered in under a second. I set up the infra for
+      it, a 200-node AKS cluster, and they thank me by name at the end.
+    </p>
+    <p>
+      I was also the DevOps and infra guy on Starsage, Raft’s AI battle manager. The Air Force and Navy tested it with
+      F-16s, F/A-18s and F-35s, and
+      <a href="https://www.foxnews.com/politics/fighter-pilots-take-directions-from-ai-pentagons-groundbreaking-test" {...ext}>Fox News covered it</a>.
+    </p>
+    <p>
+      Multi-agent workflows with human ownership. My homelab runs that way, and I
+      <a href="/blog/i-rebuilt-my-homelab-for-an-ai-operator/">wrote down how it went</a>.
+    </p>
+  </section>
+
   <section id="story" class="read">
     <h2 class="big">Nobody handed me a career path.</h2>
     <p>
@@ -47,7 +69,7 @@ const ext = { target: '_blank', rel: 'noopener' };
       It started with PowerShell. I got bit by the automation bug in a heavily regulated shop. I built
       <a href="https://github.com/TechDufus/AdminToolkit" {...ext}>AdminToolkit</a> and
       <a href="https://github.com/TechDufus/HelpDesk" {...ext}>HelpDesk</a>, stopped clicking through runbooks, and
-      picked up Security+.
+      picked up Security+. To this day, if I repeat something twice, I script it on the third pass.
     </p>
     <p>
       But scripts only covered my corner. I wanted to see how software actually ships, so I moved into DevOps: Terraform
@@ -65,39 +87,6 @@ const ext = { target: '_blank', rel: 'noopener' };
       Now it’s agents. AI means one person can finally work across the whole stack, so I do: infra, code, and the agents
       that write it. I lead a team, and most of that job is mentoring and training people to use AI well. On the side I
       built and run <a href={yahwai.href} {...ext}>{yahwai.name}</a>, an AI Bible-study tool.
-    </p>
-  </section>
-
-  <section id="operate" class="wrap work">
-    <h2>{homeOperatingStyle[0]}</h2>
-    <ul>
-      {
-        aboutHowIOperate.items.map((item) => (
-          <li>
-            <h3 class="line">{item.title}</h3>
-            <p>{item.detail}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section id="proof" class="read">
-    <h2 class="big">Proof.</h2>
-    <p>
-      Raft, a government contractor,
-      <a href="https://teamraft.com/resources/insights/secure-low-latency-queries-at-scale-with-raft-data-platform-rdp/" {...ext}>wrote up an experiment</a>
-      on its data platform: queries over 100TB of streamed test data, answered in under a second. I set up the infra for
-      it, a 200-node AKS cluster, and they thank me by name at the end.
-    </p>
-    <p>
-      I was also the DevOps and infra guy on Starsage, Raft’s AI battle manager. The Air Force and Navy tested it with
-      F-16s, F/A-18s and F-35s, and
-      <a href="https://www.foxnews.com/politics/fighter-pilots-take-directions-from-ai-pentagons-groundbreaking-test" {...ext}>Fox News covered it</a>.
-    </p>
-    <p>
-      Multi-agent workflows with human ownership. My homelab runs that way, and I
-      <a href="/blog/i-rebuilt-my-homelab-for-an-ai-operator/">wrote down how it went</a>.
     </p>
   </section>
 
@@ -155,32 +144,6 @@ const ext = { target: '_blank', rel: 'noopener' };
     color: var(--ink);
   }
 
-  .work {
-    text-align: center;
-  }
-  .work h2,
-  .on a {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-variation-settings: 'opsz' 96;
-    letter-spacing: -0.04em;
-  }
-  .work h2 {
-    font-size: clamp(2.75rem, 7.4vw, 7.5rem);
-    line-height: 0.92;
-    text-wrap: balance;
-    color: var(--accent);
-  }
-  .work ul {
-    display: grid;
-    gap: clamp(32px, 5vh, 52px);
-    margin-top: clamp(56px, 10vh, 110px);
-  }
-  .work li p {
-    margin-top: 6px;
-    color: var(--ink-2);
-  }
-
   .on {
     display: grid;
     justify-items: center;
@@ -191,6 +154,10 @@ const ext = { target: '_blank', rel: 'noopener' };
   }
   .on a {
     color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    letter-spacing: -0.04em;
   }
   .on a:hover {
     color: var(--ink);

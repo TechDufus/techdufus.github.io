@@ -2,8 +2,6 @@ import { hash, type Scene } from '../shape';
 
 /** omp-cloud: a sea of cloud, thunderheads either side of the words. */
 export const clouds: Scene = {
-  ink: '#050705 #0a181c #0d3239 #13757d #22b4bc #ff6ec4 #ffe0f1',
-
   shape({ W, H, tall, put }) {
     const R = Math.min(H, W * 1.3);
     for (let l = 0; l < 4; l++) {
@@ -62,5 +60,22 @@ vec2 billow(vec2 p, float g, int s) {
     float sink = smoothstep(0., 1., d / (H * .24)), crown = exp(-d / (g * 1.1));
     v = 2.5 - 1.5 * sink + 2. * smoothstep(.1, .95, big.x) * (1. - .4 * sink) + .9 * small.x + 2.8 * crown * (.45 + .55 * big.y) - 1.1 * (1. - big.y) * (1. - big.y);
     v -= 1.5 * smoothstep(.2, 1.6, slope) * crown;
-    v = clamp(v * (l == 0 ? .84 : l == 1 ? .95 : 1.), .7, 5.7);`
+    v = clamp(v * (l == 0 ? .84 : l == 1 ? .95 : 1.), .7, 5.7);`,
+
+  // Banks of cloud that stand clear of its edge, and drift round it.
+  ball: `
+    float turn = atan(q.y, q.x), swell = 0.;
+    for (int i = 0; i < 19; i++) {
+      float off = turn + time * .004 - float(i) * .3307 - .2 * rnd(ivec2(i, 0), 61), wide = .13 + .15 * rnd(ivec2(i, 1), 61);
+      off = (off - 6.28318 * floor(off / 6.28318 + .5)) / wide;
+      swell = max(swell, R * wide * .62 * sqrt(max(0., 1. - off * off)));
+    }
+    vec2 sky = vec2(atan(at.x, at.z) * 1.7 + time * .015, asin(clamp(at.y, -1., 1.)) * 3.6);
+    float bank = .62 * noise(sky + 1.3 * noise(sky * .7, 63), 64) + .38 * noise(sky * 2.7, 65);
+    if (e > -swell && e <= 2. * m) { body = true; v = globe(c, p, e + swell, orb.w, side, face + .3); }
+    if (e > 2. * m) {
+      float lit = smoothstep(.47, .6, bank) * (.35 + face * 1.3);
+      if (rnd(c, 66) < lit) v = rnd(c, 67) < .25 * face * 2. ? 6. : 5.01;
+      else if (bank > .42 && bank < .5 && rnd(c, 68) < .6) v = 1.5;
+    }`
 };
