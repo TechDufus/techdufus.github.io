@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig, passthroughImageService } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import { remarkBodyTitle, remarkFigures } from './src/lib/remark-post.mjs';
 
 // Code blocks: the same night as the page. Text --ink-2, commands and keywords lime, strings a cooler
@@ -66,6 +67,8 @@ export default defineConfig({
   site: 'https://techdufus.com',
   output: 'static',
   integrations: [mdx()],
+  // Astro 7 defaults to JSX whitespace rules, which glue words together in templates written for HTML's.
+  compressHTML: true,
   // Pictures ship as they are, so the build doesn't need sharp, which some clean installs can't set up.
   image: { service: passthroughImageService() },
   build: {
@@ -73,7 +76,7 @@ export default defineConfig({
     inlineStylesheets: 'never'
   },
   markdown: {
-    remarkPlugins: [remarkBodyTitle, remarkFigures],
+    processor: unified({ remarkPlugins: [remarkBodyTitle, remarkFigures] }),
     syntaxHighlight: 'shiki',
     shikiConfig: {
       theme: codeTheme,
@@ -81,6 +84,10 @@ export default defineConfig({
     }
   },
   vite: {
+    build: {
+      // Vite's own default browsers. Left out, its minifier drops prefixes autoprefixer adds for them.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4']
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url))

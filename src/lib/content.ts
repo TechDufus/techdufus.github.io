@@ -31,10 +31,10 @@ export type PostStats = {
 };
 
 export function postMeta(post: BlogPost): PostMeta {
-  const stats = readingTime(post.body);
+  const stats = readingTime(post.body ?? '');
   return {
-    slug: post.slug,
-    href: `/blog/${post.slug}/`,
+    slug: post.id,
+    href: `/blog/${post.id}/`,
     title: post.data.title,
     description: post.data.description,
     date: post.data.pubDate,

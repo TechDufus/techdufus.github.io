@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Opening from '../../components/Opening.astro';
 import '../../styles/prose.css';
@@ -9,7 +9,7 @@ if (!doc) {
   throw new Error('Missing docs/setup content source.');
 }
 
-const { Content } = await doc.render();
+const { Content } = await render(doc);
 ---
 
 <BaseLayout title="Docs: Setup" description={doc.data.description}>
