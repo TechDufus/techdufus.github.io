@@ -583,6 +583,12 @@ export const labSpec: {
   },
   changelog: [
     {
+      date: '2026-12-23',
+      title: 'omp-mesh',
+      href: '/lab/stack/',
+      note: 'My agents can talk to each other between machines now. The relay that carries their messages runs in the cluster.'
+    },
+    {
       date: '2026-12-21',
       title: 'GitHub runner → vibemon cluster',
       href: '/lab/stack/',

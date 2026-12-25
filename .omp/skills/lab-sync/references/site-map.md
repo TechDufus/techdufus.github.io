@@ -20,9 +20,10 @@ no longer true:
 
 - `src/pages/index.astro`: "One cabinet" on the lab screen. The numbers around it are computed.
 - `src/pages/lab.astro`: the opening's `lead` ("A small data center in my house. …"), "One of these
-  you can try yourself." (Dash, coloured and linked by id in `PRODUCTS`,
+  you can try yourself." (Dash's demo; Dash and omp-mesh are coloured and linked by id in `PRODUCTS`,
   `src/components/drawing/stack/StackExcerpt.astro`) and the page `description`.
-- `src/components/projects/OmpCloud.astro` and `Dash.astro`: anything about running it in the lab.
+- `src/components/projects/OmpCloud.astro`, `OmpMesh.astro` and `Dash.astro`: anything about running it
+  in the lab.
 - `src/pages/lab/rack.astro`: "What’s plugged into what" (what hangs off the gateway; one speed,
   the R730's link's, stands for both servers, the Mac mini and the Pi) and the page `description`.
 - `src/pages/lab/servers.astro`: the line under the title ("Four machines do the work. Two Dells run
@@ -100,9 +101,9 @@ telemetry, dates of measurement, firmware or serials. For planned things the dra
 },
 ```
 
-- The group holds eight apps (Headlamp, Homepage, Gatus, Zot, Dash, Plex, Seerr, and Radarr and
-  Sonarr as one item): two full rows of fixtures on Sheet 03's top storey. A ninth starts a third
-  row, which is too many (`drawing-limits.md`).
+- The group holds nine apps (Headlamp, Homepage, Gatus, Zot, Dash, omp-mesh, Plex, Seerr, and Radarr
+  and Sonarr as one item) in two rows of five on Sheet 03's top storey. A tenth fits; an eleventh
+  starts a third row, which is too many (`drawing-limits.md`).
 - The group's `card` ("Nothing decided yet…") only exists while the group is empty. The check at
   the bottom of `stack.ts` throws if an empty group has no card, so put it back if the last app
   ever goes.

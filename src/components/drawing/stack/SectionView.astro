@@ -7,7 +7,7 @@
   the floor of VMs: one room per Talos node, standalone VMs as pavilions (the ones that run on the
   R730-2 stand on the R730-2, one above another). Layer 3 is the cluster: a tower on the Talos rooms, Cilium as its
   floor, the platform as fixtures, the apps storey on top. Grade moves down a row for every row of
-  fixtures or apps past four, so the roof stays on the sheet. What builds each layer is lettered
+  fixtures past four and of apps past five, so the roof stays on the sheet. What builds each layer is lettered
   at the side as a construction note. Solid = running, phantom = planned, straight from
   src/data/lab/stack.ts (see ./model.ts).
 */
@@ -56,11 +56,11 @@ const apps = groupThings('apps');
 const appsSlot = apps.length ? null : thing('apps');
 
 /* ---- storeys, bottom up ---- */
-const COLS = 4, FW = (n * RW - 24 - (COLS - 1) * 8) / COLS, FH = 42, FG = 8;
-const rows = (k: number) => Math.max(1, Math.ceil(k / COLS));
-const grid = (k: number) => rows(k) * FH + (rows(k) - 1) * FG;
+const COLS = 4, APP_COLS = 5, FH = 42, FG = 8; // the platform's names are longer than the apps'
+const wide = (cols: number) => (n * RW - 24 - (cols - 1) * FG) / cols;
+const grid = (k: number, cols: number) => { const rows = Math.max(1, Math.ceil(k / cols)); return rows * FH + (rows - 1) * FG; };
 const PX_H = 60, VM_H = 100, CIL_H = 16;
-const PL_H = 22 + grid(fixtures.length) + 12, AP_H = apps.length ? 22 + grid(apps.length) + 12 : 50;
+const PL_H = 22 + grid(fixtures.length, COLS) + 12, AP_H = apps.length ? 22 + grid(apps.length, APP_COLS) + 12 : 50;
 // grade sits at 550 until the tower (Proxmox to roof) needs more: then it drops, keeping the roof at 75
 const G = Math.max(550, 75 + PX_H + VM_H + CIL_H + PL_H + SLAB + AP_H + SLAB);
 const PX_T = G - PX_H; // Proxmox storey top
@@ -74,12 +74,13 @@ const FT_T = B_B + SLAB; // footings, top
 const FT_B = FT_T + 30;
 const topRunning = !appsSlot && apps.some((a) => !planned(a));
 
-const cell = (i: number, top: number) => ({
-  x: X0 + 12 + (i % COLS) * (FW + FG),
-  y: top + 22 + Math.floor(i / COLS) * (FH + FG),
+const cell = (i: number, top: number, cols: number) => ({
+  x: X0 + 12 + (i % cols) * (wide(cols) + FG),
+  y: top + 22 + Math.floor(i / cols) * (FH + FG),
+  w: wide(cols),
 });
-const fx = fixtures.map((t, i) => ({ t, ...cell(i, PL_T) }));
-const ax = apps.map((t, i) => ({ t, ...cell(i, AP_T) }));
+const fx = fixtures.map((t, i) => ({ t, ...cell(i, PL_T, COLS) }));
+const ax = apps.map((t, i) => ({ t, ...cell(i, AP_T, APP_COLS) }));
 
 // footings: the three pools, widths in proportion to their size
 const inner = XR - X0 - 2 * SLAB - 28, gap = 12;
@@ -307,7 +308,7 @@ const up = (s: string) => s.toUpperCase();
     <path class="hatch ln-med" d={rc(X0, PL_T - SLAB, n * RW, SLAB)} />
     <text class="txt-note" x={X0 + 12} y={PL_T + 15}>{up(group('platform').title)}</text>
   </g>
-  {fx.map(({ t, x, y }) => <Fixture t={t} x={x} y={y} w={FW} h={FH} />)}
+  {fx.map(({ t, x, y, w }) => <Fixture t={t} x={x} y={y} w={w} h={FH} />)}
 
   <!-- the top storey: apps, when there are any; until then an empty bay -->
   {appsSlot ? (
@@ -325,7 +326,7 @@ const up = (s: string) => s.toUpperCase();
     <Fragment>
       <rect class={topRunning ? 'ln-obj' : 'ln-phantom'} x={X0} y={AP_T} width={n * RW} height={PL_T - SLAB - AP_T} />
       <text class="txt-note" x={X0 + 12} y={AP_T + 15}>{up(appsGroup.title)}</text>
-      {ax.map(({ t, x, y }) => <Fixture t={t} x={x} y={y} w={FW} h={FH} />)}
+      {ax.map(({ t, x, y, w }) => <Fixture t={t} x={x} y={y} w={w} h={FH} />)}
     </Fragment>
   )}
   <path class={topRunning ? 'hatch ln-med' : 'ln-phantom'} d={rc(X0 - 8, ROOF_T, n * RW + 16, SLAB)} style="--p:4" />

@@ -67,6 +67,7 @@ One site item per thing a reader would recognise. A Kustomization that only supp
 | `metrics-server` | `metrics-server` (incl. the kubelet serving-cert approver) |
 | `cilium` | `cilium`, `gateway-api-crds`, `gateway` (Cilium's Gateway API serves it) |
 | `cert-manager` | `cert-manager`, `cert-manager-issuers` |
+| `omp-mesh` | the `mesh` app: its relay, public since 2026-12-25. No version, as its image is built from a commit, so a "chore(mesh): update the relay" is *none*. Its console, its backups and its address stay off |
 | `ci-1`, `ci-2` and the Mac mini | the vibemon cluster that runs CI (Matthew is fine with the name): a VM on each host, and the Mac mini, its third node, for the macOS jobs. Its dashboard and webhook path stay off |
 
 A new piece doesn't fit, and the right call isn't obvious? Ask Matthew once, then add the answer here.
@@ -125,7 +126,7 @@ npm run check:pages -- / /lab/ /lab/rack/ /lab/servers/ /lab/r730/ /lab/r730-2/ 
 `verify` covers types, card lengths, the load-time checks in the data, privacy, page weight, script errors, dead links and sideways scrolling. Look at the pictures for the rest:
 
 - `/`: the lab screen's units, machines and cores match the data.
-- `/lab/`: the units in the title, and the same ones lit on the tallest rack; a name for every device and stack item, Dash in its colour and linked; the new changelog entry first.
+- `/lab/`: the units in the title, and the same ones lit on the tallest rack; a name for every device and stack item, Dash and omp-mesh in their colours and linked; the new changelog entry first.
 - Each sheet: every changed part is there, solid or dashed as meant, nothing overlaps, and the words under the drawing agree with it.
 - The AI operator post: the Sheet 03 card at the end, after a stack change.
 

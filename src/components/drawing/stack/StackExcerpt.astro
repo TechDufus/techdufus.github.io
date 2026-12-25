@@ -2,18 +2,19 @@
 /*
   StackExcerpt: what runs in the lab as one picture, for /lab. Three plates, the metal at the bottom
   and Kubernetes on top, a box per thing (an item with a `count` gets that many), and beside each
-  plate its name, what it is and everything on it by name. dash carries its own colour, in the picture
-  and as a link. Planned things are dashed boxes, and say so in the list.
-  Everything comes from src/data/lab/stack.ts; the link from src/data/site.ts.
+  plate its name, what it is and everything on it by name. What I built myself carries its own colour, in
+  the picture and as a link. Planned things are dashed boxes, and say so in the list.
+  Everything comes from src/data/lab/stack.ts; the links from src/data/site.ts.
 
   <StackExcerpt />
 */
 import { stack } from '../../../data/lab/stack';
-import { dash } from '../../../data/site';
+import { dash, ompMesh } from '../../../data/site';
 
 /** Stack items that are my own products: the colour token and where the name goes. */
 const PRODUCTS: Record<string, { token: string; href: string }> = {
   dash: { token: 'dash', href: dash.href },
+  'omp-mesh': { token: 'omp-mesh', href: ompMesh.href },
 };
 
 /* ---------- an isometric plate of 7 × 3.6 units, seen from the front left ---------- */

@@ -29,18 +29,20 @@ In `src/components/drawing/stack/`.
   fourth overflows the host outline: redraw `ClusterView.astro` first. VM disks are drawn to
   scale on `fast`; above about 110 GB per disk they crowd out the CSI volumes drawn between
   disks 1 and 2.
-- **The platform and apps grids** are 4 columns (`COLS = 4`), 50 units per row, growing upward.
+- **The platform grid** is 4 columns (`COLS`) and **the apps grid** 5 (`APP_COLS`: an app's name gets
+  two lines of 10 characters), 50 units per row, growing upward.
   Grade (`G`) is derived: 550, or lower when the tower needs it, so that the roof never sits above
   y 75 (the view starts at y 40 and the width dimension sits 22 above the roof). Today 11 platform
-  fixtures fill 3 rows (one free slot, so a 12th still fits) and the 8 apps fill two, which puts
+  fixtures fill 3 rows (one free slot, so a 12th still fits) and 9 apps two (room for a 10th), which puts
   grade at 565 and the footing dimensions 15 above the title block (its top is y 706, from x 850
-  right). **One more row of either kind (a 13th platform item or a 9th app) is too many**: grade
+  right). **One more row of either kind (a 13th platform item or an 11th app) is too many**: grade
   would drop 50 and the `bulk` footing would run under the title block. Nothing throws: look at
   the sheet, and redraw `SectionView.astro` (more columns, or shorter storeys) before adding it.
 - Particles: ≤ 8 per instance, ≤ 12 per drawing (README). The section uses 8 and the plan 5.
 - The `/lab/` excerpt (`StackExcerpt.astro`) is a plain picture: three plates, a box per thing, no
-  numbers, nothing clickable but the Dash name. A layer with more than 8 boxes sets
-  them 7 across; past 21 they start a fourth row and shrink, so look at the plate.
+  numbers, nothing clickable but the names of his own products. A layer with more than 8 boxes sets
+  them 7 across; past 21 they start a fourth row and shrink, so look at the plate. The Kubernetes
+  layer has exactly 21 today.
 
 ## Sheet 01 · the cabinet
 

@@ -1,4 +1,4 @@
-// Synced from homelab @ 8f30867 (2026-12-24)
+// Synced from homelab @ 41bc689 (2026-12-24)
 /**
  * Sheet 03 · The stack: what runs where, in three layers. Bootstrap turns the metal into a
  * hypervisor, OpenTofu puts VMs on it, and the cluster runs the rest.
@@ -461,6 +461,17 @@ export const stack: StackLayer[] = [
               title: 'Dash 0.17',
               kind: 'Mission control',
               lines: ['Mission control for the lab, on one screen.', 'My own open-source project, running here.']
+            }
+          },
+          {
+            id: 'omp-mesh',
+            name: 'omp-mesh',
+            what: 'My agents’ messages between machines',
+            status: 'running',
+            card: {
+              title: 'omp-mesh',
+              kind: 'Agent relay',
+              lines: ['Carries messages between my agents on different machines.', 'Also mine, and open source.']
             }
           },
           {
