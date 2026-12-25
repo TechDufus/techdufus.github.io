@@ -5,7 +5,7 @@
   "# heading" is handled by src/lib/remark-post.mjs.
 */
 import type { CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Opening from '../../components/Opening.astro';
 import Land from '../../components/land/Land.astro';
@@ -16,7 +16,7 @@ import { siteMetadata } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 interface Props {
@@ -24,9 +24,9 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content, headings } = await post.render();
+const { Content, headings } = await render(post);
 const meta = postMeta(post);
-const { prev, next } = adjacentPosts(await getPostMetas(), post.slug);
+const { prev, next } = adjacentPosts(await getPostMetas(), post.id);
 const neighbours = [prev, next].filter((p) => p !== null);
 const peaks: string | [string, string] = prev && next ? [isoDate(prev.date), isoDate(next.date)] : isoDate((prev ?? next)?.date);
 const tags = visibleTags(meta.tags);

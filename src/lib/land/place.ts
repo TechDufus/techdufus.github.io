@@ -5,12 +5,12 @@
 import { context, lost, Painter, program, textBoxes, type Box, type Quiet } from './engine';
 import { nightfall, reading, type NightFrame } from './night';
 import { POINTS, POUR, pourUniforms, type Stream } from './pour';
-import { spotlight } from './scenes/range';
+import { range, spotlight } from './scenes/range';
 import { clamp, day, smooth, type LandData, type Orb, type Scene, type View } from './shape';
 import { THEMES, type Theme } from './themes';
 
-const SCENES: Record<string, () => Promise<Scene>> = {
-  range: () => import('./scenes/range').then((m) => m.range),
+const SCENES: Record<string, () => Scene | Promise<Scene>> = {
+  range: () => range,
   planet: () => import('./scenes/planet').then((m) => m.planet),
   clouds: () => import('./scenes/clouds').then((m) => m.clouds),
   aurora: () => import('./scenes/aurora').then((m) => m.aurora),

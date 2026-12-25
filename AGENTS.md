@@ -12,7 +12,7 @@ Matthew's personal site; he writes as TechDufus. Static Astro (TypeScript, Markd
 | Need | Command |
 |---|---|
 | Install | `npm ci` |
-| Dev server | `npm run dev` |
+| Dev server | `npm run dev`. Started by an agent, it moves to the background and stays there: `npx astro dev stop` ends it, and comes first when you need a fresh one |
 | Check, build and check the result | `npm run verify` |
 | Types, location data in pictures, private lab values | `npm run check` |
 | Build to `dist/` | `npm run build` |
