@@ -1,0 +1,125 @@
+---
+import Figure from '../../figure/Figure.astro';
+import './mesh.css';
+---
+
+<Figure
+  id="fig-mesh-arch"
+  fig={3}
+  title="omp-mesh three-part architecture"
+  desc="Three parts of omp-mesh: the omp plugin on each machine opens an outbound TLS WebSocket to a self-hosted Bun and SQLite relay that stores identity, presence, projects, and 24-hour store-and-forward envelopes without running any LLM. Humans inspect metadata out-of-band in the web console. If the relay is down, sends fail fast and local omp sessions keep working."
+  caption="Outbound WebSockets only, one SQLite file, zero LLMs on the relay, and local omp never blocks if the relay goes down."
+  size={[680, 336]}
+  narrow={[280, 560]}
+  bp={620}
+>
+  <g class="fg-w">
+    <g class="ms-mag">
+      <rect class="ms-box" x="14" y="24" width="184" height="148" rx="6" />
+      <circle class="ms-dot-live" cx="30" cy="43" r="3.2" />
+      <text class="ms-l" x="42" y="47">1 · OMP PLUGIN</text>
+      <text class="ms-s" x="28" y="66">Machine A (laptop)</text>
+      <line x1="28" y1="76" x2="184" y2="76" stroke="var(--line-2)" />
+      <text class="ms-mono" x="28" y="96">agent://peers</text>
+      <text class="ms-mono" x="28" y="114">write agent://...</text>
+      <text class="ms-mono" x="28" y="132">mesh (claim/release)</text>
+      <text class="ms-s" x="28" y="156">Ed25519 · local rules</text>
+    </g>
+
+    <g class="ms-vio">
+      <rect class="ms-box" x="242" y="16" width="196" height="180" rx="6" />
+      <text class="ms-l fg-c" x="340" y="38">2 · THE RELAY</text>
+      <text class="ms-s fg-c" x="340" y="55">1 Bun binary · 1 SQLite DB</text>
+      <rect class="ms-pill" x="256" y="68" width="168" height="22" rx="4" />
+      <text class="ms-pill-t fg-c" x="340" y="83">NO LLM · NO REPO KEYS</text>
+      <text class="ms-s" x="258" y="111">• Identity &amp; device keys</text>
+      <text class="ms-s" x="258" y="129">• Presence, branch, issue</text>
+      <text class="ms-s" x="258" y="147">• Project membership</text>
+      <text class="ms-s" x="258" y="165">• Store-and-forward queue</text>
+      <text class="ms-s" x="258" y="183">• Erases body text at 24h</text>
+    </g>
+
+    <g class="ms-cya">
+      <rect class="ms-box" x="482" y="24" width="184" height="148" rx="6" />
+      <circle class="ms-dot-live" cx="498" cy="43" r="3.2" />
+      <text class="ms-l" x="510" y="47">1 · OMP PLUGIN</text>
+      <text class="ms-s" x="496" y="66">Machine B (desk)</text>
+      <line x1="496" y1="76" x2="652" y2="76" stroke="var(--line-2)" />
+      <text class="ms-mono" x="496" y="96">wakes idle agent</text>
+      <text class="ms-mono" x="496" y="114">queues if busy</text>
+      <text class="ms-mono" x="496" y="132">verifies signature</text>
+      <text class="ms-s" x="496" y="156">safety lives in plugin</text>
+    </g>
+
+    <path class="ms-wire ms-mag" d="M198 86 H242" />
+    <path class="ms-pulse ms-mag" d="M198 86 H242" />
+    <path class="ms-wire ms-mag" d="M242 106 H198" />
+    <path class="ms-pulse ms-mag ms-pulse--rev" d="M242 106 H198" />
+    <text class="ms-k fg-c" x="220" y="76">WSS</text>
+
+    <path class="ms-wire ms-cya" d="M438 86 H482" />
+    <path class="ms-pulse ms-cya" d="M438 86 H482" />
+    <path class="ms-wire ms-cya" d="M482 106 H438" />
+    <path class="ms-pulse ms-cya ms-pulse--rev" d="M482 106 H438" />
+    <text class="ms-k fg-c" x="460" y="76">WSS</text>
+
+    <g class="ms-ok">
+      <rect class="ms-box--dashed" x="14" y="224" width="218" height="94" rx="6" />
+      <text class="ms-l" x="28" y="246">IF RELAY IS OFFLINE</text>
+      <text class="ms-s" x="28" y="266">• Mesh sends fail fast</text>
+      <text class="ms-s" x="28" y="284">• Local omp never blocks</text>
+      <text class="ms-s" x="28" y="302">• Offline peer? Queued</text>
+    </g>
+
+    <path class="ms-wire ms-vio" d="M340 196 V224" />
+    <path class="ms-pulse ms-vio" d="M340 196 V224" />
+    <g class="ms-vio">
+      <rect class="ms-box" x="252" y="224" width="414" height="94" rx="6" />
+      <text class="ms-l" x="268" y="246">3 · HUMAN CONSOLE (OUT-OF-BAND HTTPS)</text>
+      <text class="ms-s" x="268" y="267">People, teams, projects, devices, and audit log.</text>
+      <text class="ms-mono" x="268" y="288">Shows who is connected &amp; where messages went. Not text.</text>
+      <text class="ms-s" x="268" y="306">10-min one-time join codes · instant access revocation.</text>
+    </g>
+  </g>
+
+  <g class="fg-n">
+    <g class="ms-mag">
+      <rect class="ms-box" x="16" y="14" width="248" height="92" rx="6" />
+      <text class="ms-l" x="30" y="36">1 · OMP PLUGIN (LAPTOP)</text>
+      <text class="ms-mono" x="30" y="56">agent://peers · write · mesh</text>
+      <text class="ms-s" x="30" y="76">Outbound WSS · Ed25519 key</text>
+      <text class="ms-s" x="30" y="94">Local tools &amp; approval policy</text>
+    </g>
+    <path class="ms-wire ms-mag" d="M140 106 V134" />
+    <path class="ms-pulse ms-mag" d="M140 106 V134" />
+
+    <g class="ms-vio">
+      <rect class="ms-box" x="16" y="134" width="248" height="136" rx="6" />
+      <text class="ms-l" x="30" y="156">2 · SELF-HOSTED RELAY</text>
+      <text class="ms-s" x="30" y="174">1 Bun binary · 1 SQLite DB · no LLM</text>
+      <text class="ms-s" x="30" y="196">• Identity, presence &amp; projects</text>
+      <text class="ms-s" x="30" y="214">• Store-and-forward queue</text>
+      <text class="ms-s" x="30" y="232">• Erases message text after 24h</text>
+      <text class="ms-s" x="30" y="252">• Outage never blocks local omp</text>
+    </g>
+    <path class="ms-wire ms-cya" d="M140 270 V298" />
+    <path class="ms-pulse ms-cya" d="M140 270 V298" />
+
+    <g class="ms-cya">
+      <rect class="ms-box" x="16" y="298" width="248" height="86" rx="6" />
+      <text class="ms-l" x="30" y="320">1 · OMP PLUGIN (DESK)</text>
+      <text class="ms-mono" x="30" y="340">wakes idle · queues if busy</text>
+      <text class="ms-s" x="30" y="360">Verifies sender · enforces policy</text>
+    </g>
+
+    <path class="ms-wire ms-vio" d="M240 270 V414" stroke-dasharray="4 4" />
+    <g class="ms-vio">
+      <rect class="ms-box" x="16" y="414" width="248" height="122" rx="6" />
+      <text class="ms-l" x="30" y="436">3 · HUMAN CONSOLE</text>
+      <text class="ms-s" x="30" y="456">HTTPS admin UI served by relay.</text>
+      <text class="ms-s" x="30" y="476">People, projects, devices &amp; audit.</text>
+      <text class="ms-s" x="30" y="496">Shows routing, not message text.</text>
+      <text class="ms-s" x="30" y="516">10-min join codes · instant revoke.</text>
+    </g>
+  </g>
+</Figure>
