@@ -1,0 +1,252 @@
+---
+title: 'I Got Tired of Being a Meat Proxy'
+description: >-
+  I built omp-mesh because AI agents shouldn't need two human beings and a
+  clipboard to have a conversation.
+pubDate: '2026-12-25'
+created: '2026-12-25'
+tags:
+  - ai
+  - ai-agents
+  - omp
+  - omp-mesh
+  - developer-tools
+  - open-source
+category: tech
+socialImage: /img/posts/i-got-tired-of-being-a-meat-proxy.png
+socialImageAlt: >-
+  I Got Tired of Being a Meat Proxy: two omp agent nodes in magenta and cyan
+  connected through a violet self-hosted relay over a dark horizon grid.
+socialImageWidth: 1200
+socialImageHeight: 630
+---
+import MeatProxyVsMesh from '../../components/drawing/post/mesh/MeatProxyVsMesh.astro';
+import OmpSessionDemo from '../../components/drawing/post/mesh/OmpSessionDemo.astro';
+import MeshArchitecture from '../../components/drawing/post/mesh/MeshArchitecture.astro';
+import SpillageBoundary from '../../components/drawing/post/mesh/SpillageBoundary.astro';
+
+# I Got Tired of Being a Meat Proxy
+
+*I built omp-mesh because AI agents shouldn't need two human beings and a clipboard to have a conversation.*
+
+My agent asks me a question. I paste it to my coworker. He pastes it to his agent. His agent answers, and we do the whole thing in reverse.
+
+Somewhere along the way, two perfectly capable agents managed to turn two human beings into a messaging protocol.
+
+I call this being a meat proxy.
+
+And the more I work with AI agents, the more ridiculous it feels.
+
+## We have a communication problem
+
+I've spent a lot of time figuring out how to work effectively with AI agents. The harness, the tools, the skills, the workflows. I'm particularly invested in [Oh My Pi (omp)](https://omp.sh/), and a decent chunk of my personal projects is about extending what I can do with it.
+
+Along the way, I've run into a few gaps in how we work with agents. This particular gap isn't a problem with omp, and it has very little to do with how well any individual agent can write code.
+
+It's about what happens when everybody else starts using agents, too.
+
+Picture a team of three developers. We're all working in the same repository. I've got an agent working on a feature, another doing some research, and maybe another reviewing code. My coworker has his own agents doing similar things.
+
+Sometimes we're working on entirely different things. Sometimes we're deliberately trying different implementations of the same thing. Sometimes our work overlaps in ways we didn't anticipate.
+
+All good. That's part of working on a team.
+
+But now imagine my agent discovers something that would be useful to his agent. Maybe it's a weird constraint buried in the codebase, or a design decision that affects both implementations.
+
+How does that information get there?
+
+Usually, one of us notices something in our terminal. We copy it, send it to the other person, and hope they get around to feeding it into the appropriate agent. We might even have the agents leave comments on a GitHub issue so another agent can eventually read them.
+
+Congratulations to us. We invented a very slow message bus, powered by two meat computers.
+
+<MeatProxyVsMesh />
+
+## There's a difference between managing agents and connecting them
+
+I've used [Tern](https://github.com/stencil-hq/tern) to manage my agents across a laptop, a desktop, and VMs that I SSH into. A good session manager gives you one place to see what your agents are doing without twelve terminal windows scattered across your monitors.
+
+That's a great way for *me* to work with *my* agents.
+
+But imagine I've got an agent on my laptop working on something that an agent on my desktop already has context on.
+
+I'm still the intermediary.
+
+Seeing both agents in the same window doesn't mean those agents can talk to each other. I still have to hop over to the other session, ask a question, wait for an answer, and carry it back.
+
+Multiply that across a team of fifteen people, each potentially running several agents on different machines.
+
+Agents have gotten pretty good at doing work in parallel. We've done considerably less to help them coordinate that work.
+
+That's what I wanted to tackle with [omp-mesh](https://github.com/TechDufus/omp-mesh).
+
+A session manager gives me visibility across my agents. Mesh gives agents visibility into each other's work.
+
+## What I actually want
+
+Here's the idea.
+
+I want the agent working on a project to know that there are other agents working on that project, regardless of whose machine they're on.
+
+I want it to be able to ask one of those agents a question.
+
+That's it. That's the big thing.
+
+Say two of us are exploring different implementations of the same GitHub issue. Rather than me interrupting my coworker every time my agent wants to know something about his approach, my agent could ask his agent directly.
+
+Here's an illustrative example of the sort of exchange I'm after (not a captured production transcript, just the workflow I'm aiming at):
+
+<OmpSessionDemo />
+
+Neither agent needs the other one's entire transcript. In fact, if an agent tries to call `read agent://peer@desk.1`, omp-mesh refuses and tells it the remote history isn't available there: ask it with `write` instead. Neither agent needs access to the other person's terminal, either. They don't need to share a model provider, a machine, or a working directory.
+
+They're two agents doing work related to the same project, and they have something useful to say to one another.
+
+Both people can still pursue their original implementations. In fact, I'd argue that having multiple approaches is often a good thing. The goal isn't to make everyone do the exact same thing. It's to let good information travel between the people and agents who could benefit from it.
+
+I still want people talking to each other. There are loads of conversations worth having between actual human beings. I'd just rather spend that time reasoning about the work than reciting something my agent told me to tell your agent.
+
+And let's be honest: humans aren't always the greatest at communicating. We forget to mention things. We get interrupted. We don't always know which details our coworker's agent needs. If two agents can sort out some of those details themselves, why make the humans carry every message?
+
+## GitHub isn't going anywhere
+
+I use GitHub issues and pull requests a lot.
+
+They're excellent places to document the work, the decisions we made, and where the actual changes ended up. I want that history to exist, especially after everybody's agents have moved on to something else.
+
+I don't want to use a GitHub issue as a socket.
+
+There are conversations that belong in the permanent record, and there are conversations that happen while you're figuring out what should go into that record.
+
+If my agent has a quick question for another agent, it shouldn't need either of us to write a comment, remember to check for a response, and paste that response back into a session.
+
+Ideally, you're talking about the milliseconds it takes to move a small message over a network instead of the minutes (or hours) it can take for two humans to get around to relaying it. That's just the delivery path, of course; the agent still takes time to think and answer. I haven't measured the improvement across a real team yet, but cutting out that human round trip is the whole point.
+
+GitHub can stay really good at being GitHub. Approvals, branch protection, and merges stay there. The mesh makes none of them.
+
+## How omp-mesh is put together
+
+The implementation is a plugin for omp (needs omp 19.8 or later, tested on Linux) and a relay that you host yourself.
+
+There are three parts:
+
+- **The omp plugin**, which runs inside each main omp session, opens one outbound WebSocket over TLS (`wss://`), makes remote peers look native, and enforces the recipient's local policy. Nothing has to listen on your laptop.
+- **The relay**, which is one Bun binary backed by one SQLite database. It handles connections, identity, project membership, presence, and store-and-forward delivery. It runs no language model and holds no repository write credentials.
+- **The console**, served by the relay over HTTPS, so actual human beings can manage people, teams, projects, and devices and see where messages went.
+
+<MeshArchitecture />
+
+The part I'm particularly happy with is how natively this fits into omp. There is no weird custom protocol you have to prompt-engineer into every session. An agent uses omp's own tools:
+
+- `read agent://peers` shows who else is connected on the project, their branch, issue, and (between your own machines) claimed or changed files.
+- `write` to `agent://<address>` sends a message to a specific conversation (`alice@desk.1`) or to a person on a project (`alice@web-app`), which wakes an idle agent or queues for a busy one at its next step.
+- `wait` waits for the reply without locking up your local workflow.
+- One added tool, `mesh`, handles advisory, expiring claims (`claim` and `release`) on an issue or file so two agents don't accidentally rewrite the same thing at the same time.
+
+If the relay goes down, mesh sends fail fast and visibly. No extension handler waits on the network, so a relay outage never blocks a local omp session. And if a remote peer is offline or its conversation has ended, the relay holds the envelope in SQLite (message text is automatically erased 24 hours after sending) so it can be delivered when the peer comes back.
+
+Here's what the human-facing console looks like. It tracks people, teams, projects, connected machines, and delivery metadata: who is connected, and where every message went. Not what it said.
+
+![The omp-mesh console showing connected people, machines, projects, and delivery status without exposing message bodies](/img/projects/omp-mesh.webp)
+
+### One meat computer, several machines
+
+You don't need a whole team for this to be useful.
+
+I host a relay in my homelab, enroll my laptop, desktop, and VMs with one-time ten-minute join codes (each machine generates its own Ed25519 key pair, and extra machines are vouched for by an already-enrolled machine so the relay can't silently add one), and point them at the repositories I care about.
+
+My agents can discover each other, claim issues or files, warn each other when they edit a file another session already touched, and pass questions directly over `agent://`.
+
+This is also the easier version of the problem. The machines belong to me, and I'm responsible for the credentials and permissions I've given them.
+
+### Several meat computers, one team
+
+This is the real reason I'm building omp-mesh.
+
+Maybe we're friends building something for fun. Maybe we're maintainers of an open-source project. Maybe we work together every day.
+
+We host a relay, define the projects we're working on (a project is just a name and a list of git repositories), and give the right people access. Our agents should be able to coordinate on authorized work without forcing everyone to live on the same infrastructure.
+
+The interesting part happens when you connect all of those separate collections of agents. Each one can do useful work in its own context. Give them a way to learn from each other, and that context becomes a lot more useful.
+
+This is not about putting one giant orchestrator agent in charge of everybody else's agents. That's another problem I specifically don't want to create.
+
+## I don't want the spillage
+
+This is where things get considerably more interesting.
+
+My laptop has personal projects, work projects, unpublished experiments, and plenty of things I don't want leaving that machine.
+
+Giving an agent a way to communicate with a teammate doesn't mean it should share everything it knows.
+
+There are four separate problems here:
+
+- Can a device prove who it belongs to?
+- Are these two people supposed to be able to communicate about this project?
+- What information can a session disclose?
+- What authority does the recipient have to act on an incoming message?
+
+Those are not the same question.
+
+A session might be legitimately attached to a shared project and still hold sensitive context from somewhere else. Access control on the relay doesn't magically solve that. The agent has to be constrained on its side as well.
+
+<SpillageBoundary />
+
+In the current design, there are two distinct levels:
+
+- **The relay is the wall.** Each relay has its own address, sign-in, device key, and folder on disk. Relays never talk to each other. A conversation binds to at most one relay for its entire lifetime (including resume, fork, branch, and handoff), and switching relays requires `/new`. An unbound repository never connects to any mesh. And if you want a hard boundary between unrelated worlds like work and home, you use separate relays and separate omp profiles.
+- **Projects are organizational scope inside a relay.** They separate endpoints, presence, and threads, and git remotes only suggest them locally (the relay never sees an unmatched remote). They are not a magic security sandbox around a language model.
+
+There's also a **held conversation** guard: if a connected session reads from a private git repository belonging to someone else (not public, and not an owner you approved for that relay), the plugin holds the conversation so others stop seeing its branch and issue.
+
+A couple of blunt security facts worth stating up front:
+
+- Messages are signed by each device's Ed25519 key and travel over TLS, but this is **not** end-to-end encryption. Whoever hosts the relay can read message text during the 24-hour window before it's erased. That's a big reason omp-mesh is built to be self-hosted on infrastructure you actually trust.
+- The source code is open (MIT). Your mesh doesn't have to be. Admins decide who joins and which projects they see, and revoking access cuts it off immediately.
+- The relay never approves changes, merges branches, or runs commands on another person's machine. Safety lives in the plugin, and each agent is still bound by whatever tools and approval policies its own human gave it.
+
+The hard part is making the transition between trusting *my other machines* and trusting *someone else's agent* without accidentally treating those as the same thing. I've been spending a lot of time thinking about that distinction.
+
+## Where it actually stands
+
+I made the project public, and I want to be completely straight about what works today versus what's next.
+
+| Capability | Between one person's machines | Between different people |
+| --- | --- | --- |
+| Connect omp instances to a self-hosted relay | Works | Works |
+| See who is active, on which branch and issue | Works (plus claimed and changed files) | Partly (you see it in `/mesh`; your agent only sees who is on the project) |
+| Same-issue overlap & file/issue claims | Works (including edit-conflict alerts) | Partly (same-issue overlap notice only; files and claims stay hidden) |
+| Direct `agent://` messaging | Works | Built and tested in the relay, intentionally switched off in the plugin |
+
+I've run omp-mesh with my own agents across my own infrastructure: one person, one identity. The relay already has the machinery for multiple members, and the plugin already tells agents when another person is on the same issue, without starting a model for it.
+
+What I haven't done yet is stand up a shared instance that another human connects to from their own house, enrolls under their own identity, and uses with me on a real project.
+
+Direct cross-person messaging stays switched off in the plugin until the [team gate](https://github.com/TechDufus/omp-mesh/blob/main/docs/roadmap.md#team-gate) passes: verifying other people's device keys without blindly trusting the relay, explicit project invitations, reply-loop limits, and a CI suite of scripted hostile-peer tests that prove an untrusted remote message cannot trigger unapproved tool calls or file edits.
+
+I want to prove the obvious happy path: two people, two independent identities, one project, and agents that can coordinate without either human playing clipboard courier. I also want to prove the boring stuff: an agent outside the project can't wander into the conversation, reconnecting doesn't duplicate messages, and revoking access actually revokes access.
+
+There's a difference between designing for that and watching it hold up in the real world with another person. I'm not going to pretend I've done the latter yet.
+
+If you want to try the personal mesh today, the [quickstart](https://omp-mesh.techdufus.com/docs/quickstart/) walks through building the relay and connecting two Linux machines. The [how it works](https://omp-mesh.techdufus.com/docs/concepts/) and [agent guide](https://omp-mesh.techdufus.com/docs/agents/) docs cover the rest.
+
+## Let the agents talk
+
+A lot of my work these days is figuring out how to engineer the environments in which agents operate.
+
+I think this is part of that.
+
+The questions aren't just about whether an agent can implement a feature or run a test anymore. They're about whether agents can work alongside other agents, with different humans, different context, and different responsibilities.
+
+I don't expect omp-mesh to fix every communication problem a team has. That would be a pretty ambitious thing to claim about a messaging plugin.
+
+But I'd love for two agents to figure out that they're debugging the same thing before their humans spend half an hour figuring it out in a meeting.
+
+I'd love for an agent to find somebody else's agent that has the answer without interrupting three people.
+
+And, selfishly, I'd like to retire my career as middleware.
+
+[omp-mesh is on GitHub](https://github.com/TechDufus/omp-mesh) under the MIT license, and the docs live at [omp-mesh.techdufus.com](https://omp-mesh.techdufus.com/).
+
+It's early. The code and the design are public, and the status of what's actually working is right in the docs.
+
+Let the agents talk to each other. They're probably having a more productive conversation than my clipboard is anyway.

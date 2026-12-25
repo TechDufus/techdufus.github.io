@@ -1,0 +1,116 @@
+---
+import Figure from '../../figure/Figure.astro';
+import './mesh.css';
+---
+
+<Figure
+  id="fig-meat-proxy"
+  fig={1}
+  title="Meat proxy vs. omp-mesh"
+  desc="Two panels. Top panel shows the meat proxy: Agent A to Person A to chat or GitHub issue to Person B to Agent B, then back in reverse. Bottom panel shows omp-mesh: Agent A and Agent B talk directly through a self-hosted relay inside a shared project boundary, while both humans stay at their local controls."
+  caption="The humans are still in charge. They're just not the transport."
+  size={[680, 324]}
+  narrow={[280, 520]}
+  bp={620}
+>
+  {/* WIDE LAYOUT */}
+  <g class="fg-w">
+    <text class="ms-k" x="14" y="22">BEFORE · THE MEAT PROXY (MINUTES TO HOURS)</text>
+    <rect class="ms-box--muted" x="14" y="32" width="652" height="106" rx="6" />
+
+    <path class="ms-wire ms-bad" d="M126 78 H152 M260 78 H286 M394 78 H420 M528 78 H554" />
+    <path class="ms-pulse ms-pulse--slow" d="M126 78 H554" />
+    <path class="ms-wire ms-bad" stroke-dasharray="3 4" d="M554 96 H126" />
+    <path class="ms-pulse ms-pulse--slow ms-pulse--rev" d="M554 96 H126" />
+
+    <g class="ms-mag">
+      <rect class="ms-box" x="26" y="54" width="100" height="58" rx="5" />
+      <text class="ms-l fg-c" x="76" y="79">AGENT A</text>
+      <text class="ms-s fg-c" x="76" y="96">asks question</text>
+    </g>
+    <g class="ms-bad">
+      <rect class="ms-box" x="152" y="54" width="108" height="58" rx="5" />
+      <text class="ms-l fg-c" x="206" y="79">YOU</text>
+      <text class="ms-s fg-c" x="206" y="96">copy &amp; paste</text>
+    </g>
+    <g class="ms-dim">
+      <rect class="ms-box--muted" x="286" y="54" width="108" height="58" rx="5" />
+      <text class="ms-l fg-c" x="340" y="79">CHAT / ISSUE</text>
+      <text class="ms-s fg-c" x="340" y="96">slow socket</text>
+    </g>
+    <g class="ms-bad">
+      <rect class="ms-box" x="420" y="54" width="108" height="58" rx="5" />
+      <text class="ms-l fg-c" x="474" y="79">COWORKER</text>
+      <text class="ms-s fg-c" x="474" y="96">copy &amp; paste</text>
+    </g>
+    <g class="ms-cya">
+      <rect class="ms-box" x="554" y="54" width="100" height="58" rx="5" />
+      <text class="ms-l fg-c" x="604" y="79">AGENT B</text>
+      <text class="ms-s fg-c" x="604" y="96">has context</text>
+    </g>
+    <text class="ms-s fg-c" x="340" y="128">reply takes the exact same human relay in reverse</text>
+
+    <text class="ms-k" x="14" y="164">AFTER · OMP-MESH (DIRECT AGENT:// ROUTING)</text>
+    <rect class="ms-zone ms-vio" x="14" y="174" width="652" height="136" rx="6" />
+    <text class="ms-pill-t ms-vio" x="28" y="192">SHARED PROJECT SCOPE · AUTHORIZED MEMBERS ONLY</text>
+
+    <path class="ms-wire ms-mag" d="M178 232 H262" />
+    <path class="ms-pulse ms-mag" d="M178 232 H262" />
+    <path class="ms-wire ms-cya" d="M418 232 H502" />
+    <path class="ms-pulse ms-cya" d="M418 232 H502" />
+    <path class="ms-wire ms-cya" d="M502 246 H418" />
+    <path class="ms-pulse ms-cya ms-pulse--rev" d="M502 246 H418" />
+    <path class="ms-wire ms-mag" d="M262 246 H178" />
+    <path class="ms-pulse ms-mag ms-pulse--rev" d="M262 246 H178" />
+
+    <g class="ms-mag">
+      <rect class="ms-box" x="34" y="206" width="144" height="62" rx="5" />
+      <circle class="ms-dot-live" cx="48" cy="221" r="3" />
+      <text class="ms-l" x="58" y="225">AGENT A</text>
+      <text class="ms-mono" x="48" y="244">write agent://</text>
+      <text class="ms-s" x="48" y="259">local policy &amp; tools</text>
+    </g>
+
+    <g class="ms-vio">
+      <rect class="ms-box" x="262" y="204" width="156" height="66" rx="5" />
+      <text class="ms-l fg-c" x="340" y="226">SELF-HOSTED RELAY</text>
+      <text class="ms-mono fg-c" x="340" y="244">WSS + TLS · SQLite</text>
+      <text class="ms-s fg-c" x="340" y="260">signed · no LLM</text>
+    </g>
+
+    <g class="ms-cya">
+      <rect class="ms-box" x="502" y="206" width="144" height="62" rx="5" />
+      <circle class="ms-dot-live" cx="516" cy="221" r="3" />
+      <text class="ms-l" x="526" y="225">AGENT B</text>
+      <text class="ms-mono" x="516" y="244">answers &amp; tests</text>
+      <text class="ms-s" x="516" y="259">local policy &amp; tools</text>
+    </g>
+
+    <text class="ms-s" x="34" y="294">You: local approvals &amp; console</text>
+    <text class="ms-s fg-e" x="646" y="294">Coworker: local approvals &amp; console</text>
+  </g>
+
+  {/* NARROW (PHONE) LAYOUT */}
+  <g class="fg-n">
+    <text class="ms-k" x="12" y="20">BEFORE · MEAT PROXY</text>
+    <rect class="ms-box--muted" x="12" y="28" width="256" height="206" rx="6" />
+    <path class="ms-wire ms-bad" d="M140 68 V212" />
+    <path class="ms-pulse ms-pulse--slow" d="M140 68 V212" />
+    <g class="ms-mag"><rect class="ms-box" x="48" y="38" width="184" height="30" rx="4" /><text class="ms-l fg-c" x="140" y="57">AGENT A</text></g>
+    <g class="ms-bad"><rect class="ms-box" x="48" y="78" width="184" height="30" rx="4" /><text class="ms-l fg-c" x="140" y="97">YOU (CLIPBOARD)</text></g>
+    <g class="ms-dim"><rect class="ms-box--muted" x="48" y="118" width="184" height="28" rx="4" /><text class="ms-s fg-c" x="140" y="136">Chat / GitHub issue</text></g>
+    <g class="ms-bad"><rect class="ms-box" x="48" y="156" width="184" height="30" rx="4" /><text class="ms-l fg-c" x="140" y="175">COWORKER (CLIPBOARD)</text></g>
+    <g class="ms-cya"><rect class="ms-box" x="48" y="196" width="184" height="30" rx="4" /><text class="ms-l fg-c" x="140" y="215">AGENT B</text></g>
+
+    <text class="ms-k" x="12" y="260">AFTER · OMP-MESH</text>
+    <rect class="ms-zone ms-vio" x="12" y="268" width="256" height="240" rx="6" />
+    <text class="ms-pill-t ms-vio" x="24" y="286">SHARED PROJECT SCOPE</text>
+    <path class="ms-wire ms-mag" d="M140 342 V372" />
+    <path class="ms-pulse ms-mag" d="M140 342 V372" />
+    <path class="ms-wire ms-cya" d="M140 426 V456" />
+    <path class="ms-pulse ms-cya" d="M140 426 V456" />
+    <g class="ms-mag"><rect class="ms-box" x="32" y="298" width="216" height="44" rx="4" /><text class="ms-l fg-c" x="140" y="317">AGENT A</text><text class="ms-s fg-c" x="140" y="333">write agent:// · local controls</text></g>
+    <g class="ms-vio"><rect class="ms-box" x="32" y="372" width="216" height="54" rx="4" /><text class="ms-l fg-c" x="140" y="394">SELF-HOSTED RELAY</text><text class="ms-s fg-c" x="140" y="412">WSS + TLS · SQLite · no LLM</text></g>
+    <g class="ms-cya"><rect class="ms-box" x="32" y="456" width="216" height="44" rx="4" /><text class="ms-l fg-c" x="140" y="475">AGENT B</text><text class="ms-s fg-c" x="140" y="491">replies directly · local controls</text></g>
+  </g>
+</Figure>
