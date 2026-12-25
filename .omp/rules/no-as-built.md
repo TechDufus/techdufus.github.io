@@ -9,4 +9,4 @@ repeatMode: after-gap
 
 Matthew finds "as built" weird and had it taken off every drawing and page. NEVER bring it back, as a stamp or in words.
 
-A drawing shows what is there today, so it needs no status. Say when instead ("since 2026-10-02"), or nothing. Something not running yet is `planned` and draws dashed.
+A drawing shows what is there today, so it needs no status and no date. Something not running yet is `planned` and draws dashed.

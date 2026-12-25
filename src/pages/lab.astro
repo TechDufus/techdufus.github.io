@@ -12,7 +12,7 @@ import '../styles/lab.css';
 import CabinetExcerpt from '../components/drawing/rack/CabinetExcerpt.astro';
 import StackExcerpt from '../components/drawing/stack/StackExcerpt.astro';
 import SheetThumb from '../components/drawing/rack/SheetThumb.astro';
-import { fmtDate, linkProps } from '../components/ui/format';
+import { linkProps } from '../components/ui/format';
 import { dash, labSpec, siteMetadata } from '../data/site';
 import { derived as rack } from '../data/lab/rack';
 import { machines, totals } from '../data/lab/servers';
@@ -25,7 +25,7 @@ const ownSheets = machines.flatMap((m) => (m.sheet ? [{ href: m.sheet.href, name
 
 <BaseLayout
   title="The lab"
-  description={`The homelab as engineering drawings: the cabinet, the servers and the stack on top of them (Proxmox, Talos Kubernetes, Flux), plus a terminal-first desk. Last revised ${labSpec.lastRevised}.`}
+  description="The homelab as engineering drawings: the cabinet, the servers and the stack on top of them (Proxmox, Talos Kubernetes, Flux), plus a terminal-first desk."
   ogImage={siteMetadata.media.labSocialImage}
   ogImageAlt={siteMetadata.media.labSocialImageAlt}
 >
@@ -75,12 +75,14 @@ const ownSheets = machines.flatMap((m) => (m.sheet ? [{ href: m.sheet.href, name
     <section id="changelog" aria-labelledby="log-title">
       <div class="lab-range">
         <Land scene="planet" />
-        <h2 class="big" id="log-title">How it got here</h2>
+        <header>
+          <h2 class="big" id="log-title">How it got here</h2>
+          <p class="line">Newest first.</p>
+        </header>
       </div>
       <ol class="wrap lab-log">
         {labSpec.changelog.map((item) => (
           <li data-day={item.date}>
-            <time datetime={item.date}>{fmtDate(item.date)}</time>
             <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
             {item.note && <p>{item.note}</p>}
           </li>

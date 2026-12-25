@@ -13,7 +13,7 @@ Which data each lab page follows, the copy that follows nothing, and how to edit
 | `src/data/lab/r730-2.ts` | Sheet 02B: the second R730, "R730-2" on the site (8 front bays numbered 0–7 left to right in the `bays-0-7` zone, four drives, two pools, the PERC H730 Mini in HBA mode, CPUs, the DIMMs and their sockets, the GPU, NICs and the uplink from `rack.ts` `links`, PSUs, internal parts) | Sheet 02B on `/lab/r730-2/` (drawing, cards, the facts, the pools); the R730-2's CPU, threads, memory and storage on Sheet 02; the same totals, through `servers.ts` |
 | `src/data/lab/snapshots/` | The R720xd as it was on 2026-09-28 (its own `server-…` and `types-…`) | Only the R720xd post, its figures and the archived `/lab/r720xd/`. NEVER edit it in a sync (rule `frozen-r720xd`) |
 | `src/data/lab/types.ts` | Unions and shapes (`DeviceId`, `DriveId`, `PoolId`, `CardLines`, `Status`) | type-checks all of the above |
-| `labSpec` in `src/data/site.ts` | `lastRevised`, `drawings.sheets` (title, link, `note`, `thumb`), `changelog`, the desk (`workstation`) | `/lab/`: "Drawn to spec" (`drawings.sheets`), "How it got here" (`changelog`), the page `description` (`lastRevised`). The Sheet 03 card in the AI operator post (its title and `note`). Every `range` land: a peak per changelog day (`src/lib/land/data.ts`). |
+| `labSpec` in `src/data/site.ts` | `drawings.sheets` (title, link, `note`, `thumb`), `changelog`, the desk (`workstation`) | `/lab/`: "Drawn to spec" (`drawings.sheets`), "How it got here" (`changelog`). The Sheet 03 card in the AI operator post (its title and `note`). Every `range` land: a peak per changelog day (`src/lib/land/data.ts`). |
 
 Hand-written copy that does **not** follow the data. Re-read it after every sync and fix what's
 no longer true:
@@ -177,24 +177,24 @@ coordinates.
 
 ## Revisions
 
-| Sheet | Revision table, REV, date |
+| Sheet | Revision table and REV |
 |---|---|
-| 01 · The cabinet | `src/components/drawing/rack/CabinetSheet.astro` (`rev`, `date`, `revisions`) |
-| 02 · The servers | `src/components/drawing/servers/ServersSheet.astro` (`rev`, `date`, `revisions`) |
-| 02A · The R730 | `src/pages/lab/r730.astro` (`rev`, `date`, `revisions`: A and B are the R720xd's history, C is "Redrawn for the R730"). Detail B and the history tab's table sit just under the block (`B.y` in `OrthoViews.astro`, `TY` in `HistoryView.astro`) |
-| 02B · The R730-2 | `src/components/drawing/r730-2/R7302Sheet.astro` (`rev`, `date`, `revisions`: A is the R430's first issue, B is "Redrawn for the R730-2") |
+| 01 · The cabinet | `src/components/drawing/rack/CabinetSheet.astro` (`rev`, `revisions`) |
+| 02 · The servers | `src/components/drawing/servers/ServersSheet.astro` (`rev`, `revisions`) |
+| 02A · The R730 | `src/pages/lab/r730.astro` (`rev`, `revisions`: A and B are the R720xd's history, C is "Redrawn for the R730"). Detail B and the history tab's table sit just under the block (`B.y` in `OrthoViews.astro`, `TY` in `HistoryView.astro`) |
+| 02B · The R730-2 | `src/components/drawing/r730-2/R7302Sheet.astro` (`rev`, `revisions`: A is the R430's first issue, B is "Redrawn for the R730-2") |
 | 02 · The server (R720xd archive, frozen) | `src/pages/lab/r720xd.astro` (stays REV B, stamped SUPERSEDED) |
-| 03 · The stack | `src/components/drawing/stack/StackSheet.astro` (`rev`, `date`, `revisions`) |
+| 03 · The stack | `src/components/drawing/stack/StackSheet.astro` (`rev`, `revisions`) |
 
 - The table shows the latest four revisions (`Sheet.astro`), so it stops growing at four rows; keep
   each description to a line or two. The list in the source keeps them all.
 - Material drawing change (something drawn appears, disappears, moves, changes size or count, or
-  goes dashed ↔ solid) → a new REV: next letter, the sync date, a short description ("Headlamp,
-  cert-manager"), appended to `revisions` (oldest first), with `rev` and `date` set to match. Card
-  wording alone isn't a revision.
-- Fold the change into the latest REV (no new letter) only when that REV is dated today and isn't
-  published yet: `git cat-file -e origin/main:<sheet file>` fails, or `git show
-  origin/main:<sheet file>` doesn't carry that REV. Otherwise add a letter.
+  goes dashed ↔ solid) → a new REV: next letter and a short description ("Headlamp,
+  cert-manager"), appended to `revisions` (oldest first), with `rev` set to match. No date: only the
+  R720xd record has them (rule `no-lab-dates`). Card wording alone isn't a revision.
+- Fold the change into the latest REV (no new letter) only when that REV isn't published yet:
+  `git cat-file -e origin/main:<sheet file>` fails, or `git show origin/main:<sheet file>` doesn't
+  carry it. Otherwise add a letter.
 - The live sheets carry no stamp; the archive's says SUPERSEDED (rule `no-as-built`).
 - A planned item in `stack.ts` gets Sheet 03 a REV; the line key's "Planned" entry, "(planned)"
   after the name on `/lab/stack/` and `/lab/`, and the dashed boxes come back by themselves.
@@ -203,15 +203,14 @@ coordinates.
 ## Changelog and copy
 
 - One `labSpec.changelog` entry per milestone, **newest first** (`/lab/` prints them in order):
-  `{ date: 'YYYY-MM-DD', title, href?, note? }`. The date is the milestone's: the date of
-  the homelab commit that built it (for older history, PLAN's "Built" date). `href` is a post, or
+  `{ date: 'YYYY-MM-DD', title, href?, note? }`. The page doesn't show the date; it places the
+  entry's peak in the land. It is the milestone's: the date of the homelab commit that built it
+  (for older history, PLAN's "Built" date). `href` is a post, or
   the sheet that shows it (`/lab/stack/`), and the title links to it. Titles: "A → B" for a swap, or
   "X, Y".
 - An entry adds to the range on its date, everywhere the range is drawn. One whose `href` is a post
   adds nothing: the post is already there.
 - Not every sync is a milestone. Version bumps and fixes get no entry.
-- `lastRevised` is a month (`'Oct 2026'`) and a literal type in `labSpec`'s annotation: change both
-  together.
 - Notes and card lines are the owner's voice: short, plain, first person, a little funny, never
   salesy. Quote every new line in the report.
 

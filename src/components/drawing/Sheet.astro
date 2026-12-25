@@ -11,10 +11,10 @@
   the figure is narrower than the drawing's pan width) the SVG pans sideways inside its own box
   with a hint, and the furniture drops under it as ordinary HTML. Printing gives black on white.
 
-  <Sheet id="lab01" dwgNo="TD-LAB-01" title="The cabinet" sheet={[1, 3]} rev="B" date="2026-09-29"
+  <Sheet id="lab01" dwgNo="TD-LAB-01" title="The cabinet" sheet={[1, 3]} rev="B"
          desc="Isometric and front views of…" interactive hint checked="TD"
-         revisions={[{ rev: 'A', date: '2026-09-28', desc: 'First issue' },
-                     { rev: 'B', date: '2026-09-29', desc: 'Second issue' }]}>
+         revisions={[{ rev: 'A', desc: 'First issue' },
+                     { rev: 'B', desc: 'Second issue' }]}>
     <Fragment slot="toolbar"><ViewTabs … /></Fragment>
     <View …><Part id="udm" label="UDM Pro">…</Part><Balloon part="udm" n={3} … /></View>
     <Fragment slot="cards"><PartCard id="udm" title="UDM Pro" kind="Gateway · U10" lines={[…]} /></Fragment>
@@ -30,8 +30,9 @@
                 the title block becomes a one-line strip under the drawing)
     project     default "HOMELAB"
     sheet       [n, of] (default [1, 1]);  scale  default "AS NOTED";  units  default "mm"
-    rev date drawn checked   title block fields (drawn default "TD", checked default "—")
-    revisions   { rev, date, desc, by? }[] (oldest first; the table shows the latest four)
+    rev drawn checked   title block fields (drawn default "TD", checked default "—")
+    revisions   { rev, desc, by? }[] (oldest first; the table shows the latest four)
+    date        for posts and the R720xd record, here and on a revision. The lab shows no dates
     stamp       "PRELIMINARY" or { text, sub?, x?, y?, tone?: 'warn' | 'ok' | 'wip' } (Stamp.astro)
     interactive true when the drawing has parts or view tabs (SVG role="group"; else "img")
     hint        the cue in the toolbar row: true → "Hover or tap anything numbered.", or a string
@@ -67,7 +68,7 @@ interface Props {
   date?: string;
   drawn?: string;
   checked?: string;
-  revisions?: { rev: string; date: string; desc: string; by?: string }[];
+  revisions?: { rev: string; date?: string; desc: string; by?: string }[];
   stamp?: string | { text: string; sub?: string; x?: number; y?: number; tone?: 'warn' | 'ok' | 'wip' };
   interactive?: boolean;
   hint?: boolean | string;
@@ -78,7 +79,7 @@ interface Props {
 }
 const {
   id, dwgNo, title, desc, size = 'A3', project = 'HOMELAB', sheet = [1, 1], scale = 'AS NOTED', units = 'mm',
-  rev = '—', date = '—', drawn = 'TD', checked = '—', revisions = [], stamp, interactive = false,
+  rev = '—', date, drawn = 'TD', checked = '—', revisions = [], stamp, interactive = false,
   hint = false, titleBlock = true, grid = true, panMin,
   defs = ['grid', 'hatch', 'hatch-x', 'rough'],
 } = Astro.props;
@@ -94,6 +95,7 @@ const place = (b: Box, withH: boolean): string =>
 // Frame furniture (framed sheets only)
 // older revisions drop off the table, so it never grows into the drawing under it
 const latest = revisions.slice(-4);
+const dated = latest.some((r) => r.date);
 const revH = latest.length ? 44 + latest.length * 20 : 0;
 const revBox: Box = { ...L.revTable, h: revH };
 const asideY = L.frame.y + (revH ? revH + 26 : 18);
@@ -209,10 +211,10 @@ const skip = interactive && hasToolbar;
       {revH > 0 && (
         <table class="dwg-rev" style={L.framed ? place(revBox, false) : undefined}>
           <caption>Revisions</caption>
-          <thead><tr><th scope="col">Rev</th><th scope="col">Description</th><th scope="col">Date</th><th scope="col">By</th></tr></thead>
+          <thead><tr><th scope="col">Rev</th><th scope="col">Description</th>{dated && <th scope="col">Date</th>}<th scope="col">By</th></tr></thead>
           <tbody>
             {latest.map((r) => (
-              <tr><td>{r.rev}</td><td>{r.desc}</td><td>{r.date}</td><td>{r.by ?? drawn}</td></tr>
+              <tr><td>{r.rev}</td><td>{r.desc}</td>{dated && <td>{r.date}</td>}<td>{r.by ?? drawn}</td></tr>
             ))}
           </tbody>
         </table>
@@ -226,7 +228,7 @@ const skip = interactive && hasToolbar;
         {L.framed && <div class="tb-units" style="grid-area:units"><dt>Units</dt><dd>{units}</dd></div>}
         {L.framed && <div class="tb-sheet" style="grid-area:sheet"><dt>Sheet</dt><dd>{sheetNo}</dd></div>}
         <div class="tb-rev" style="grid-area:rev"><dt>Rev</dt><dd>{rev}</dd></div>
-        <div class="tb-date" style="grid-area:date"><dt>Date</dt><dd>{date}</dd></div>
+        {date && <div class="tb-date" style="grid-area:date"><dt>Date</dt><dd>{date}</dd></div>}
         {L.framed && <div class="tb-drawn" style="grid-area:drawn"><dt>Drawn</dt><dd>{drawn}</dd></div>}
         {L.framed && <div class="tb-chk" style="grid-area:chk"><dt>Checked</dt><dd>{checked}</dd></div>}
         <div class="tb-no" style="grid-area:no"><dt>Dwg no</dt><dd>{dwgNo}</dd></div>

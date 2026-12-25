@@ -1,6 +1,6 @@
 /* /lab/, imported by src/pages/lab.astro. The drawings bring their own (drawing.css). */
 .pg-lab > section { padding-block: clamp(72px, 13svh, 152px); }
-.pg-lab section > header { display: grid; justify-items: center; gap: 16px; margin-bottom: clamp(36px, 6svh, 64px); text-align: center; }
+.pg-lab :is(section, .lab-range) > header { display: grid; justify-items: center; gap: 16px; margin-bottom: clamp(36px, 6svh, 64px); text-align: center; }
 .pg-lab header .line { color: var(--ink-2); }
 
 .lab-try { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; margin-top: 12px; }
@@ -14,15 +14,14 @@
 .lab-sheets p { display: flex; flex-wrap: wrap; gap: 0 28px; }
 
 .pg-lab > #changelog { padding-top: 0; }
-.lab-range { position: relative; isolation: isolate; min-height: 46svh; padding: 24px var(--gutter); text-align: center; }
-/* Over a still picture the heading's sky goes dark, as in Opening.astro. */
-html:not(.js) .lab-range h2, .lab-range .land--still ~ h2 { position: relative; }
-html:not(.js) .lab-range h2::before, .lab-range .land--still ~ h2::before {
+.lab-range { position: relative; isolation: isolate; min-height: 46svh; padding: 24px var(--gutter); }
+/* Over a still picture the heading's sky goes dark. */
+html:not(.js) .lab-range header, .lab-range .land--still ~ header { position: relative; }
+html:not(.js) .lab-range header::before, .lab-range .land--still ~ header::before {
   content: ""; position: absolute; z-index: -1; inset: -24px calc(-1 * var(--gutter)) -10svh;
   background: linear-gradient(to top, transparent, var(--bg) 10svh);
 }
 .lab-log { display: grid; gap: 26px; padding-top: 40px; }
-.lab-log time { color: var(--muted); font: 400 .9375rem/1.6 var(--font-mono); }
 .lab-log h3 { font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
 .lab-log h3 a { display: block; padding-block: 9px; margin-block: -9px; }
 .lab-log li:hover h3, .lab-log h3 a:hover { color: var(--accent); }
@@ -34,6 +33,6 @@ html:not(.js) .lab-range h2::before, .lab-range .land--still ~ h2::before {
 @media (min-width: 800px) {
   .lab-sheets li > a { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
   .lab-sheets p { margin-left: calc(50% + 36px); }
-  .lab-log li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 32px; align-items: baseline; }
+  .lab-log li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 32px; align-items: baseline; }
   .lab-log p { margin: 0; }
 }

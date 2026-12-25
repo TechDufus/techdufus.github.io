@@ -271,9 +271,9 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
 ## Sheet API essentials
 
 ```astro
-<Sheet id="lab03" dwgNo="TD-LAB-03" title="The stack" sheet={[3, 3]} rev="A" date="2026-09-29"
+<Sheet id="lab03" dwgNo="TD-LAB-03" title="The stack" sheet={[3, 3]} rev="A"
        desc="…one or two sentences…" interactive hint checked="TD"
-       revisions={[{ rev: 'A', date: '2026-09-29', desc: 'First issue' }]}>
+       revisions={[{ rev: 'A', desc: 'First issue' }]}>
   <Fragment slot="toolbar"><ViewTabs dwg="lab03" active="iso" views={[…]} /></Fragment>
   …SVG in paper units: View, Part, Balloon, Dim, Leader, Particles…
   <Fragment slot="cards">…PartCard…</Fragment>
@@ -285,8 +285,9 @@ carry a scale as a third value), `boxes(nodes, w)`, `rc` (rectangle path), `pl` 
 | --- | --- |
 | `id`, `dwgNo`, `title`, `desc` | required; `id` unique on the page |
 | `size` | `'A3'` (default, 1260 × 891), `'A4'`, or `{ w, h }` (frameless; `Figure` uses this) |
-| `sheet`, `rev`, `date`, `drawn` (`"TD"`), `checked`, `project`, `scale`, `units` | title block |
-| `revisions` | `{ rev, date, desc, by? }[]`, oldest first; the table shows the latest four |
+| `sheet`, `rev`, `drawn` (`"TD"`), `checked`, `project`, `scale`, `units` | title block |
+| `revisions` | `{ rev, desc, by? }[]`, oldest first; the table shows the latest four |
+| `date` | in the title block and on a revision, only for post figures and the R720xd record: the lab shows no dates |
 | `stamp` | `"TEXT"` or `{ text, sub?, x?, y?, tone?: 'warn' \| 'ok' \| 'wip' }` |
 | `interactive` | set it when there are parts or tabs (the SVG becomes `role="group"`) |
 | `hint` | `true` or a string: the cue at the right of the toolbar row |

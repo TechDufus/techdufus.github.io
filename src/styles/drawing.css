@@ -166,7 +166,8 @@ html:not(.js) .dwg-tabs{display:none}
 .dwg__furn{position:absolute;inset:0;pointer-events:none}
 .dwg__furn>*{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h,auto);margin:0;pointer-events:auto;box-sizing:border-box}
 .dwg-tb,.dwg-rev caption{border:var(--dwg-w-frame) solid var(--dwg-frame)}
-.dwg-tb{display:grid;gap:1px;background:var(--dwg-rule);grid-template:"proj proj proj proj mono" 32fr "title title title title title" 48fr "scale units sheet rev date" 34fr "drawn chk no no no" 42fr/88fr 60fr 64fr 60fr 112fr}
+.dwg-tb{display:grid;gap:1px;background:var(--dwg-rule);grid-template:"proj proj proj proj mono" 32fr "title title title title title" 48fr "scale units sheet rev drawn" 34fr "chk no no no no" 42fr/88fr 60fr 64fr 60fr 112fr}
+.dwg-tb:has(.tb-date){grid-template-areas:"proj proj proj proj mono" "title title title title title" "scale units sheet rev date" "drawn chk no no no"}
 .dwg-tb>div{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:calc(var(--pu)*5) calc(var(--pu)*7);background:var(--dwg-paper)}
 .dwg-tb .tb-mono{align-items:center;justify-content:center}
 .dwg-tb dt,.dwg-rev :is(th,caption){font:500 max(8px,calc(var(--pu)*8.5))/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
@@ -204,7 +205,8 @@ html:not(.js) .dwg-tabs{display:none}
   .dwg--sheet .dwg__stage{--pu:1.1px}
   .dwg--sheet .dwg__furn{position:static;display:grid;gap:28px;padding:28px 16px;pointer-events:auto}
   .dwg--sheet .dwg__furn>*{position:static;width:auto;height:auto}
-  .dwg--sheet .dwg-tb{order:-2;grid-template:"proj proj proj mono" "title title title title" "scale units sheet rev" "date date drawn chk" "no no no no"/1.3fr 1fr 1fr 1fr}
+  .dwg--sheet .dwg-tb{order:-2;grid-template:"proj proj proj mono" "title title title title" "scale units sheet rev" "drawn drawn chk chk" "no no no no"/1.3fr 1fr 1fr 1fr}
+  .dwg--sheet .dwg-tb:has(.tb-date){grid-template-areas:"proj proj proj mono" "title title title title" "scale units sheet rev" "date date drawn chk" "no no no no"}
   .dwg--sheet .dwg-tb>div{gap:6px;padding:9px 10px}
   .dwg--sheet .dwg-tb dd{white-space:normal;overflow:visible;overflow-wrap:anywhere}
   .dwg--sheet .dwg-aside{order:-1}

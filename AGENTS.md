@@ -68,7 +68,7 @@ Pixel-lit lands and planets run through the site; every page is a place on one, 
 - Every lab page, count and drawing follows the typed data in `src/data/lab/`. Syncing it with the homelab repo: `.omp/skills/lab-sync/SKILL.md`.
 - NEVER publish IP addresses, subnets, VLAN or VM IDs, hostnames, MACs, serials, port numbers, bucket names, firmware versions, credentials or how they're kept, security design, remote access, tenants, or known faults.
 - `npm run check:lab` knows shapes and names, not meaning. Read what you wrote.
-- A drawing carries no sources, measurement dates or "as built".
+- The lab shows no dates, in its drawings, its changelog or its text. A drawing carries no sources or "as built" either.
 - The R720xd post, its figures and `/lab/r720xd/` are a record of 2026-09-28. Change them only when Matthew asks for that change.
 
 ## Words
@@ -88,6 +88,7 @@ NEVER bring these back without a new reason from Matthew.
 - A section per project on home (2026-12-23): it's about him, and the projects outgrew it.
 - Gold on cards, with a scripted site guide (2026-12-23): too busy.
 - "As built" on the drawings (2026-12-24): reads as weird.
+- Dates in the lab, on the drawings and in the changelog (2026-12-25): he doesn't care about them.
 - Jekyll layouts and redirect pages (2026-02): nothing needs them.
 
 ## Done

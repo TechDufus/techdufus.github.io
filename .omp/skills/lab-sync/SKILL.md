@@ -24,7 +24,7 @@ Read these when a commit changes something on the site:
 - Working in a separate checkout? `../homelab` isn't there. Use its real path in the commands below, and set `HOMELAB` to it.
 - Only the lab section changes. NEVER touch posts, the desk (`labSpec.workstation`) or the R720xd's record (rule `frozen-r720xd`).
 - NEVER link or quote the homelab repo on a page: no URL, path or hash. It leaves two traces, the marker in `stack.ts` and the commit subject, each a short hash.
-- Drawings carry no sources, measurement dates, "still open" lists, layer toggles, readouts or status bars.
+- The lab shows no dates: not in a title block, a revision table, the changelog or a line of text. Drawings carry no sources, "still open" lists, layer toggles, readouts or status bars either.
 - Off the site by Matthew's decision, whatever the homelab says:
   - external-dns
   - tenants, their apps, and who or what else runs on the cluster
@@ -102,7 +102,7 @@ A new piece doesn't fit, and the right call isn't obvious? Ask Matthew once, the
    All *none*? Move the marker (step 8), commit `chore(lab): homelab <short hash>, nothing to sync`, and stop.
 4. **Check each candidate** against the source map and the status rules, in the file at `HEAD`, not the diff alone. Note the site change and the commit behind it.
 5. **Edit the data** with the recipes in `site-map.md`. Then re-read the hand-written copy it lists and fix what's no longer true.
-6. **Revisions, changelog, pictures**, as `site-map.md` says: a REV per materially changed drawing, an entry per milestone, `lastRevised` if the month changed, redrawn pictures after a changelog entry or a change to the rack units in use.
+6. **Revisions, changelog, pictures**, as `site-map.md` says: a REV per materially changed drawing, an entry per milestone, redrawn pictures after a changelog entry or a change to the rack units in use.
 7. **Verify** (below).
 8. **Move the marker** to the homelab commit the data now reflects, with that commit's date (`git -C ../homelab log -1 --date=short --format='%h %ad' <hash>`). Usually `HEAD`. Left a later commit out on purpose? Use the last one you fully reflect, and say so.
 9. **Finish** (below).

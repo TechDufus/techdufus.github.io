@@ -44,7 +44,7 @@ Static Astro site on GitHub Pages. No server, no accounts, no live lab data. Vis
 - Products with real screenshots: `src/data/site.ts` (`featuredProjects`), `public/img/projects/`
 - Open-source repos with star counts: `src/data/site.ts` (`featuredRepos`)
 - Lab hardware, network and software: `src/data/lab/`
-- Dated lab changelog: `labSpec.changelog` in `src/data/site.ts`
+- Lab changelog, newest first: `labSpec.changelog` in `src/data/site.ts`
 - Absent, never to be invented: testimonials, customer names, user counts, revenue.
 
 ## Product Principles

@@ -522,11 +522,10 @@ type LabDrawing = { no: string; title: string; href: string; note: string; thumb
  * data); this is the words around them, the changelog and the desk.
  */
 export const labSpec: {
-  lastRevised: 'Dec 2026';
   setupHref: string;
   /** The three drawing sheets. */
   drawings: { sheets: LabDrawing[] };
-  /** Newest first. */
+  /** Newest first. The page shows no dates: one only places the entry's peak in the land. */
   changelog: { date: string; title: string; href?: string; note?: string }[];
   workstation: {
     specs: LabSpecRow[];
@@ -534,7 +533,6 @@ export const labSpec: {
     terminalStack: string[];
   };
 } = {
-  lastRevised: 'Dec 2026',
   setupHref: '/docs/setup/',
   drawings: {
     sheets: [
