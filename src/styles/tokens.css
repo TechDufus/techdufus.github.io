@@ -43,6 +43,8 @@
   --ompcraft-2: #a24cf0;
   --yahwai: #ffbe6b;
   --yahwai-2: #f6e8c4;
+  --omp-mesh: #a9a6ff;
+  --omp-mesh-2: #f450b8;
 
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
@@ -62,4 +64,5 @@
 [data-theme='tide'] { --accent: var(--dash); --tint: var(--dash-2); }
 [data-theme='violet'] { --accent: var(--ompcraft); --tint: var(--ompcraft-2); }
 [data-theme='sand'] { --accent: var(--yahwai); --tint: #f08a35; }
+[data-theme='dusk'] { --accent: var(--omp-mesh); --tint: var(--omp-mesh-2); }
 [data-theme='grove'] { --accent: #d2fa5a; --tint: #5cb548; }

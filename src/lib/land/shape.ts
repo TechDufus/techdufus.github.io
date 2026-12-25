@@ -53,6 +53,7 @@ export type Scene = {
   /**
    * GLSL: the whole place as a small planet, on top of its plain globe. `q` is the way from its middle, `R` its
    * radius, `e` how far inside its edge, `face` the light on it; sets `v`, and `body` where there is something.
+   * `r = 1` draws in the theme's second colours, here and in the sky.
    */
   ball?: string;
   /** GLSL: sideways drift of the four ridges, a vec4 in cells. */

@@ -16,6 +16,7 @@ const SCENES: Record<string, () => Scene | Promise<Scene>> = {
   aurora: () => import('./scenes/aurora').then((m) => m.aurora),
   spires: () => import('./scenes/spires').then((m) => m.spires),
   dunes: () => import('./scenes/dunes').then((m) => m.dunes),
+  moons: () => import('./scenes/moons').then((m) => m.moons),
   racks: () => import('./scenes/racks').then((m) => m.racks)
 };
 type Place = { scene: string; theme: Theme; view?: View; orb?: Orb; dawn?: number; data: LandData };

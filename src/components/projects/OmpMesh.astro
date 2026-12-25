@@ -1,0 +1,40 @@
+---
+import { linkProps } from '../ui/format';
+import { ompMesh } from '../../data/site';
+---
+
+<p><a href="https://omp.sh/" target="_blank" rel="noopener">omp</a> (oh-my-pi) is an AI coding agent that runs in your terminal.</p>
+<ol class="steps">
+  <li>An agent changes a file.</li>
+  <li>One on another machine opens it too.</li>
+  <li>It hears who was there first.</li>
+  <li>It asks why.</li>
+  <li>It gets an answer.</li>
+</ol>
+<p>
+  They talk through a small relay you host yourself. An agent can also claim an issue or a folder before it starts, so
+  nothing gets done twice. Mine runs in <a href="/lab/stack/">my lab</a>.
+</p>
+<p class="line">It’s built for a whole team, not just one person’s machines.</p>
+<p>
+  The team part isn’t on yet. Messages between people are built and tested in the relay, and the plugin keeps them
+  switched off until they’re safe enough. Today it connects machines that belong to one person.
+</p>
+<img
+  src="/img/projects/omp-mesh.webp"
+  alt="The omp-mesh console, filled with an invented company: how many people and machines are connected, and what needs attention."
+  width="1600"
+  height="1000"
+  loading="lazy"
+  decoding="async"
+/>
+<p>The relay has a console: people, teams and projects, who is connected, and where every message went. Not what it said.</p>
+<p>
+  It’s only been tested on Linux. Messages aren’t encrypted end to end, so whoever runs the relay can read them. Run it
+  yourself. It’s open source, MIT.
+</p>
+<p class="ways">
+  <a class="go" {...linkProps(ompMesh.href)}>See how it works</a>
+  <a class="go" {...linkProps('https://omp-mesh.techdufus.com/docs/quickstart/')}>Read the quickstart</a>
+  <a class="go" {...linkProps(ompMesh.more.href)}>{ompMesh.more.label}</a>
+</p>

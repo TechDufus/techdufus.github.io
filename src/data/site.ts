@@ -396,7 +396,7 @@ export type FeaturedProject = {
   /** Its page, /projects/<id>/, and its colour token, `var(--<id>)` in src/styles/tokens.css. */
   id: string;
   /** The land it stands in. */
-  scene: 'clouds' | 'aurora' | 'spires' | 'dunes' | 'range' | 'racks';
+  scene: 'clouds' | 'aurora' | 'spires' | 'dunes' | 'moons' | 'range' | 'racks';
   name: string;
   href: string;
   tagline: string;
@@ -424,6 +424,28 @@ export const yahwai: FeaturedProject = {
   start: { label: 'Start exploring', href: 'https://yahwai.com/register' },
   needs: 'Needs a browser and a free account',
   more: { label: 'See the plans', href: 'https://yahwai.com/plans' }
+};
+
+/**
+ * omp-mesh. Its copy comes from omp-mesh.techdufus.com and the repo README ("Where it stands"). It is meant for
+ * teams as much as for one person's machines, but messages between people are still switched off in the plugin:
+ * until that changes, say what it is built for, not that it works.
+ */
+export const ompMesh: FeaturedProject = {
+  id: 'omp-mesh',
+  scene: 'moons',
+  name: 'omp-mesh',
+  href: 'https://omp-mesh.techdufus.com/',
+  tagline: 'omp agents on every machine, talking to each other.',
+  plain: 'Built to connect AI coding agents across machines and teams.',
+  description:
+    'A relay you host and a plugin for omp, built so a whole team’s agents can see what the others work on and write to each other. Today that works between one person’s machines. Messages between people are still switched off.',
+  start: {
+    label: 'Copy the prompt for omp',
+    command: 'Read https://omp-mesh.techdufus.com/docs/agent-setup.md and set up omp-mesh on this machine.'
+  },
+  needs: 'Needs Linux, omp 19.8 or later, and a machine that stays on',
+  more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/omp-mesh' }
 };
 
 /** omp-cloud. Its copy comes from omp-cloud.techdufus.com. */
@@ -474,8 +496,8 @@ export const dash: FeaturedProject = {
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/dash' }
 };
 
-/** In the order /projects/ shows them. Home names the first four. */
-export const featuredProjects: FeaturedProject[] = [ompCloud, dash, ompcraft, yahwai];
+/** In Matthew's order, which /projects/ shows. Home names the first four. */
+export const featuredProjects: FeaturedProject[] = [yahwai, ompMesh, ompCloud, dash, ompcraft];
 
 export type EarlierWork = {
   name: string;

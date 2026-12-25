@@ -7,6 +7,7 @@ import Land from '../../components/land/Land.astro';
 import Dash from '../../components/projects/Dash.astro';
 import OmpCloud from '../../components/projects/OmpCloud.astro';
 import Ompcraft from '../../components/projects/Ompcraft.astro';
+import OmpMesh from '../../components/projects/OmpMesh.astro';
 import YahwAI from '../../components/projects/YahwAI.astro';
 import Start from '../../components/ui/Start.astro';
 import { linkProps } from '../../components/ui/format';
@@ -17,7 +18,7 @@ import '../../styles/project.css';
 
 export const getStaticPaths = () => featuredProjects.map((project) => ({ params: { id: project.id }, props: { project } }));
 
-const bodies: Record<string, typeof Dash> = { 'omp-cloud': OmpCloud, dash: Dash, ompcraft: Ompcraft, yahwai: YahwAI };
+const bodies: Record<string, typeof Dash> = { yahwai: YahwAI, 'omp-mesh': OmpMesh, 'omp-cloud': OmpCloud, dash: Dash, ompcraft: Ompcraft };
 const { project } = Astro.props;
 const Body = bodies[project.id];
 const others = featuredProjects.filter(({ id }) => id !== project.id);

@@ -8,8 +8,7 @@
 .sky {
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: max(100svh, 640px);
   margin-top: calc(-1 * var(--nav-h));
   padding: max(13vh, var(--nav-h) + 12px) var(--gutter) 0;
   text-align: center;

@@ -72,7 +72,7 @@ float turnedTo(vec2 q) { return smoothstep(-.8, .75, dot(q, vec2(.45, .89)) / ma
 const ballShader = (scene: Scene): string => `${GROUND}
 void main() {
   ivec2 c = ivec2(gl_FragCoord.xy); vec2 p = vec2(c), q = p - vec2(orb.x, orb.y * rise());
-  float R = orb.z, far = length(q), e = R - far, side = turnedTo(q), v = 0.;
+  float R = orb.z, far = length(q), e = R - far, side = turnedTo(q), v = 0.; int r = 0;
   vec3 at = vec3(q / R, sqrt(max(0., 1. - far * far / (R * R))));
   float face = .85 * pow(max(0., dot(at, vec3(.45, .62, .64))), 2.);
   bool body = e > 0.;
@@ -80,7 +80,7 @@ void main() {
   else if (spark(c) < dust(-e, orb.w) * mix(.15, 1., side) && !beside(p)) v = rnd(c, 7) < .75 ? 6. : 5.;
   ${scene.ball}
   int tone = clamp(int(floor(v + dither(c) - .5 * step(v, 5.))), 0, 6);
-  o = rnd(c, 9) > wake * 1.6 || (tone == 0 && !body) ? vec4(0) : vec4(ink[tone], 1);
+  o = rnd(c, 9) > wake * 1.6 || (tone == 0 && !body) ? vec4(0) : vec4(ink[r * 7 + tone], 1);
 }`;
 
 const landShader = (scene: Scene): string => `${GROUND}
