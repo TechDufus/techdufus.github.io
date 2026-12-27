@@ -4,7 +4,6 @@
  * colours. The picture is left alone.
  */
 import { BASE, cellSize, print, program, rgb, TRIANGLE } from './engine';
-import { POINTS } from './pour';
 import { THEMES, type Theme } from './themes';
 
 /** Half the width of what is drawn, in radii of the picture. The still in Portrait.astro is as wide. */
@@ -25,6 +24,9 @@ void main() {
   bool on = rnd(c, 13) < much && rnd(c, 9) < wake * 1.6;
   o = on ? vec4(ink[clamp(int(floor(v + dither(c) - .5)), 2, 6)], 1) : vec4(0);
 }`;
+
+const POINTS = `#version 300 es
+precision highp float; flat in vec3 col; out vec4 o; void main() { o = vec4(col, 1); }`;
 
 const SPARKS = `${EDGE}
 flat out vec3 col;

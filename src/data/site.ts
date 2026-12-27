@@ -22,7 +22,7 @@ export const siteMetadata = {
     themeColor: '#060506',
     defaultSocialImage: '/img/social-default.png',
     defaultSocialImageAlt:
-      'TechDufus in large letters over an orange pixel planet with a hot pink edge. Four streams of light, pink, blue, yellow and amber, pour from its highest peak.',
+      'TechDufus in large letters above an orange pixel planet with a hot pink rim. A small blue moon hangs to the right.',
     defaultSocialImageWidth: 1200,
     defaultSocialImageHeight: 630,
     /** The /lab pages' card, the same size as the default. scripts/share-images.mjs draws both. */
@@ -496,7 +496,7 @@ export const dash: FeaturedProject = {
   more: { label: 'View on GitHub', href: 'https://github.com/TechDufus/dash' }
 };
 
-/** In Matthew's order, which /projects/ shows. Home names the first four. */
+/** In Matthew's order, which /projects/ shows. The first five have a place on Home. */
 export const featuredProjects: FeaturedProject[] = [yahwai, ompMesh, ompCloud, dash, ompcraft];
 
 export type EarlierWork = {

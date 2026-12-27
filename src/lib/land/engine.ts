@@ -32,7 +32,7 @@ float dither(ivec2 c) { return (float(B[(c.y & 7) * 8 + (c.x & 7)]) + .5) / 64. 
 // How a star burns now, 0 to 1. Each keeps its own time.
 float burn(ivec2 c) { return noise(vec2(time * (.4 + rnd(c, 6)), 0), c.x * 67 + c.y); }`;
 
-export const COMMON = `${BASE}
+const COMMON = `${BASE}
 uniform sampler2D land; uniform float m; uniform vec4 calm[${MAX_QUIET}]; uniform float hush[${MAX_QUIET}];
 float keep(vec2 p) {
   float k = 1.;
@@ -137,7 +137,7 @@ void main() {
   o = clear ? vec4(0) : vec4(ink[r * 7 + tone] * (v == STAR ? floor(2. + 3.99 * burn(c)) / 5. : 1.), 1);
 }`;
 
-export type Program = { use: () => (name: string) => WebGLUniformLocation | null };
+type Program = { use: () => (name: string) => WebGLUniformLocation | null };
 
 let gl: WebGL2RenderingContext | null | undefined;
 let surface: HTMLCanvasElement;
@@ -200,8 +200,6 @@ export function program(vertex: string, fragment: string): Program {
 export class Painter {
   readonly canvas = document.createElement('canvas');
   W = 0; H = 0; cell = 2; tall = false;
-  /** Highest point of the main ridge, in cells. */
-  summit: [number, number] = [0, 0];
   private out = this.canvas.getContext('2d')!;
   private texture: WebGLTexture;
   private land: Program;
@@ -241,8 +239,6 @@ export class Painter {
       const [x, y, r, light, most = 1] = ORBS[orb][+(tall || W < H * 1.2)], R = Math.min(r * H, most * W);
       this.orb = [x * W, y * H, R, light * R];
     }
-    this.summit = [0, 0];
-    for (let x = 0; x < W; x++) if (this.cells[x * 4 + 2] > this.summit[1]) this.summit = [x, this.cells[x * 4 + 2]];
     g.bindTexture(g.TEXTURE_2D, this.texture);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST);
@@ -271,16 +267,6 @@ export class Painter {
     if (left < 0.01) this.goal = null;
   }
 
-  /** Set what both programs share. */
-  private common(at: (name: string) => WebGLUniformLocation | null, { time, quiet }: { time: number; quiet: Quiet[] }): void {
-    const g = gl!, { W, H } = this, hush = new Float32Array(MAX_QUIET);
-    quiet.slice(0, MAX_QUIET).forEach((q, i) => { hush[i] = q.hush * 0.92; });
-    g.uniform2f(at('size'), W, H);
-    g.uniform1f(at('time'), time % 3600);
-    g.uniform1f(at('m'), clamp(H / 300, 1, 1.5));
-    g.uniform4fv(at('calm'), this.corners(quiet, MAX_QUIET)); g.uniform1fv(at('hush'), hush);
-  }
-
   /** Boxes as the shader wants them: in cells, up from the bottom, and the empty ones far away. */
   private corners(boxes: Box[], max: number): Float32Array {
     const { H, cell } = this, out = new Float32Array(max * 4).fill(-1e4);
@@ -288,14 +274,18 @@ export class Painter {
     return out;
   }
 
-  /** `words` are the small ones, which only stars keep clear of. `wake` is how far the place has come up, 0 to 1. `extra` draws points over the land before the frame is copied out. */
-  paint(frame: { time: number; quiet: Quiet[]; words?: Box[]; dt: number; wake?: number; extra?: { program: Program; count: number; set: (at: (name: string) => WebGLUniformLocation | null) => void } }): void {
+  /** `words` are the small ones, which only stars keep clear of. `wake` is how far the place has come up, 0 to 1. */
+  paint(frame: { time: number; quiet: Quiet[]; words?: Box[]; dt: number; wake?: number }): void {
     if (!this.W) return;
     print(this.out, (g) => {
       g.bindTexture(g.TEXTURE_2D, this.texture);
       this.ease(frame.dt);
-      const at = this.land.use();
-      this.common(at, frame);
+      const at = this.land.use(), hush = new Float32Array(MAX_QUIET);
+      frame.quiet.slice(0, MAX_QUIET).forEach((q, i) => { hush[i] = q.hush * 0.92; });
+      g.uniform2f(at('size'), this.W, this.H);
+      g.uniform1f(at('time'), frame.time % 3600);
+      g.uniform1f(at('m'), clamp(this.H / 300, 1, 1.5));
+      g.uniform4fv(at('calm'), this.corners(frame.quiet, MAX_QUIET)); g.uniform1fv(at('hush'), hush);
       g.uniform4fv(at('word'), this.corners(frame.words ?? [], MAX_WORDS));
       g.uniform3fv(at('ink'), this.inks);
       g.uniform4fv(at('orb'), this.orb);
@@ -304,12 +294,6 @@ export class Painter {
       g.uniform1i(at('unitCount'), this.data.units.length);
       g.uniform1i(at('units'), [...this.data.units].reduce((bits, on, i) => bits | (+on << i), 0));
       g.drawArrays(g.TRIANGLES, 0, 3);
-      if (frame.extra) {
-        const on = frame.extra.program.use();
-        this.common(on, frame);
-        frame.extra.set(on);
-        g.drawArrays(g.POINTS, 0, frame.extra.count);
-      }
     });
   }
 }

@@ -1,6 +1,6 @@
 /**
- * The site's colours. On Home, light pours to the four sides of Matthew; each page wears the colour of the
- * side it belongs to, and each project has one of its own.
+ * The site's colours. Each page wears the colour of the side of Matthew it belongs to on Home,
+ * and each project has one of its own.
  *
  * `ink` is what a land and its night are drawn in: the night, three steps of ground, its bright side, the
  * edge, and the hottest light. `glow` is the first light behind it. Words and links take the same theme

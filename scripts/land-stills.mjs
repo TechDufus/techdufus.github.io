@@ -23,7 +23,7 @@ for (const path of [...pages, '/404']) {
     if (!places.has(name)) places.set(name, { low: !!opening, place: JSON.parse(place.replaceAll('&quot;', '"').replaceAll('&#34;', '"')) });
   }
 }
-if (!places.delete('home')) throw new Error('The home page has no land. Is this the dev server?');
+if (!places.size) throw new Error('No land found. Is this the dev server?');
 
 const browser = await launch();
 const drawn = new Set();
@@ -40,11 +40,10 @@ try {
   for (const [suffix, width, height, opening] of SIZES) {
     await browser.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     await browser.open(`${site}/`);
-    // The first screen of the home page has its streams, so it is copied from the page itself.
-    save(`home${suffix}.webp`, await browser.run(homeStill));
     for (const [name, { low, place }] of places) save(`${name}${suffix}.webp`, await browser.run(placeStill, place, width, low ? opening : height));
-    if (!suffix) save('rim-sand.webp', await browser.run(rimStill, 'sand'));
   }
+  save('rim-sand.webp', await browser.run(rimStill, 'sand'));
+  for (const layer of ['map', 'moon']) save(`home-${layer}.webp`, await browser.run(homeStill, layer));
   for (const file of readdirSync(out)) if (!drawn.has(file)) { rmSync(join(out, file)); console.log(`${file} gone`); }
   console.log(`${drawn.size} pictures, ${(total / 1024).toFixed(0)} KB in all`);
 } finally {
@@ -53,16 +52,9 @@ try {
 
 /* ---------- in the page ---------- */
 
-async function homeStill() {
-  for (let i = 0; i < 100; i++) {
-    const canvas = document.querySelector('#top .land canvas');
-    if (canvas) {
-      await new Promise((done) => setTimeout(done, 6000));
-      return canvas.toDataURL('image/webp', 1); // quality 1 is lossless
-    }
-    await new Promise((done) => setTimeout(done, 100));
-  }
-  throw new Error('The home page drew nothing. Is this the dev server?');
+async function homeStill(layer) {
+  const { emberRise } = await import(/* @vite-ignore */ '/src/lib/land/ember.ts');
+  return emberRise(layer).toDataURL('image/webp', 1);
 }
 
 async function placeStill(place, width, height) {

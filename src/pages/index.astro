@@ -1,9 +1,6 @@
 ---
-/**
- * Home: who I am, on one screen, then a few words and what's new. The light that pours from the
- * planet's highest peak goes to the four sides of me. Each is the way to its page, in that page's colour.
- */
-import Land from '../components/land/Land.astro';
+/** Home: who I am, what I've built, then a few words and what's new. */
+import ProjectMap from '../components/land/ProjectMap.astro';
 import { linkProps } from '../components/ui/format';
 import { machines } from '../data/lab/servers';
 import { dash, featuredProjects, homeCopy, siteMetadata } from '../data/site';
@@ -15,27 +12,24 @@ const cores = machines.reduce((sum, machine) => sum + machine.cores, 0);
 const best = posts.find(({ href }) => href.includes('i-rebuilt-my-homelab-for-an-ai-operator'))!;
 const latest = posts.find((post) => post !== best)!;
 
-/* x and y are the middle and the top of the words; a phone sets them two by two. light: the stream's colour, then the one it is lit against. */
 const sides = [
-  { name: 'AI engineer', note: `${featuredProjects.length} things I’ve built`, href: '/projects/', light: '#ff6ec4 #1fb5bd', x: '15%', y: '57svh' },
-  { name: 'homelabber', note: `${machines.length} machines, ${cores} cores`, href: '/lab/', light: '#48dcff #3a62ff', x: '34%', y: '47svh' },
-  { name: 'nerd', note: `${posts.length} posts since ${posts.at(-1)!.date.getUTCFullYear()}`, href: '/blog/', light: '#ffd23f #a24cf0', x: '66%', y: '47svh' },
-  { name: 'human', note: siteMetadata.fullName, href: '/about/', light: '#ffbe6b #ffe3ac', x: '85%', y: '57svh' }
+  { name: 'AI engineer', note: `${featuredProjects.length} things I’ve built`, href: '/projects/', color: 'omp-cloud' },
+  { name: 'homelabber', note: `${machines.length} machines, ${cores} cores`, href: '/lab/', color: 'dash' },
+  { name: 'nerd', note: `${posts.length} posts since ${posts.at(-1)!.date.getUTCFullYear()}`, href: '/blog/', color: 'ompcraft' },
+  { name: 'human', note: siteMetadata.fullName, href: '/about/', color: 'yahwai' }
 ];
-const [first, ...rest] = featuredProjects.slice(0, 4);
 ---
 
 <BaseLayout title={siteMetadata.jobTitle} description={homeCopy.metaDescription}>
   <section id="top">
-    <Land scene="planet" still="home" />
     <div class="sky">
       <h1>I’m TechDufus.</h1>
       <p>{siteMetadata.jobTitle}. I build with AI agents.</p>
       <ul>
         {
-          sides.map(({ name, note, href, light, x, y }) => (
-            <li style={`--c:${light.split(' ')[0]};--x:${x};--y:${y}`}>
-              <a href={href} data-stream={light}>
+          sides.map(({ name, note, href, color }) => (
+            <li style={`--c:var(--${color})`} data-spark>
+              <a href={href}>
                 <strong>{name}</strong>
                 <span>{note}</span>
               </a>
@@ -44,18 +38,14 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
         }
       </ul>
     </div>
+    <ProjectMap />
   </section>
 
   <section id="now" class="wrap" data-enter>
     <p class="me">
       By day I lead a team and teach people to use AI well. An AI agent runs
       <a href="/lab/" style="--c:var(--dash)">the lab in my house</a>. I didn’t stop being the engineer. I stopped being the
-      operator. I build tools like
-      <a href={`/projects/${first.id}/`} style={`--c:var(--${first.id})`}>{first.name}</a>{
-        rest.map(({ id, name }, i) => (
-          <Fragment>{i === rest.length - 1 ? ' and ' : ', '}<a href={`/projects/${id}/`} style={`--c:var(--${id})`}>{name}</a></Fragment>
-        ))
-      }, and I write down <a href="/blog/" style="--c:var(--ompcraft)">what actually worked</a>.
+      operator. I write down <a href="/blog/" style="--c:var(--ompcraft)">what actually worked</a>.
     </p>
     <ul class="new">
       <li>
@@ -85,20 +75,18 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
 </BaseLayout>
 
 <style>
-  #top { position: relative; isolation: isolate; min-height: max(100svh, 560px); margin-top: calc(-1 * var(--nav-h)); text-align: center; }
-  /* This still has the streams in it, and they have to end at the words. */
-  #top :global(.land__still) { background-size: 100% 100%; }
-  .sky { padding: max(10svh, var(--nav-h) + 8px) var(--gutter) 0; }
+  #top { isolation: isolate; margin-top: calc(-1 * var(--nav-h)); text-align: center; overflow-x: clip; }
+  .sky { padding: max(11svh, var(--nav-h) + 12px) var(--gutter) 0; }
   h1 { font: 800 min(9vw, 13svh)/.92 var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: -.04em; }
   #top p { margin-top: clamp(10px, 1.6svh, 18px); color: var(--ink-2); font: 600 clamp(1.125rem, 1.75vw, 2rem)/1.25 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
 
-  #top li { position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%); }
-  #top a { display: block; padding: 7px 10px; font-family: var(--font-display); white-space: nowrap; }
-  #top strong { display: block; color: var(--c); font-size: clamp(30px, 2.5vw, 54px); font-weight: 750; line-height: 1; letter-spacing: -.035em; }
-  #top span { display: block; margin-top: 8px; color: var(--ink-2); font-size: 1.0625rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
-  #top a:hover strong { color: var(--ink); }
+  .sky ul { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 74rem; margin: clamp(24px, 4.5svh, 72px) auto 0; }
+  .sky a { display: block; padding: 8px 0; font-family: var(--font-display); }
+  .sky strong { display: block; color: var(--c); font-size: clamp(26px, 2.5vw, 46px); font-weight: 750; line-height: 1; letter-spacing: -.035em; }
+  .sky span { display: block; margin-top: 8px; color: var(--ink-2); font-size: clamp(.875rem, 1.25vw, 1.0625rem); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+  .sky a:is(:hover, :focus-visible) strong { color: var(--ink); }
 
-  #now { padding-top: clamp(72px, 13svh, 150px); }
+  #now { padding-top: clamp(36px, 6svh, 90px); }
   .me { max-width: 23em; font: 700 clamp(1.625rem, 1.1rem + 2.2vw, 3rem)/1.14 var(--font-display); letter-spacing: -.035em; text-wrap: pretty; }
   .me a, .new a { color: var(--c); }
   .me a:hover, .new a:hover { color: var(--ink); }
@@ -106,19 +94,11 @@ const [first, ...rest] = featuredProjects.slice(0, 4);
   .new span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 1rem; }
   .new a { font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
 
-  @media (max-width: 1000px) {
-    #top li:nth-child(2) { left: 26%; }
-    #top li:nth-child(3) { left: 74%; }
-  }
-  /* Two by two over the summit, with a way up between them for the light. The screen grows if the words need it. */
   @media (max-width: 700px) {
-    #top { display: grid; grid-template-rows: 54fr 46fr; }
-    h1 { font-size: min(18.5vw, 11.5svh); }
-    #top ul { display: grid; grid-template: auto auto / 1fr 1fr; grid-auto-flow: column; gap: 32px 40px; max-width: 27rem; margin: 24px auto 0; }
-    #top li { position: static; transform: none; }
-    #top a { padding: 8px 0; }
-    #top strong { font-size: min(7vw, 32px); }
-    #top span { margin-top: 5px; font-size: .875rem; }
+    h1 { font-size: min(14vw, 11.5svh); }
+    .sky ul { grid-template-columns: 1fr 1fr; gap: 14px 12px; max-width: 28rem; margin: clamp(24px, 5svh, 56px) auto clamp(18px, 4svh, 42px); }
+    .sky strong { font-size: min(7vw, 32px); }
+    .sky span { margin-top: 5px; }
   }
-  @media print { #top strong { color: inherit; } }
+  @media print { .sky strong { color: inherit; } }
 </style>

@@ -1,6 +1,5 @@
 // Draws what the site looks like from outside: the share cards, and every icon from public/favicon.svg.
 // Run `npm run dev`, then: node scripts/share-images.mjs [http://127.0.0.1:4321]   (CHROME=path to pick a browser)
-// Start the dev server fresh: after an edit to src/lib/land it can serve two copies of the engine, and the streams go missing.
 //
 // The post cards read their words from the same data as the posts' own drawings. A picture's alt text
 // lives with its page: src/data/site.ts for the first two, the post's frontmatter for the rest.
@@ -28,7 +27,8 @@ const browser = await launch();
 try {
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
   for (const [path, card] of Object.entries(CARDS)) {
-    await browser.open(`${site}/`);
+    // The writing archive has the full range the post cards stand on.
+    await browser.open(`${site}/blog/`);
     await browser.run(draw, card);
     const { data } = await browser.send('Page.captureScreenshot', { format: 'png' });
     save(path, await sharp(Buffer.from(data, 'base64')).png({ palette: true, dither: 0, effort: 10 }).toBuffer());
@@ -72,17 +72,18 @@ function ico(pictures) {
 
 async function draw(card) {
   const load = (file) => import(/* @vite-ignore */ `/src/${file}.ts`);
-  const { context, Painter, program, textBoxes } = await load('lib/land/engine');
-  if (!context()) throw new Error('This browser has no WebGL2.');
   const { day } = await load('lib/land/shape');
-  const data = { days: JSON.parse(document.querySelector('#top .land').dataset.place).data.days, units: (({ uMap, uHeight }) => uMap.map((span) => (span.device ? '1' : '0').repeat(uHeight(span.u))).join(''))(await import(/* @vite-ignore */ '/src/data/lab/rack.ts')) };
-  const inks = [...document.querySelectorAll('[data-stream]')].map((name) => name.dataset.stream.split(' '));
+  const data = JSON.parse(document.querySelector('.opening .land').dataset.place).data;
+  if (card === 'lab') {
+    const { uMap, uHeight } = await load('data/lab/rack');
+    data.units = uMap.map((span) => (span.device ? '1' : '0').repeat(uHeight(span.u))).join('');
+  }
   // A post's card stands on the same peak as the post, in the same colours.
   const row = (cells) => `<li>${cells.map((cell) => `<span>${cell}</span>`).join('')}</li>`;
 
   const post = { scene: 'range', theme: 'violet', orb: 'rise' };
   const cards = {
-    home: () => ({ scene: 'planet', land: 510, words: '<h1>TechDufus</h1>' }),
+    home: () => ({ words: '<h1>TechDufus</h1>' }),
     lab: () => ({ scene: 'racks', theme: 'tide', orb: 'edge', land: 630, words: '<h1>The lab</h1>' }),
     storage: () => ({
       ...post, view: [day('2026-09-29')], land: 400,
@@ -136,18 +137,20 @@ async function draw(card) {
   await Promise.all(['800 88px', '700 40px', '650 32px'].map((font) => document.fonts.load(`${font} "Bricolage Grotesque Variable"`)));
 
   const box = document.querySelector('.card');
-  const painter = new Painter({ scene: (await load(`lib/land/scenes/${scene}`))[scene], theme, orb, view }, data, () => {});
-  painter.fit(1200, land);
-  const top = 630 - land;
-  // The light gives way to small words. The name is big enough to stand in it.
-  const quiet = card === 'home' ? [] : textBoxes([...box.children], box).map((r) => ({ ...r, top: r.top - top, bottom: r.bottom - top, hush: 1 }));
-  let extra;
   if (card === 'home') {
-    const { POINTS, POUR, pourUniforms } = await load('lib/land/pour');
-    const ends = [[0.07, 0.42], [0.27, 0.5], [0.73, 0.5], [0.93, 0.42]].map(([x, y], i) => ({ x: painter.W * x, y: painter.H * y, inks: inks[i], words: [-1, -1, -1, -1] }));
-    extra = { program: program(POUR, POINTS), count: painter.W * 22, set: pourUniforms(painter, ends, [1, 1, 1, 1], 1) };
+    const { emberRise } = await load('lib/land/ember');
+    const picture = emberRise('card');
+    picture.style.width = '100%';
+    box.prepend(picture);
+  } else {
+    const { context, Painter, textBoxes } = await load('lib/land/engine');
+    if (!context()) throw new Error('This browser has no WebGL2.');
+    const painter = new Painter({ scene: (await load(`lib/land/scenes/${scene}`))[scene], theme, orb, view }, data, () => {});
+    painter.fit(1200, land);
+    const top = 630 - land;
+    const quiet = textBoxes([...box.children], box).map((r) => ({ ...r, top: r.top - top, bottom: r.bottom - top, hush: 1 }));
+    painter.paint({ time: 20, dt: 0, quiet });
+    box.prepend(painter.canvas);
   }
-  painter.paint({ time: 20, dt: 0, quiet, extra });
-  box.prepend(painter.canvas);
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 }
