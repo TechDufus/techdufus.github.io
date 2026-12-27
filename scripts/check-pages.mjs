@@ -26,6 +26,12 @@ if (!pages.length) pages.push(...fs.globSync('dist/**/*.html').map((f) => f.slic
 const server = await preview({ server: { host: '127.0.0.1' }, logLevel: 'error' });
 const site = `http://127.0.0.1:${server.port}`;
 const queue = SCREENS.flatMap((screen) => pages.map((page) => ({ page, screen })));
+// Exercise the shared nav once at the narrowest phone width and where Contact returns.
+if (pages.includes('/')) {
+  for (const width of [320, 481]) {
+    queue.push({ page: '/', screen: { name: `phone-${width}`, width, height: 844, motion: 'reduce' } });
+  }
+}
 const total = queue.length;
 const problems = new Set();
 
@@ -76,5 +82,5 @@ async function worker() {
 await Promise.all(Array.from({ length: Math.min(4, total) }, worker));
 await server.stop();
 for (const problem of [...problems].sort()) console.error(problem);
-console.log(problems.size ? `${problems.size} problem(s).` : `Page check passed: ${pages.length} pages, desktop and phone.`);
+console.log(problems.size ? `${problems.size} problem(s).` : `Page check passed: ${pages.length} pages, ${total} desktop and phone views.`);
 process.exit(problems.size ? 1 : 0);
