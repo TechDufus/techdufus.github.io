@@ -9,7 +9,7 @@ const pathname = Astro.url.pathname.replace(/\/?$/, '/');
   <nav class="wrap" aria-label="Primary">
     <a class="nav__name" href="/" aria-label="TechDufus, home">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="var(--accent-line)" d="M0 15l4-6 3 6z" /><path fill="var(--accent)" d="M4 15L10 1l6 14z" /></svg>
-      TechDufus
+      <span>TechDufus</span>
     </a>
     {primaryNavigation.map(({ label, href }) => <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
   </nav>
@@ -23,14 +23,20 @@ const pathname = Astro.url.pathname.replace(/\/?$/, '/');
   @media (hover: hover) { nav a:hover { color: var(--accent); } }
   .nav__name { gap: 9px; margin-right: auto; padding-left: 0; font-size: 1.3125rem; font-weight: 750; letter-spacing: -.03em; }
   svg { flex: none; width: 18px; height: 18px; }
-  @media (max-width: 480px) {
+  @media (max-width: 40rem) {
     .nav { font-size: .9375rem; }
     nav { gap: 0; }
-    nav a { padding-inline: 6px; }
+    nav a { min-width: 44px; justify-content: center; padding-inline: 6px; }
+    .nav__name { justify-content: start; gap: 6px; font-size: 1rem; }
+    svg { width: 14px; height: 14px; }
+  }
+  @media (max-width: 30rem) {
     /* No room for it here. Every page ends on the address. */
     nav a[href='/contact/'] { display: none; }
     nav a[href='/about/'] { padding-right: 0; }
-    .nav__name { gap: 6px; font-size: 1rem; }
-    svg { width: 14px; height: 14px; }
+  }
+  @media (max-width: 24rem) {
+    .nav__name span { display: none; }
+    svg { width: 22px; height: 22px; }
   }
 </style>
