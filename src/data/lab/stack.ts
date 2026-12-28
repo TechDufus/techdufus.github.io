@@ -466,12 +466,12 @@ export const stack: StackLayer[] = [
           {
             id: 'omp-mesh',
             name: 'omp-mesh',
-            what: 'My agents’ messages between machines',
+            what: 'Agent messages across machines and teams',
             status: 'running',
             card: {
               title: 'omp-mesh',
               kind: 'Agent relay',
-              lines: ['Carries messages between my agents on different machines.', 'Also mine, and open source.']
+              lines: ['Carries messages between omp agents across machines and invited teammates.', 'Also mine, and open source.']
             }
           },
           {

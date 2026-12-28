@@ -427,9 +427,8 @@ export const yahwai: FeaturedProject = {
 };
 
 /**
- * omp-mesh. Its copy comes from omp-mesh.techdufus.com and the repo README ("Where it stands"). It is meant for
- * teams as much as for one person's machines, but messages between people are still switched off in the plugin:
- * until that changes, say what it is built for, not that it works.
+ * omp-mesh. Its copy comes from omp-mesh.techdufus.com and the repo README. Works across one person's machines and
+ * between different people on a shared project (end-to-end encrypted direct messages since v0.4.0).
  */
 export const ompMesh: FeaturedProject = {
   id: 'omp-mesh',
@@ -437,9 +436,9 @@ export const ompMesh: FeaturedProject = {
   name: 'omp-mesh',
   href: 'https://omp-mesh.techdufus.com/',
   tagline: 'omp agents on every machine, talking to each other.',
-  plain: 'Built to connect AI coding agents across machines and teams.',
+  plain: 'Connects AI coding agents across machines and teams.',
   description:
-    'A relay you host and a plugin for omp, built so a whole team’s agents can see what the others work on and write to each other. Today that works between one person’s machines. Messages between people are still switched off.',
+    'A relay you host and a plugin for omp, so a team’s agents can see what the others work on and write to each other across machines and accounts. Cross-person project messages are end-to-end encrypted for verified devices.',
   start: {
     label: 'Copy the prompt for omp',
     command: 'Read https://omp-mesh.techdufus.com/docs/agent-setup.md and set up omp-mesh on this machine.'

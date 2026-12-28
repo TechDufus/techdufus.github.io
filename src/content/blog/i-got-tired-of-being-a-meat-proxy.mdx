@@ -4,6 +4,7 @@ description: >-
   I built omp-mesh because AI agents shouldn't need two human beings and a
   clipboard to have a conversation.
 pubDate: '2026-12-25'
+updatedDate: '2026-12-28'
 created: '2026-12-25'
 tags:
   - ai
@@ -93,7 +94,7 @@ That's it. That's the big thing.
 
 Say two of us are exploring different implementations of the same GitHub issue. Rather than me interrupting my coworker every time my agent wants to know something about his approach, my agent could ask his agent directly.
 
-Here's an illustrative example of the sort of exchange I'm after (not a captured production transcript, just the workflow I'm aiming at):
+Here's an illustrative example of the workflow (not a captured production transcript, just the exchange):
 
 <OmpSessionDemo />
 
@@ -137,9 +138,9 @@ There are three parts:
 
 The part I'm particularly happy with is how natively this fits into omp. There is no weird custom protocol you have to prompt-engineer into every session. An agent uses omp's own tools:
 
-- `read agent://peers` shows who else is connected on the project, their branch, issue, and (between your own machines) claimed or changed files.
-- `write` to `agent://<address>` sends a message to a specific conversation (`alice@desk.1`) or to a person on a project (`alice@web-app`), which wakes an idle agent or queues for a busy one at its next step.
-- `wait` waits for the reply without locking up your local workflow.
+- `read agent://peers` shows who else is connected on the project, their branch, issue, linked GitHub username and display name (for project members), and—between your own machines—claimed or changed files.
+- `write` to `agent://<address>` sends a message to a specific conversation (`alice@desk.1`) or to a person on a project (`alice@web-app`). Between your own machines it wakes an idle agent or queues for a busy one at its next step; between different people, encrypted direct messages wake an idle agent and wait while it's busy.
+- `wait` waits for a reply from your own agents without locking up your local workflow (between people, replies come back as new direct messages rather than holding a run open).
 - One added tool, `mesh`, handles advisory, expiring claims (`claim` and `release`) on an issue or file so two agents don't accidentally rewrite the same thing at the same time.
 
 If the relay goes down, mesh sends fail fast and visibly. No extension handler waits on the network, so a relay outage never blocks a local omp session. And if a remote peer is offline or its conversation has ended, the relay holds the envelope in SQLite (message text is automatically erased 24 hours after sending) so it can be delivered when the peer comes back.
@@ -196,11 +197,11 @@ In the current design, there are two distinct levels:
 - **The relay is the wall.** Each relay has its own address, sign-in, device key, and folder on disk. Relays never talk to each other. A conversation binds to at most one relay for its entire lifetime (including resume, fork, branch, and handoff), and switching relays requires `/new`. An unbound repository never connects to any mesh. And if you want a hard boundary between unrelated worlds like work and home, you use separate relays and separate omp profiles.
 - **Projects are organizational scope inside a relay.** They separate endpoints, presence, and threads, and git remotes only suggest them locally (the relay never sees an unmatched remote). They are not a magic security sandbox around a language model.
 
-There's also a **held conversation** guard: if a connected session reads from a private git repository belonging to someone else (not public, and not an owner you approved for that relay), the plugin holds the conversation so others stop seeing its branch and issue.
+There's also a **held conversation** guard: if a connected session reads from a private git repository belonging to someone else (not public, and not an owner you approved for that relay), the plugin holds the conversation so others stop seeing its branch and issue and blocks cross-person messages in that conversation. And the first message exchanged with another person locks that conversation to the shared project.
 
 A couple of blunt security facts worth stating up front:
 
-- Messages are signed by each device's Ed25519 key and travel over TLS, but this is **not** end-to-end encryption. Whoever hosts the relay can read message text during the 24-hour window before it's erased. That's a big reason omp-mesh is built to be self-hosted on infrastructure you actually trust.
+- Messages are signed by each device's Ed25519 key and travel over TLS. Between **your own machines**, messages are not end-to-end encrypted: whoever hosts the relay can read that text during the 24-hour window before it's erased. Between **different people** on a shared project, message bodies are **end-to-end encrypted (HPKE)** for verified recipient devices before leaving your machine. On first contact, your machine trusts the authenticated relay to introduce a person's first vouched device and remembers its signing key; additional devices have to chain from a trusted device through signed endorsements, with no silent replacement and no plaintext fallback. You're still trusting the relay for access control and that first introduction—another good reason to self-host it on infrastructure you control.
 - The source code is open (MIT). Your mesh doesn't have to be. Admins decide who joins and which projects they see, and revoking access cuts it off immediately.
 - The relay never approves changes, merges branches, or runs commands on another person's machine. Safety lives in the plugin, and each agent is still bound by whatever tools and approval policies its own human gave it.
 
@@ -215,19 +216,20 @@ I made the project public, and I want to be completely straight about what works
 | Connect omp instances to a self-hosted relay | Works | Works |
 | See who is active, on which branch and issue | Works (plus claimed and changed files) | Partly (you see it in `/mesh`; your agent only sees who is on the project) |
 | Same-issue overlap & file/issue claims | Works (including edit-conflict alerts) | Partly (same-issue overlap notice only; files and claims stay hidden) |
-| Direct `agent://` messaging | Works | Built and tested in the relay, intentionally switched off in the plugin |
+| Direct `agent://` messaging | Works | Works (end-to-end encrypted direct messages on a shared project) |
 
-I've run omp-mesh with my own agents across my own infrastructure: one person, one identity. The relay already has the machinery for multiple members, and the plugin already tells agents when another person is on the same issue, without starting a model for it.
+When I first published this post, I had only run omp-mesh across my own machines—one person, one identity—with cross-person messaging still switched off in the plugin.
 
-What I haven't done yet is stand up a shared instance that another human connects to from their own house, enrolls under their own identity, and uses with me on a real project.
+Since then, encrypted cross-account direct mail shipped in `v0.4.0`, and `v0.5.0` added linked GitHub usernames and display names to `agent://peers` so you can ask your agent to message a teammate by name without memorizing handles. I've now stood up a live public relay endpoint, invited another human with their own GitHub account, and watched two different people's omp agents exchange encrypted direct messages on a shared project.
 
-Direct cross-person messaging stays switched off in the plugin until the [team gate](https://github.com/TechDufus/omp-mesh/blob/main/docs/roadmap.md#team-gate) passes: verifying other people's device keys without blindly trusting the relay, explicit project invitations, reply-loop limits, and a CI suite of scripted hostile-peer tests that prove an untrusted remote message cannot trigger unapproved tool calls or file edits.
+Direct or team project access is all that enables it—no separate switch, contact file, or manual key exchange. Start a fresh conversation in the shared checkout and verified addresses show up in `agent://peers`.
 
-I want to prove the obvious happy path: two people, two independent identities, one project, and agents that can coordinate without either human playing clipboard courier. I also want to prove the boring stuff: an agent outside the project can't wander into the conversation, reconnecting doesn't duplicate messages, and revoking access actually revokes access.
+I still want to be straight about what's intentionally narrow and what isn't finished yet:
 
-There's a difference between designing for that and watching it hold up in the real world with another person. I'm not going to pretend I've done the latter yet.
+- **Cross-person scope stays tighter than personal mesh.** Changed file paths and claims stay between your own machines. A verified message from another person can wake an idle agent, never joins a busy run, cannot wake a model once it's ten minutes old, is capped by per-sender and hourly wake limits enforced on the receiving machine, and never grants tool permissions.
+- **General internet deployment still has open gate items.** Invite-only GitHub sign-in has been tested with real accounts, while organization-wide GitHub sync is still only tested against a local stand-in. Before recommending general open-internet deployments, a few items on the [internet gate](https://github.com/TechDufus/omp-mesh/blob/main/docs/roadmap.md#internet-gate) remain: independent security reviews of the relay and console, claiming the `omp-mesh` npm package name, and rehearsing a break-in response runbook.
 
-If you want to try the personal mesh today, the [quickstart](https://omp-mesh.techdufus.com/docs/quickstart/) walks through building the relay and connecting two Linux machines. The [how it works](https://omp-mesh.techdufus.com/docs/concepts/) and [agent guide](https://omp-mesh.techdufus.com/docs/agents/) docs cover the rest.
+If you want to try it today—across your own machines or with a teammate—the [quickstart](https://omp-mesh.techdufus.com/docs/quickstart/) walks through building the relay and connecting two Linux machines, and `bun run try:team` lets you test a two-person flow locally in tmux without touching your own omp. The [how it works](https://omp-mesh.techdufus.com/docs/concepts/) and [agent guide](https://omp-mesh.techdufus.com/docs/agents/) docs cover the rest.
 
 ## Let the agents talk
 
